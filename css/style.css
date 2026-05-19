@@ -1,6 +1,6 @@
 /* ==========================================================================
    STYLE ENTRYPOINT
-   CSS principal del producto Academix Reservas.
+   Modularización CSS principal
    ========================================================================== */
 
 @import url('./base/theme.css');
@@ -33,10 +33,18 @@
 @import url('./pages/admin-memberships.css');
 @import url('./pages/admin-branding.css');
 @import url('./pages/auth.css');
-@import url('./pages/auth-register-polish.css');
 
-/* Legacy temporal: conserva reglas antiguas no migradas todavía. */
+/* Legacy temporal:
+   Todo lo que todavía no ha sido migrado sigue viviendo aquí para no romper
+   login/precios, métricas, reportes y calendario admin.
+*/
 @import url('./legacy.css');
+@import url('./base/white-label-overrides.css');
+@import url('./base/academix-visual-system.css');
+@import url('./base/academix-polish-v6.css');
+@import url('./base/academix-polish-v7.css');
+@import url('./base/academix-polish-v8.css');
+@import url('./base/academix-polish-v9.css');
 
-/* Tema final y overrides de producto. Debe ser el último import. */
-@import url('./base/academix-theme.css');
+@import url('./base/academix-polish-v10.css');
+@import url('./base/academix-client-clean8.css');

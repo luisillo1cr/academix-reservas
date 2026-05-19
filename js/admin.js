@@ -139,6 +139,30 @@ function setRefreshingUI(active, text = 'Actualizando agenda') {
   }, 180);
 }
 
+/**
+ * Bloquea el pull-to-refresh interno cuando hay un bottom sheet o modal activo.
+ * Sin esto, el menú Más puede disparar la actualización al llegar al borde.
+ */
+function shouldBlockAdminPullRefresh() {
+  return Boolean(
+    document.documentElement.classList.contains('more-sheet-open') ||
+    document.body.classList.contains('more-sheet-open') ||
+    document.querySelector('.admin-more-sheet.active') ||
+    document.querySelector('.client-more-sheet.active') ||
+    document.querySelector('.app-modal.active') ||
+    document.querySelector('.asistencia-modal.active')
+  );
+}
+
+function resetAdminPullRefreshGesture() {
+  const els = getEls();
+  const indicator = els.shell?.querySelector('.admin-pull-refresh');
+
+  els.shell?.classList.remove('is-refreshing', 'is-pulling');
+  indicator?.classList.remove('is-visible', 'is-refreshing');
+  setPullRefreshText('Desliza para actualizar');
+}
+
 function setupAdminPullRefresh() {
   if (pullRefreshBound) return;
   pullRefreshBound = true;
@@ -154,7 +178,13 @@ function setupAdminPullRefresh() {
 
   window.addEventListener('touchstart', (event) => {
     if (isDashboardRefreshing) return;
-    if (document.querySelector('.asistencia-modal.active')) return;
+    if (shouldBlockAdminPullRefresh()) {
+      startY = 0;
+      distance = 0;
+      pulling = false;
+      resetAdminPullRefreshGesture();
+      return;
+    }
     if (window.scrollY > 0) return;
 
     startY = event.touches?.[0]?.clientY || 0;
@@ -164,8 +194,14 @@ function setupAdminPullRefresh() {
 
   window.addEventListener('touchmove', (event) => {
     if (isDashboardRefreshing) return;
+    if (shouldBlockAdminPullRefresh()) {
+      startY = 0;
+      distance = 0;
+      pulling = false;
+      resetAdminPullRefreshGesture();
+      return;
+    }
     if (!startY) return;
-    if (document.querySelector('.asistencia-modal.active')) return;
     if (window.scrollY > 0) return;
 
     const currentY = event.touches?.[0]?.clientY || 0;
@@ -190,6 +226,14 @@ function setupAdminPullRefresh() {
   }, { passive: false });
 
   window.addEventListener('touchend', async () => {
+    if (shouldBlockAdminPullRefresh()) {
+      startY = 0;
+      distance = 0;
+      pulling = false;
+      resetAdminPullRefreshGesture();
+      return;
+    }
+
     if (!pulling) {
       startY = 0;
       distance = 0;

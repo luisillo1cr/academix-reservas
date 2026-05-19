@@ -5034,3 +5034,552 @@ button[data-action="delete"], .delete-sede-btn, .delete-membership-btn) {
     width: 100% !important;
   }
 }
+
+
+/* ==========================================================================
+   CLEAN.2 - Bottom nav alignment fix
+   Evita que reglas responsive de parches anteriores muevan el nav media pantalla.
+   ========================================================================== */
+
+#adminShellMount,
+#clientShellMount {
+  position: static !important;
+  width: auto !important;
+  max-width: none !important;
+  transform: none !important;
+}
+
+:root body .admin-bottom-nav,
+:root body .client-bottom-nav,
+:root body .mobile-bottom-nav,
+:root body .bottom-nav {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 0 !important;
+  width: min(100vw, 430px) !important;
+  max-width: 430px !important;
+  min-width: 0 !important;
+  transform: translate3d(-50%, 0, 0) !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+:root body .admin-bottom-nav__item,
+:root body .client-bottom-nav__item,
+:root body .mobile-bottom-nav a,
+:root body .bottom-nav a,
+:root body .bottom-nav button {
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 520px) {
+  :root body .admin-bottom-nav,
+  :root body .client-bottom-nav,
+  :root body .mobile-bottom-nav,
+  :root body .bottom-nav {
+    left: 50% !important;
+    right: auto !important;
+    width: 100vw !important;
+    max-width: 430px !important;
+    transform: translate3d(-50%, 0, 0) !important;
+  }
+}
+
+/* ==========================================================================
+   CLEAN.3 - Roles accordion and unified search controls
+   ========================================================================== */
+
+/* Evita el efecto de doble campo en filtros/búsquedas. El contenedor es el
+   único borde visual; el input interno queda limpio. */
+:root body :is(
+  .access-search,
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 52px !important;
+  display: grid !important;
+  grid-template-columns: 22px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 10px !important;
+  padding: 0 12px !important;
+  border-radius: 18px !important;
+  border: 1px solid var(--ax-line-strong) !important;
+  background: var(--ax-input) !important;
+  color: var(--ax-input-text) !important;
+  box-shadow: var(--ax-shadow-soft) !important;
+  overflow: hidden !important;
+}
+
+:root body :is(
+  .access-search,
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) > i {
+  color: var(--ax-muted) !important;
+  font-size: 1.05rem !important;
+}
+
+:root body :is(
+  .access-search,
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) input {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 50px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ax-input-text) !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+:root body :is(
+  .access-search,
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+):focus-within {
+  border-color: var(--ax-brand-border) !important;
+  box-shadow: 0 0 0 4px var(--ax-brand-soft), var(--ax-shadow-soft) !important;
+}
+
+/* Roles: cada usuario queda como acordeón compacto. */
+.roles-page .access-list {
+  display: grid !important;
+  gap: 12px !important;
+}
+
+.roles-page .access-user-card {
+  padding: 0 !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  background: var(--ax-surface) !important;
+  border: 1px solid var(--ax-line) !important;
+  box-shadow: var(--ax-shadow-soft) !important;
+}
+
+.roles-page .access-user-card::before,
+.roles-page .access-user-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+.roles-page .access-user-trigger {
+  width: 100% !important;
+  min-height: 86px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 14px 14px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ax-text) !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+
+.roles-page .access-user-trigger:hover {
+  background: var(--ax-surface-2) !important;
+}
+
+.roles-page .access-user-main {
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: 52px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.roles-page .access-avatar {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 16px !important;
+  background: var(--ax-brand) !important;
+  color: var(--ax-brand-contrast) !important;
+  box-shadow: none !important;
+}
+
+.roles-page .access-identity {
+  min-width: 0 !important;
+}
+
+.roles-page .access-name,
+.roles-page .access-mail {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.roles-page .access-trigger-meta {
+  display: grid !important;
+  justify-items: end !important;
+  gap: 8px !important;
+  min-width: 112px !important;
+}
+
+.roles-page .access-trigger-icon {
+  width: 32px !important;
+  height: 32px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 999px !important;
+  color: var(--ax-muted) !important;
+  background: var(--ax-surface-2) !important;
+  border: 1px solid var(--ax-line) !important;
+  transition: transform .2s ease !important;
+}
+
+.roles-page .access-user-card.is-expanded .access-trigger-icon {
+  transform: rotate(180deg) !important;
+}
+
+.roles-page .access-pill--role-summary {
+  max-width: 130px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  color: var(--ax-brand) !important;
+  background: var(--ax-brand-soft) !important;
+  border-color: var(--ax-brand-border) !important;
+}
+
+.roles-page .access-card-panel {
+  padding: 0 14px 16px !important;
+  border-top: 1px solid var(--ax-line) !important;
+  background: var(--ax-surface) !important;
+}
+
+.roles-page .access-meta-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  padding: 14px 0 10px !important;
+}
+
+.roles-page .access-role-editor {
+  margin-top: 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.roles-page .access-role-editor-title {
+  margin: 4px 0 10px !important;
+  text-align: left !important;
+  color: var(--ax-muted) !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+
+.roles-page .access-role-grid {
+  display: grid !important;
+  gap: 8px !important;
+}
+
+.roles-page .access-role-toggle {
+  min-height: 58px !important;
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: 28px minmax(0, 1fr) 30px !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 12px !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--ax-line) !important;
+  background: var(--ax-surface-2) !important;
+  color: var(--ax-text) !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+
+.roles-page .access-role-toggle strong,
+.roles-page .access-role-toggle small {
+  display: inline !important;
+  color: inherit !important;
+}
+
+.roles-page .access-role-toggle small {
+  margin-left: 4px !important;
+  color: var(--ax-muted) !important;
+}
+
+.roles-page .access-role-toggle .role-check {
+  width: 28px !important;
+  height: 28px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--ax-line) !important;
+  color: transparent !important;
+  background: var(--ax-surface) !important;
+}
+
+.roles-page .access-role-toggle.is-active {
+  background: var(--ax-brand) !important;
+  border-color: var(--ax-brand) !important;
+  color: var(--ax-brand-contrast) !important;
+  box-shadow: none !important;
+}
+
+.roles-page .access-role-toggle.is-active i,
+.roles-page .access-role-toggle.is-active small,
+.roles-page .access-role-toggle.is-active strong {
+  color: var(--ax-brand-contrast) !important;
+}
+
+.roles-page .access-role-toggle.is-active .role-check {
+  color: var(--ax-brand) !important;
+  background: var(--ax-brand-contrast) !important;
+  border-color: transparent !important;
+}
+
+.roles-page .access-role-toggle:not(.is-active) .role-check i {
+  opacity: 0 !important;
+}
+
+.roles-page .access-role-toggle.is-dirty {
+  outline: 3px solid var(--ax-brand-soft) !important;
+  outline-offset: 2px !important;
+}
+
+.roles-page .access-card-actions {
+  display: grid !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+
+.roles-page .access-save-btn {
+  min-height: 48px !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+.roles-page .access-save-btn:disabled {
+  opacity: .42 !important;
+  filter: grayscale(.15) !important;
+}
+
+.roles-page .access-card-note {
+  margin: 0 !important;
+  color: var(--ax-muted) !important;
+  text-align: center !important;
+}
+
+@media (max-width: 420px) {
+  .roles-page .access-user-trigger {
+    grid-template-columns: 1fr !important;
+  }
+
+  .roles-page .access-trigger-meta {
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .roles-page .access-pill--role-summary {
+    max-width: calc(100vw - 128px) !important;
+  }
+}
+
+
+/* Clean.4: evita pull-to-refresh mientras el bottom sheet Más está abierto. */
+html.more-sheet-open,
+body.more-sheet-open {
+  overscroll-behavior: none !important;
+  overflow: hidden !important;
+}
+
+html.more-sheet-open .admin-agenda-shell,
+html.more-sheet-open .client-dashboard-shell,
+html.more-sheet-open .client-agenda-shell {
+  overscroll-behavior: none !important;
+}
+
+html.more-sheet-open .admin-pull-refresh,
+html.more-sheet-open .client-pull-refresh {
+  opacity: 0 !important;
+  transform: translate3d(-50%, -120%, 0) !important;
+  pointer-events: none !important;
+}
+
+.admin-more-sheet.active,
+.client-more-sheet.active {
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+}
+
+
+/* ==========================================================================
+   CLEAN.5 - CALENDARIO ADMIN: acciones, riel de días y estado seleccionado
+   ========================================================================== */
+
+body.admin-calendar-config-page .calendar-admin-page,
+body.admin-calendar-config-page .calendar-admin-shell {
+  background: var(--ax-bg) !important;
+}
+
+body.admin-calendar-config-page .calendar-day-rail {
+  position: relative !important;
+  width: calc(100% + 28px) !important;
+  margin: 0 -14px 12px !important;
+  padding: 8px 14px 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+body.admin-calendar-config-page .calendar-day-rail::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 14px !important;
+  right: 14px !important;
+  bottom: 0 !important;
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent, var(--ax-line), transparent) !important;
+  opacity: .55 !important;
+  pointer-events: none !important;
+}
+
+body.admin-calendar-config-page .calendar-day-section {
+  margin-top: 0 !important;
+  padding-top: 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-day-pill {
+  width: 54px !important;
+  height: 54px !important;
+  border-width: 1px !important;
+  border-color: var(--ax-line) !important;
+  background: var(--ax-surface) !important;
+  color: var(--ax-text) !important;
+  box-shadow: var(--ax-shadow-sm) !important;
+}
+
+body.admin-calendar-config-page .calendar-day-pill::before {
+  display: none !important;
+}
+
+body.admin-calendar-config-page .calendar-day-pill.is-active {
+  border: 2px solid var(--ax-brand-border) !important;
+  background: var(--ax-brand) !important;
+  color: var(--ax-brand-contrast) !important;
+  box-shadow:
+    0 0 0 4px var(--ax-brand-soft),
+    var(--ax-shadow-sm) !important;
+}
+
+:root[data-theme="dark"] body.admin-calendar-config-page .calendar-day-pill.is-active {
+  border-color: var(--ax-brand-border) !important;
+  box-shadow:
+    0 0 0 4px var(--ax-brand-soft),
+    0 14px 28px rgba(0, 0, 0, .28) !important;
+}
+
+body.admin-calendar-config-page .calendar-actions-grid {
+  display: grid !important;
+  gap: 14px !important;
+  margin: 2px 0 18px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-actions-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button {
+  min-height: 96px !important;
+  padding: 12px 10px !important;
+  border: 1px solid var(--ax-line) !important;
+  border-radius: 18px !important;
+  background: var(--ax-surface) !important;
+  box-shadow: var(--ax-shadow-sm) !important;
+  color: var(--ax-text) !important;
+  display: grid !important;
+  align-content: center !important;
+  justify-items: center !important;
+  gap: 8px !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button span {
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--ax-line) !important;
+  background: var(--ax-surface-2) !important;
+  color: var(--ax-muted) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button--primary span {
+  background: var(--ax-brand-soft) !important;
+  border-color: var(--ax-brand-border) !important;
+  color: var(--ax-brand) !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button strong {
+  color: var(--ax-text) !important;
+  font-weight: 900 !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button:hover,
+body.admin-calendar-config-page .calendar-action-button:focus-visible {
+  border-color: var(--ax-brand-border) !important;
+  box-shadow: 0 0 0 4px var(--ax-brand-soft), var(--ax-shadow-sm) !important;
+}
+
+body.admin-calendar-config-page .calendar-save-area {
+  background: linear-gradient(180deg, transparent, var(--ax-bg) 46%, var(--ax-bg) 100%) !important;
+}
+
+body.admin-calendar-config-page .calendar-save-button {
+  background: var(--ax-success) !important;
+  border-color: var(--ax-success) !important;
+  color: #06160b !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="dark"] body.admin-calendar-config-page .calendar-save-button {
+  color: #031108 !important;
+}

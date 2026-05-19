@@ -1,7 +1,7 @@
 // ./service-worker.js
 // Service Worker compatible con GitHub Pages en subcarpeta y Cloudflare Pages en raíz.
 
-const APP_VERSION = '2026.05.18.academix.clean.1';
+const APP_VERSION = '2026.05.18.academix.clean.8.3';
 const CACHE_NAME = `academix-reservas-${APP_VERSION}`;
 
 const SCOPE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
@@ -20,7 +20,6 @@ const STATIC_ASSETS = [
   appAsset('/index.html'),
   appAsset('/manifest.webmanifest'),
   appAsset('/css/style.css'),
-  appAsset('/css/base/academix-theme.css'),
   appAsset('/css/pages/auth.css'),
   appAsset('/assets/favicon-32x32.png'),
   appAsset('/assets/android-chrome-192x192.png'),

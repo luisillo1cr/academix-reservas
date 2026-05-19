@@ -1,7 +1,7 @@
 {
   "name": "academix-reservas",
   "private": true,
-  "version": "2026.05.18-academix.clean.1",
+  "version": "2026.05.18-academix.clean.8",
   "dependencies": {
     "@tailwindcss/cli": "^4.2.2",
     "tailwindcss": "^4.2.2"

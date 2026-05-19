@@ -55,6 +55,20 @@ service cloud.firestore {
       allow update, delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
     }
 
+    // Contadores públicos de cupos por fecha/hora/clase.
+    // No guardan datos personales, solo agregados necesarios para que estudiantes
+    // puedan ver disponibilidad sin leer reservas de otros usuarios.
+    match /reservationCounts/{counterId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.count is number
+        && request.resource.data.count >= 0;
+      allow update: if isSignedIn()
+        && request.resource.data.count is number
+        && request.resource.data.count >= 0;
+      allow delete: if isAdmin();
+    }
+
     match /payments/{paymentId} {
       allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
       allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
@@ -66,9 +80,14 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    match /asistencias/{date}/usuarios/{uid} {
-      allow read: if isAdmin() || isOwner(uid);
-      allow write: if isAdmin() || isOwner(uid);
+    match /asistencias/{date}/usuarios/{attendanceId} {
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isAdmin()
+        || (isSignedIn() && request.resource.data.userId == request.auth.uid);
+      allow update: if isAdmin();
+      allow delete: if isAdmin()
+        || (isSignedIn() && resource.data.userId == request.auth.uid);
     }
 
     match /audit_logs/{logId} {

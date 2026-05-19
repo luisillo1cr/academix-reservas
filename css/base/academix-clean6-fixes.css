@@ -1,0 +1,388 @@
+/* ==========================================================================
+   ACADEMIX CLEAN.6 - FIXES DE CALENDARIO Y CAMPOS DE BÚSQUEDA
+   Debe cargar al final de style.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1) Buscadores: elimina el doble campo visual.
+   -------------------------------------------------------------------------- */
+
+body :is(
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .access-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 50px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 12px !important;
+  border: 1px solid var(--ax-line) !important;
+  border-radius: 18px !important;
+  background: var(--ax-surface) !important;
+  box-shadow: var(--ax-shadow-sm) !important;
+  overflow: hidden !important;
+}
+
+body :is(
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .access-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) > i,
+body :is(
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .access-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) .bi-search {
+  flex: 0 0 auto !important;
+  width: 22px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  color: var(--ax-muted) !important;
+  font-size: 1rem !important;
+}
+
+body :is(
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .access-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) input,
+body :is(
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .access-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) input[type="search"],
+body :is(
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .access-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) input[type="text"] {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  color: var(--ax-text) !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  font: inherit !important;
+  font-size: .9rem !important;
+  font-weight: 760 !important;
+  line-height: 1.2 !important;
+}
+
+body :is(
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .access-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+) input::placeholder {
+  color: var(--ax-muted) !important;
+  opacity: .82 !important;
+}
+
+body :is(
+  .admin-users-search,
+  .monthly-search,
+  .admin-memberships-search,
+  .access-search,
+  .reportes-search,
+  .search-box,
+  .users-search
+):focus-within {
+  border-color: var(--ax-brand-border) !important;
+  box-shadow: 0 0 0 4px var(--ax-brand-soft), var(--ax-shadow-sm) !important;
+}
+
+body :is(
+  .admin-search-clear,
+  .monthly-icon-button,
+  .admin-memberships-search button,
+  .search-clear,
+  .clear-search
+) {
+  flex: 0 0 auto !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  border: 1px solid var(--ax-line) !important;
+  border-radius: 999px !important;
+  background: var(--ax-surface-2) !important;
+  color: var(--ax-muted) !important;
+  box-shadow: none !important;
+}
+
+body :is(
+  .admin-search-clear,
+  .monthly-icon-button,
+  .admin-memberships-search button,
+  .search-clear,
+  .clear-search
+):hover {
+  border-color: var(--ax-danger-border) !important;
+  background: var(--ax-danger-soft) !important;
+  color: var(--ax-danger) !important;
+}
+
+body :is(.admin-search-clear, .monthly-icon-button, .admin-memberships-search button)[hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2) Filtros/selects: mejor layout y sin texto recortado agresivo.
+   -------------------------------------------------------------------------- */
+
+body :is(.monthly-filter-row, .admin-memberships-filters, .admin-users-filters) {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  gap: 10px !important;
+}
+
+body .monthly-filter-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+body .admin-memberships-filters,
+body .admin-users-filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+body :is(.monthly-filter-row, .admin-memberships-filters, .admin-users-filters) label {
+  min-width: 0 !important;
+  width: 100% !important;
+  display: grid !important;
+  gap: 7px !important;
+}
+
+body :is(.monthly-filter-row, .admin-memberships-filters, .admin-users-filters) label > span {
+  min-width: 0 !important;
+  color: var(--ax-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 900 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+body :is(.monthly-filter-row, .admin-memberships-filters, .admin-users-filters) select,
+body select.admin-users-select {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 46px !important;
+  padding: 0 32px 0 13px !important;
+  border: 1px solid var(--ax-line) !important;
+  border-radius: 14px !important;
+  background-color: var(--ax-surface) !important;
+  color: var(--ax-text) !important;
+  box-shadow: var(--ax-shadow-sm) !important;
+  font-size: .86rem !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+body :is(.monthly-filter-row, .admin-memberships-filters, .admin-users-filters) select:focus,
+body select.admin-users-select:focus {
+  border-color: var(--ax-brand-border) !important;
+  box-shadow: 0 0 0 4px var(--ax-brand-soft), var(--ax-shadow-sm) !important;
+  outline: 0 !important;
+}
+
+body select option {
+  background: var(--ax-surface) !important;
+  color: var(--ax-text) !important;
+}
+
+@media (max-width: 380px) {
+  body .monthly-filter-row,
+  body .admin-memberships-filters,
+  body .admin-users-filters {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3) Calendario admin: riel integrado, acciones sin card visual, día activo claro.
+   -------------------------------------------------------------------------- */
+
+body.admin-calendar-config-page .calendar-admin-shell,
+body.admin-calendar-config-page .calendar-admin-page {
+  background: var(--ax-bg) !important;
+}
+
+body.admin-calendar-config-page .calendar-day-rail {
+  width: calc(100% + 28px) !important;
+  margin: 0 -14px 14px !important;
+  padding: 8px 14px 16px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow-x: auto !important;
+  overscroll-behavior-x: contain !important;
+}
+
+body.admin-calendar-config-page .calendar-day-rail::before,
+body.admin-calendar-config-page .calendar-day-rail::after {
+  display: none !important;
+}
+
+body.admin-calendar-config-page .calendar-day-pill {
+  width: 54px !important;
+  height: 54px !important;
+  flex: 0 0 54px !important;
+  border: 1px solid var(--ax-line) !important;
+  border-radius: 999px !important;
+  background: var(--ax-surface) !important;
+  color: var(--ax-text) !important;
+  box-shadow: var(--ax-shadow-sm) !important;
+}
+
+body.admin-calendar-config-page .calendar-day-pill.is-active,
+body.admin-calendar-config-page .calendar-day-pill[aria-selected="true"],
+body.admin-calendar-config-page .calendar-day-pill.active {
+  border: 2px solid color-mix(in srgb, var(--ax-brand) 42%, white) !important;
+  background: var(--ax-brand) !important;
+  color: var(--ax-brand-contrast) !important;
+  box-shadow: 0 0 0 4px var(--ax-brand-soft), var(--ax-shadow-sm) !important;
+}
+
+body.admin-calendar-config-page .calendar-day-section {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-actions-grid,
+body.admin-calendar-config-page .calendar-actions-grid--two {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin: 4px 0 18px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button {
+  min-height: 86px !important;
+  padding: 0 !important;
+  display: grid !important;
+  justify-items: center !important;
+  align-content: center !important;
+  gap: 8px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ax-text) !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button span {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 999px !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px solid var(--ax-line) !important;
+  background: var(--ax-surface) !important;
+  color: var(--ax-muted) !important;
+  box-shadow: var(--ax-shadow-sm) !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button--primary span {
+  border-color: var(--ax-brand-border) !important;
+  background: var(--ax-brand-soft) !important;
+  color: var(--ax-brand) !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button strong {
+  max-width: 132px !important;
+  color: var(--ax-text) !important;
+  font-size: .78rem !important;
+  font-weight: 900 !important;
+  line-height: 1.18 !important;
+  text-align: center !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button:hover span,
+body.admin-calendar-config-page .calendar-action-button:focus-visible span {
+  border-color: var(--ax-brand-border) !important;
+  box-shadow: 0 0 0 4px var(--ax-brand-soft), var(--ax-shadow-sm) !important;
+}
+
+body.admin-calendar-config-page .calendar-save-area {
+  background: linear-gradient(180deg, transparent 0%, var(--ax-bg) 62%, var(--ax-bg) 100%) !important;
+}
+
+body.admin-calendar-config-page .calendar-save-button {
+  background: var(--ax-success) !important;
+  border-color: var(--ax-success) !important;
+  color: #06160b !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4) Reduce sombras pesadas en cards relacionadas.
+   -------------------------------------------------------------------------- */
+
+:root[data-theme="light"] body :is(
+  .admin-users-panel,
+  .monthly-toolbar,
+  .admin-memberships-toolbar,
+  .access-command-panel,
+  .access-directory,
+  .calendar-class-card,
+  .admin-class-card,
+  .client-class-card
+) {
+  box-shadow: var(--ax-shadow-sm) !important;
+}

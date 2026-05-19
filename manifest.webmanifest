@@ -3,19 +3,15 @@
   "name": "Academix Reservas",
   "short_name": "Academix",
   "description": "Sistema configurable de reservas, pagos y asistencia para academias.",
-  "version": "2026.05.18.academix.clean.1",
-  "app_version": "2026.05.18.academix.clean.1",
+  "version": "2026.05.18.academix.clean.8.3",
+  "app_version": "2026.05.18.academix.clean.8.3",
   "start_url": "index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F5F6F8",
-  "theme_color": "#2563EB",
-  "categories": [
-    "sports",
-    "productivity",
-    "lifestyle"
-  ],
+  "background_color": "#1e1e1e",
+  "theme_color": "#1e1e1e",
+  "categories": ["sports", "productivity", "lifestyle"],
   "icons": [
     {
       "src": "assets/android-chrome-192x192.png",

@@ -22,8 +22,8 @@ let lastScrollY = 0;
 function lockBodyScroll() {
   lastScrollY = window.scrollY || 0;
 
-  document.documentElement.classList.add('modal-open');
-  document.body.classList.add('modal-open');
+  document.documentElement.classList.add('modal-open', 'more-sheet-open');
+  document.body.classList.add('modal-open', 'more-sheet-open');
   document.body.style.position = 'fixed';
   document.body.style.top = `-${lastScrollY}px`;
   document.body.style.left = '0';
@@ -32,8 +32,8 @@ function lockBodyScroll() {
 }
 
 function unlockBodyScroll() {
-  document.documentElement.classList.remove('modal-open');
-  document.body.classList.remove('modal-open');
+  document.documentElement.classList.remove('modal-open', 'more-sheet-open');
+  document.body.classList.remove('modal-open', 'more-sheet-open');
   document.body.style.position = '';
   document.body.style.top = '';
   document.body.style.left = '';
@@ -437,6 +437,7 @@ export function bindClientMoreSheetActions() {
     removeSheetScrollGuard?.();
     removeSheetScrollGuard = null;
     unlockBodyScroll();
+    window.dispatchEvent(new CustomEvent('academix:more-sheet-close', { detail: { scope: 'client' } }));
   }
 
   moreBtn.addEventListener('click', (event) => {

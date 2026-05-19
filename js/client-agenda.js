@@ -13,16 +13,17 @@ import {
 } from './business/sedes-config.js';
 import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
 import {
-  addDoc,
   collection,
   deleteDoc,
   doc,
   getDoc,
   getDocs,
+  increment,
   query,
   setDoc,
   Timestamp,
-  where
+  where,
+  writeBatch
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 import { showAlert } from './showAlert.js';
 
@@ -42,7 +43,8 @@ const state = {
   activeFilter: 'all',
   monthCursor: null,
   reservationsByDate: new Map(),
-  ownReservationsByDateTime: new Map()
+  ownReservationsByDateTime: new Map(),
+  reservationCountsByBlock: new Map()
 };
 
 const pullRefreshState = {
@@ -67,9 +69,9 @@ const DEFAULT_SCHEDULE_BLOCKS = [
     startTime: '20:30',
     endTime: '',
     type: 'General',
-    professorName: 'Instructor Academix',
-    sedeId: 'central',
-    sedeName: 'Academix Central',
+    professorName: 'Sensei Academix',
+    sedeId: 'plaza_real',
+    sedeName: 'Alajuela - Plaza Real',
     minCapacity: 1,
     maxCapacity: 20,
     colorKey: 'general',
@@ -82,9 +84,9 @@ const DEFAULT_SCHEDULE_BLOCKS = [
     startTime: '09:00',
     endTime: '',
     type: 'General',
-    professorName: 'Instructor Academix',
-    sedeId: 'central',
-    sedeName: 'Academix Central',
+    professorName: 'Sensei Academix',
+    sedeId: 'plaza_real',
+    sedeName: 'Alajuela - Plaza Real',
     minCapacity: 1,
     maxCapacity: 20,
     colorKey: 'general',
@@ -172,6 +174,32 @@ function compareDateStr(a, b) {
 
 function normalizeFilterKey(value = '') {
   return String(value).trim().toLowerCase();
+}
+
+function sanitizeCounterPart(value = '') {
+  return String(value || '')
+    .trim()
+    .replace(/[^a-zA-Z0-9_-]/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 80) || 'general';
+}
+
+function getReservationCounterId(dateStr, blockOrData = {}) {
+  const rawClassId = blockOrData.classId || blockOrData.id || 'general';
+  const rawTime = blockOrData.time || blockOrData.startTime || '00:00';
+  return `${sanitizeCounterPart(dateStr)}__${sanitizeCounterPart(rawClassId)}__${sanitizeCounterPart(rawTime)}`;
+}
+
+function getAttendanceDocIds(uid, time, classId = '') {
+  const safeUid = sanitizeCounterPart(uid);
+  const safeTime = String(time || '').replace(':', '-');
+  const safeClassId = sanitizeCounterPart(classId || '');
+
+  const legacyTimeId = `${safeUid}_${safeTime}`;
+  const classIdId = classId ? `${safeUid}_${safeClassId}_${safeTime}` : legacyTimeId;
+
+  return Array.from(new Set([classIdId, legacyTimeId, uid].filter(Boolean)));
 }
 
 function getDowFromDateStr(dateStr) {
@@ -385,7 +413,7 @@ async function loadCalendarExceptions() {
 
 function matchesActiveSedeFilter(block) {
   if (state.activeFilter === 'all') return true;
-  return String(block.sedeId || getSedeOptions()[0]?.id || 'central') === state.activeFilter;
+  return String(block.sedeId || 'plaza_real') === state.activeFilter;
 }
 
 function applyActiveSedeFilter(blocks = []) {
@@ -519,19 +547,28 @@ function buildAvailableDates() {
 async function loadReservationsForVisibleDates() {
   state.reservationsByDate = new Map();
   state.ownReservationsByDateTime = new Map();
+  state.reservationCountsByBlock = new Map();
 
   if (!state.availableDates.length || !state.currentUser) return;
 
   const visibleSet = new Set(state.availableDates.map((item) => item.date));
 
-  const allReservationsSnap = await getDocs(collection(db, 'reservations'));
-  allReservationsSnap.forEach((docSnap) => {
+  /**
+   * Los estudiantes no deben leer todas las reservas porque eso expone datos de otros usuarios
+   * y las reglas de Firestore lo bloquean. Para cupos se usa reservationCounts, una colección
+   * sin datos personales que guarda únicamente contadores por fecha/hora/clase.
+   */
+  const countsSnap = await getDocs(collection(db, 'reservationCounts'));
+  countsSnap.forEach((docSnap) => {
     const data = docSnap.data() || {};
     if (!data.date || !visibleSet.has(data.date)) return;
 
-    const list = state.reservationsByDate.get(data.date) || [];
-    list.push({ id: docSnap.id, ...data });
-    state.reservationsByDate.set(data.date, list);
+    const counterKey = getReservationCounterId(data.date, {
+      classId: data.classId || '',
+      time: data.time || data.startTime || ''
+    });
+
+    state.reservationCountsByBlock.set(counterKey, Math.max(0, Number(data.count || 0)));
   });
 
   const ownQuery = query(
@@ -554,13 +591,8 @@ async function loadReservationsForVisibleDates() {
 }
 
 function countReservationsForBlock(dateStr, block) {
-  const reservations = state.reservationsByDate.get(dateStr) || [];
-  const blockId = block.id || block.classId || '';
-
-  return reservations.filter((reservation) => {
-    if (reservation.classId && blockId) return reservation.classId === blockId;
-    return reservation.time === block.startTime;
-  }).length;
+  const counterKey = getReservationCounterId(dateStr, block);
+  return Math.max(0, Number(state.reservationCountsByBlock.get(counterKey) || 0));
 }
 
 function getOwnReservation(dateStr, block) {
@@ -970,7 +1002,12 @@ function openCancelSheet(dateStr, block, ownReservation) {
     button.textContent = 'Cancelando...';
 
     try {
-      await deleteReservation(ownReservation.id, dateStr, block.startTime, block.id || block.classId || '');
+      await deleteReservation(
+        ownReservation.id,
+        dateStr,
+        block.startTime,
+        ownReservation.classId || ownReservation.attendanceClassId || block.id || block.classId || ''
+      );
       closeSheet();
       showAlert('Reserva cancelada.', 'success');
       await refreshAgenda(false, { useSkeleton: false, animate: true });
@@ -1048,63 +1085,88 @@ async function addReservation(date, time, slotMeta) {
     classType: slotMeta.type || slotMeta.classType || slotMeta.colorKey || null,
     professorId: slotMeta.professorId || null,
     professorName: slotMeta.professorName || null,
-    sedeId: slotMeta.sedeId || getSedeOptions()[0]?.id || 'central',
+    sedeId: slotMeta.sedeId || 'plaza_real',
     sedeName: slotMeta.sedeName || getSedeById(slotMeta.sedeId).name
   };
 
-  const docRef = await addDoc(collection(db, 'reservations'), reservationData);
+  const reservationRef = doc(collection(db, 'reservations'));
+  const counterId = getReservationCounterId(date, reservationData);
+  const counterRef = doc(db, 'reservationCounts', counterId);
+  const attendanceId = getAttendanceDocIds(state.currentUser.uid, time, reservationData.classId)[0];
+  const attendanceRef = doc(db, 'asistencias', date, 'usuarios', attendanceId);
+  const batch = writeBatch(db);
 
-  const safeClassId = String(reservationData.classId || '')
-    .replace(/[^a-zA-Z0-9_-]/g, '_')
-    .slice(0, 60);
-  const attendanceId = safeClassId
-    ? `${state.currentUser.uid}_${safeClassId}_${time.replace(':', '-')}`
-    : `${state.currentUser.uid}_${time.replace(':', '-')}`;
+  reservationData.attendanceId = attendanceId;
+  reservationData.attendancePath = `asistencias/${date}/usuarios/${attendanceId}`;
 
-  await setDoc(
-    doc(db, 'asistencias', date, 'usuarios', attendanceId),
-    {
-      nombre: fullName,
-      hora: time,
-      presente: false,
-      classId: reservationData.classId,
-      classType: reservationData.classType,
-      professorName: reservationData.professorName,
-      sedeId: reservationData.sedeId,
-      sedeName: reservationData.sedeName
-    },
-    { merge: true }
-  );
+  batch.set(reservationRef, reservationData);
+  batch.set(counterRef, {
+    date,
+    time,
+    classId: reservationData.classId || '',
+    sedeId: reservationData.sedeId || '',
+    count: increment(1),
+    updatedAt: Timestamp.now()
+  }, { merge: true });
+  batch.set(attendanceRef, {
+    userId: state.currentUser.uid,
+    reservationId: reservationRef.id,
+    nombre: fullName,
+    hora: time,
+    presente: false,
+    classId: reservationData.classId,
+    classType: reservationData.classType,
+    professorName: reservationData.professorName,
+    sedeId: reservationData.sedeId,
+    sedeName: reservationData.sedeName
+  }, { merge: true });
 
-  return docRef.id;
+  await batch.commit();
+
+  return reservationRef.id;
 }
 
 async function deleteReservation(reservationId, date, time, classId = '') {
-  if (!reservationId) {
+  if (!reservationId || !state.currentUser) {
     throw new Error('ID de reserva inválido.');
   }
 
+  /**
+   * La cancelación debe depender únicamente del borrado de la reserva propia.
+   * Los contadores y la asistencia son limpieza secundaria: si alguno de esos
+   * documentos viene de una versión anterior o tiene otro ID, no debe bloquear
+   * la cancelación del estudiante.
+   */
   await deleteDoc(doc(db, 'reservations', reservationId));
 
-  const safeClassId = String(classId || '')
-    .replace(/[^a-zA-Z0-9_-]/g, '_')
-    .slice(0, 60);
-  const attendanceIdNew = `${state.currentUser.uid}_${time.replace(':', '-')}`;
-  const attendanceIdWithClass = safeClassId
-    ? `${state.currentUser.uid}_${safeClassId}_${time.replace(':', '-')}`
-    : attendanceIdNew;
+  const counterId = getReservationCounterId(date, { classId, time });
+  const currentCounter = Number(state.reservationCountsByBlock.get(counterId) || 0);
+  const nextCounter = Math.max(0, currentCounter - 1);
+
+  state.reservationCountsByBlock.set(counterId, nextCounter);
 
   try {
-    await deleteDoc(doc(db, 'asistencias', date, 'usuarios', attendanceIdWithClass));
-  } catch {}
+    await setDoc(doc(db, 'reservationCounts', counterId), {
+      date,
+      time,
+      classId: classId || '',
+      count: nextCounter,
+      updatedAt: Timestamp.now()
+    }, { merge: true });
+  } catch (error) {
+    console.warn('[client-agenda] No se pudo actualizar el contador de reservas:', error);
+  }
 
-  try {
-    await deleteDoc(doc(db, 'asistencias', date, 'usuarios', attendanceIdNew));
-  } catch {}
+  const attendanceCandidates = getAttendanceDocIds(state.currentUser.uid, time, classId);
 
-  try {
-    await deleteDoc(doc(db, 'asistencias', date, 'usuarios', state.currentUser.uid));
-  } catch {}
+  for (const attendanceId of attendanceCandidates) {
+    try {
+      await deleteDoc(doc(db, 'asistencias', date, 'usuarios', attendanceId));
+      break;
+    } catch (error) {
+      console.warn('[client-agenda] No se pudo limpiar asistencia asociada:', attendanceId, error);
+    }
+  }
 }
 
 function renderLoading() {

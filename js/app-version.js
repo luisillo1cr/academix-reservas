@@ -1,7 +1,7 @@
 // ./js/app-version.js
 // Fuente central de versión y rutas base del sistema.
 
-export const APP_VERSION = '2026.05.18.academix.clean.1';
+export const APP_VERSION = '2026.05.18.academix.clean.8.3';
 export const APP_LAST_UPDATE = 'Mayo de 2026';
 export const APP_VERSION_LABEL = `Versión ${APP_VERSION}`;
 

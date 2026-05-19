@@ -253,7 +253,7 @@ function renderList(items) {
 
 function createUserCard(user) {
   const card = document.createElement("article");
-  card.className = "access-user-card";
+  card.className = "access-user-card is-collapsed";
   card.dataset.uid = user.uid;
   card.style.setProperty("--access-user-accent", getRoleAccent(user));
 
@@ -262,93 +262,100 @@ function createUserCard(user) {
   const roles = getRoles(user);
   const isProtected = isFixedAdmin(user.uid) && myUid !== user.uid;
   const isOwnUser = myUid === user.uid;
+  const roleSummary = getRoleSummary(user);
 
   card.innerHTML = `
-    <div class="access-user-main">
-      <div class="access-avatar">
-        ${escapeHTML(initialsFrom(name, mail))}
+    <button class="access-user-trigger" type="button" aria-expanded="false">
+      <div class="access-user-main">
+        <div class="access-avatar">
+          ${escapeHTML(initialsFrom(name, mail))}
+        </div>
+
+        <div class="access-identity">
+          <strong class="access-name" title="${escapeHTML(name)}">${escapeHTML(name)}</strong>
+          <span class="access-mail" title="${escapeHTML(mail)}">${escapeHTML(mail || "Sin correo")}</span>
+        </div>
       </div>
 
-      <div class="access-identity">
-        <strong class="access-name" title="${escapeHTML(name)}">${escapeHTML(name)}</strong>
-        <span class="access-mail" title="${escapeHTML(mail)}">${escapeHTML(mail || "Sin correo")}</span>
-      </div>
-    </div>
-
-    <div class="access-meta-row">
-      <span class="access-pill ${user.autorizado ? "access-pill--active" : "access-pill--inactive"}">
-        <i class="bi ${user.autorizado ? "bi-check-circle" : "bi-x-circle"}"></i>
-        ${user.autorizado ? "Cuenta activa" : "Cuenta inactiva"}
-      </span>
-
-      <span class="access-pill">
-        <i class="bi bi-upc-scan"></i>
-        Cédula: ${escapeHTML(user.cedula || "—")}
-      </span>
-
-      ${isOwnUser ? `
-        <span class="access-pill access-pill--protected">
-          <i class="bi bi-person-check"></i>
-          Tu cuenta
+      <div class="access-trigger-meta">
+        <span class="access-pill access-pill--role-summary">
+          <i class="bi bi-key"></i>
+          ${escapeHTML(roleSummary)}
         </span>
-      ` : ""}
 
-      ${isProtected ? `
-        <span class="access-pill access-pill--protected">
-          <i class="bi bi-lock"></i>
-          Protegido
-        </span>
-      ` : ""}
-    </div>
-
-    <div class="access-role-summary">
-      <span class="access-pill">
-        <i class="bi bi-key"></i>
-        ${escapeHTML(getRoleSummary(user))}
-      </span>
-    </div>
-
-    <div class="access-role-editor">
-      <p class="access-role-editor-title">Asignar permisos</p>
-
-      <div class="access-role-grid">
-        ${ROLE_DEFINITIONS.map((role) => {
-          const active = roles.includes(role.key);
-
-          return `
-            <button
-              class="access-role-toggle ${active ? "is-active" : ""} ${isProtected ? "is-locked" : ""}"
-              type="button"
-              data-role="${escapeHTML(role.key)}"
-              ${isProtected ? "disabled" : ""}
-            >
-              <i class="bi bi-${escapeHTML(role.icon)}"></i>
-
-              <span>
-                <strong>${escapeHTML(role.label)}</strong>
-                <small>${escapeHTML(role.help)}</small>
-              </span>
-
-              <span class="role-check">
-                <i class="bi bi-check-lg"></i>
-              </span>
-            </button>
-          `;
-        }).join("")}
+        <i class="bi bi-chevron-down access-trigger-icon" aria-hidden="true"></i>
       </div>
-    </div>
+    </button>
 
-    <div class="access-card-actions">
-      <button class="access-save-btn" type="button" ${isProtected ? "disabled" : "disabled"}>
-        <i class="bi bi-save"></i>
-        Guardar cambios
-      </button>
+    <div class="access-card-panel" hidden>
+      <div class="access-meta-row">
+        <span class="access-pill ${user.autorizado ? "access-pill--active" : "access-pill--inactive"}">
+          <i class="bi ${user.autorizado ? "bi-check-circle" : "bi-x-circle"}"></i>
+          ${user.autorizado ? "Cuenta activa" : "Cuenta inactiva"}
+        </span>
 
-      ${isProtected ? `
-        <p class="access-card-note">Esta cuenta administrativa está protegida para evitar cambios accidentales.</p>
-      ` : `
-        <p class="access-card-note">Activa o desactiva permisos y guarda únicamente cuando hagas cambios.</p>
-      `}
+        <span class="access-pill">
+          <i class="bi bi-upc-scan"></i>
+          Cédula: ${escapeHTML(user.cedula || "—")}
+        </span>
+
+        ${isOwnUser ? `
+          <span class="access-pill access-pill--protected">
+            <i class="bi bi-person-check"></i>
+            Tu cuenta
+          </span>
+        ` : ""}
+
+        ${isProtected ? `
+          <span class="access-pill access-pill--protected">
+            <i class="bi bi-lock"></i>
+            Protegido
+          </span>
+        ` : ""}
+      </div>
+
+      <div class="access-role-editor">
+        <p class="access-role-editor-title">Asignar permisos</p>
+
+        <div class="access-role-grid">
+          ${ROLE_DEFINITIONS.map((role) => {
+            const active = roles.includes(role.key);
+
+            return `
+              <button
+                class="access-role-toggle ${active ? "is-active" : ""} ${isProtected ? "is-locked" : ""}"
+                type="button"
+                data-role="${escapeHTML(role.key)}"
+                ${isProtected ? "disabled" : ""}
+              >
+                <i class="bi bi-${escapeHTML(role.icon)}"></i>
+
+                <span>
+                  <strong>${escapeHTML(role.label)}</strong>
+                  <small>${escapeHTML(role.help)}</small>
+                </span>
+
+                <span class="role-check">
+                  <i class="bi bi-check-lg"></i>
+                </span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="access-card-actions">
+        <button class="access-save-btn" type="button" ${isProtected ? "disabled" : "disabled"}>
+          <i class="bi bi-save"></i>
+          Guardar cambios
+        </button>
+
+        ${isProtected ? `
+          <p class="access-card-note">Esta cuenta administrativa está protegida para evitar cambios accidentales.</p>
+        ` : `
+          <p class="access-card-note">Activa o desactiva permisos y guarda únicamente cuando hagas cambios.</p>
+        `}
+      </div>
     </div>
   `;
 
@@ -358,9 +365,25 @@ function createUserCard(user) {
 }
 
 function bindCardEvents(card, user) {
+  const trigger = card.querySelector(".access-user-trigger");
+  const panel = card.querySelector(".access-card-panel");
   const roleButtons = Array.from(card.querySelectorAll(".access-role-toggle"));
   const saveButton = card.querySelector(".access-save-btn");
   const originalRoles = getRoles(user).slice().sort();
+
+  function setExpanded(expanded) {
+    card.classList.toggle("is-expanded", expanded);
+    card.classList.toggle("is-collapsed", !expanded);
+    trigger?.setAttribute("aria-expanded", String(expanded));
+
+    if (panel) {
+      panel.hidden = !expanded;
+    }
+  }
+
+  trigger?.addEventListener("click", () => {
+    setExpanded(!card.classList.contains("is-expanded"));
+  });
 
   function getSelectedRoles() {
     return roleButtons

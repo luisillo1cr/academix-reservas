@@ -1,0 +1,693 @@
+/* ==========================================================================
+   ACADEMIX CLIENT CLEAN 8
+   Correcciones dedicadas para agenda estudiante, pagos y perfil.
+   Esta hoja debe cargarse al final de todos los estilos heredados.
+   ========================================================================== */
+
+:root{
+  --ax-brand: var(--tenant-primary, #2563EB);
+  --ax-brand-strong: var(--tenant-primary-readable, #2563EB);
+  --ax-success: #22C55E;
+  --ax-danger: #EF4444;
+  --ax-warning: #F59E0B;
+  --ax-radius-xl: 28px;
+  --ax-radius-lg: 22px;
+  --ax-radius-md: 16px;
+}
+
+html[data-theme="light"]{
+  --ax-page: #F5F7FB;
+  --ax-page-soft: #EEF2F7;
+  --ax-surface: #FFFFFF;
+  --ax-surface-2: #F8FAFC;
+  --ax-surface-3: #F1F5F9;
+  --ax-border: rgba(15, 23, 42, .10);
+  --ax-border-strong: rgba(15, 23, 42, .16);
+  --ax-text: #0F172A;
+  --ax-text-soft: #334155;
+  --ax-muted: #64748B;
+  --ax-muted-2: #94A3B8;
+  --ax-shadow: 0 18px 44px rgba(15, 23, 42, .10);
+  --ax-shadow-soft: 0 10px 24px rgba(15, 23, 42, .075);
+  color-scheme: light;
+}
+
+html[data-theme="dark"]{
+  --ax-page: #101114;
+  --ax-page-soft: #17181C;
+  --ax-surface: #1C1D21;
+  --ax-surface-2: #24252A;
+  --ax-surface-3: #2B2D33;
+  --ax-border: rgba(255, 255, 255, .09);
+  --ax-border-strong: rgba(255, 255, 255, .14);
+  --ax-text: #F8FAFC;
+  --ax-text-soft: #CBD5E1;
+  --ax-muted: #94A3B8;
+  --ax-muted-2: #64748B;
+  --ax-shadow: 0 18px 44px rgba(0, 0, 0, .34);
+  --ax-shadow-soft: 0 10px 24px rgba(0, 0, 0, .24);
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom sheets del lado estudiante
+   -------------------------------------------------------------------------- */
+
+.client-bottom-sheet-backdrop{
+  background: rgba(15, 23, 42, .46) !important;
+  backdrop-filter: blur(12px) saturate(112%) !important;
+}
+
+.client-bottom-sheet{
+  width: min(100% - 28px, 430px) !important;
+  margin: 0 auto max(12px, env(safe-area-inset-bottom, 0px)) !important;
+  border-radius: 28px !important;
+  border: 1px solid var(--ax-border) !important;
+  background: var(--ax-surface) !important;
+  color: var(--ax-text) !important;
+  box-shadow: var(--ax-shadow) !important;
+  overflow: hidden !important;
+}
+
+.client-bottom-sheet__handle{
+  background: var(--ax-border-strong) !important;
+}
+
+.client-bottom-sheet__header{
+  padding: 20px 20px 14px !important;
+  border-bottom: 1px solid var(--ax-border) !important;
+  background: var(--ax-surface) !important;
+}
+
+.client-bottom-sheet__header h2{
+  color: var(--ax-text) !important;
+  font-weight: 950 !important;
+  letter-spacing: -.035em !important;
+}
+
+.client-bottom-sheet__header p,
+.client-bottom-sheet-copy{
+  color: var(--ax-muted) !important;
+}
+
+.client-icon-button,
+.client-bottom-sheet .client-icon-button{
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--ax-border) !important;
+  background: var(--ax-surface-2) !important;
+  color: var(--ax-muted) !important;
+  box-shadow: none !important;
+}
+
+.client-icon-button:hover{
+  color: var(--ax-text) !important;
+  border-color: var(--ax-border-strong) !important;
+}
+
+.client-bottom-sheet__body{
+  padding: 16px 20px !important;
+  background: var(--ax-surface) !important;
+  color: var(--ax-text) !important;
+}
+
+.client-reservation-summary{
+  display: grid !important;
+  gap: 10px !important;
+}
+
+.client-reservation-summary > div{
+  border: 1px solid var(--ax-border) !important;
+  border-radius: 16px !important;
+  background: var(--ax-surface-2) !important;
+  box-shadow: none !important;
+  padding: 13px 14px !important;
+}
+
+.client-reservation-summary span{
+  color: var(--ax-muted) !important;
+  font-size: .74rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: .06em !important;
+  font-weight: 850 !important;
+}
+
+.client-reservation-summary strong{
+  display: block !important;
+  margin-top: 4px !important;
+  color: var(--ax-text) !important;
+  font-weight: 950 !important;
+}
+
+.client-bottom-sheet__actions{
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  padding: 16px 20px 20px !important;
+  border-top: 1px solid var(--ax-border) !important;
+  background: var(--ax-surface) !important;
+  box-shadow: none !important;
+}
+
+.client-sheet-primary,
+.client-sheet-danger,
+.client-sheet-secondary{
+  min-height: 46px !important;
+  border-radius: 14px !important;
+  font-weight: 950 !important;
+  box-shadow: none !important;
+  border: 1px solid transparent !important;
+}
+
+.client-sheet-primary{
+  color: #04130A !important;
+  background: var(--ax-success) !important;
+  border-color: color-mix(in srgb, var(--ax-success) 70%, #000 8%) !important;
+}
+
+.client-sheet-danger{
+  color: #FFFFFF !important;
+  background: var(--ax-danger) !important;
+  border-color: color-mix(in srgb, var(--ax-danger) 70%, #000 8%) !important;
+}
+
+.client-sheet-secondary{
+  color: var(--ax-text) !important;
+  background: var(--ax-surface-3) !important;
+  border-color: var(--ax-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Pagos: reemplazo del look oscuro heredado por tema real claro/oscuro
+   -------------------------------------------------------------------------- */
+
+html,
+body.pagos-page,
+body.profile-page{
+  background: var(--ax-page) !important;
+}
+
+body.pagos-page,
+body.profile-page{
+  color: var(--ax-text) !important;
+}
+
+body.pagos-page .container,
+body.pagos-page main.container,
+body.pagos-page .client-main-safe-height,
+body.pagos-page .client-main-with-bottom-nav,
+body.profile-page .profile-shell{
+  width: 100% !important;
+  max-width: 430px !important;
+  min-height: 100svh !important;
+  margin: 0 auto !important;
+  padding: 18px 18px calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing: border-box !important;
+  background:
+    radial-gradient(circle at 50% -20%, color-mix(in srgb, var(--ax-brand) 10%, transparent), transparent 32%),
+    linear-gradient(180deg, var(--ax-page) 0%, var(--ax-page-soft) 100%) !important;
+}
+
+body.pagos-page .pay-card,
+body.profile-page .profile-card,
+body.profile-page .card.profile-card,
+body.profile-page section.profile-card{
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.pagos-page .pay-hero{
+  display: grid !important;
+  grid-template-columns: 54px 1fr !important;
+  gap: 4px 12px !important;
+  align-items: center !important;
+  padding: 6px 4px 8px !important;
+  color: var(--ax-text) !important;
+}
+
+body.pagos-page .pay-hero .icon{
+  grid-row: 1 / span 2 !important;
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 18px !important;
+  color: var(--ax-brand-strong) !important;
+  background: var(--ax-surface) !important;
+  border: 1px solid var(--ax-border) !important;
+  box-shadow: var(--ax-shadow-soft) !important;
+}
+
+body.pagos-page .pay-hero h1,
+body.profile-page .hero-name{
+  color: var(--ax-text) !important;
+}
+
+body.pagos-page .pay-hero .session,
+body.pagos-page #sessionEmail,
+body.profile-page .hero-sub,
+body.profile-page #pfEmail{
+  color: var(--ax-muted) !important;
+}
+
+body.pagos-page .pay-settings-hint,
+body.pagos-page #paymentSettingsHint{
+  border: 1px solid var(--ax-border) !important;
+  border-radius: 20px !important;
+  padding: 14px 16px !important;
+  background: var(--ax-surface) !important;
+  color: var(--ax-text-soft) !important;
+  box-shadow: var(--ax-shadow-soft) !important;
+}
+
+body.pagos-page .pay-settings-hint strong{
+  display: block !important;
+  margin-bottom: 7px !important;
+  color: var(--ax-text) !important;
+  text-transform: uppercase !important;
+  letter-spacing: .06em !important;
+  font-size: .76rem !important;
+}
+
+body.pagos-page .pay-settings-hint span{
+  color: var(--ax-muted) !important;
+  line-height: 1.45 !important;
+}
+
+body.pagos-page .pay-form{
+  overflow: hidden !important;
+  border: 1px solid var(--ax-border) !important;
+  border-radius: 26px !important;
+  background: var(--ax-surface) !important;
+  box-shadow: var(--ax-shadow) !important;
+}
+
+body.pagos-page .pay-form .field{
+  padding: 14px 16px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ax-border) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.pagos-page .pay-form label,
+body.profile-page .profile-info .label,
+body.profile-page .stat-label{
+  color: var(--ax-muted) !important;
+}
+
+body.pagos-page .pay-form input,
+body.pagos-page .pay-form select,
+body.pagos-page .pay-form textarea,
+body.profile-page .edit-form input,
+body.profile-page .edit-form select{
+  min-height: 48px !important;
+  border-radius: 15px !important;
+  border: 1px solid var(--ax-border) !important;
+  background: var(--ax-surface-2) !important;
+  color: var(--ax-text) !important;
+  box-shadow: none !important;
+  color-scheme: light dark !important;
+}
+
+body.pagos-page .pay-form input:focus,
+body.pagos-page .pay-form select:focus,
+body.pagos-page .pay-form textarea:focus,
+body.profile-page .edit-form input:focus,
+body.profile-page .edit-form select:focus{
+  border-color: color-mix(in srgb, var(--ax-brand) 46%, transparent) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ax-brand) 14%, transparent) !important;
+}
+
+body.pagos-page .pay-form select{
+  background-color: var(--ax-surface-2) !important;
+  background-image: none !important;
+}
+
+body.pagos-page .pay-form select option,
+body.profile-page select option{
+  color: var(--ax-text) !important;
+  background: var(--ax-surface) !important;
+}
+
+body.pagos-page .drop,
+body.pagos-page #drop{
+  min-height: 86px !important;
+  border-radius: 18px !important;
+  border: 1.5px dashed color-mix(in srgb, var(--ax-brand) 36%, var(--ax-border)) !important;
+  background: var(--ax-surface-2) !important;
+  color: var(--ax-muted) !important;
+  box-shadow: none !important;
+}
+
+body.pagos-page .pay-actions{
+  padding: 16px !important;
+  background: transparent !important;
+}
+
+body.pagos-page #sendBtn,
+body.pagos-page .pay-actions .btn,
+body.pagos-page button.btn,
+body.profile-page .btn-cta,
+body.profile-page .edit-form button[type="submit"]{
+  min-height: 48px !important;
+  border-radius: 15px !important;
+  color: #04130A !important;
+  background: var(--ax-success) !important;
+  border: 1px solid color-mix(in srgb, var(--ax-success) 72%, #000 8%) !important;
+  box-shadow: none !important;
+  font-weight: 950 !important;
+}
+
+body.pagos-page #sendBtn:hover,
+body.profile-page .btn-cta:hover{
+  filter: brightness(.98) !important;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Perfil estudiante
+   -------------------------------------------------------------------------- */
+
+body.profile-page .pf-card{
+  display: grid !important;
+  gap: 16px !important;
+}
+
+body.profile-page .profile-hero{
+  padding: 18px 16px !important;
+  border: 1px solid var(--ax-border) !important;
+  border-radius: 28px !important;
+  background: var(--ax-surface) !important;
+  color: var(--ax-text) !important;
+  box-shadow: var(--ax-shadow) !important;
+}
+
+body.profile-page .avatar,
+body.profile-page #pfAvatar{
+  color: var(--ax-brand-strong) !important;
+  background: var(--ax-surface-2) !important;
+  border: 1px solid var(--ax-border) !important;
+  box-shadow: none !important;
+}
+
+body.profile-page .tag.info{
+  color: var(--ax-brand-strong) !important;
+  background: color-mix(in srgb, var(--ax-brand) 12%, transparent) !important;
+  border-color: color-mix(in srgb, var(--ax-brand) 26%, transparent) !important;
+}
+
+body.profile-page .tag.success{
+  color: #166534 !important;
+  background: #DCFCE7 !important;
+  border-color: #BBF7D0 !important;
+}
+
+html[data-theme="dark"] body.profile-page .tag.success{
+  color: #BBF7D0 !important;
+  background: rgba(34, 197, 94, .14) !important;
+  border-color: rgba(34, 197, 94, .26) !important;
+}
+
+body.profile-page .hero-stats{
+  gap: 10px !important;
+}
+
+body.profile-page .hero-stats .stat,
+body.profile-page .profile-info .info-row{
+  border: 1px solid var(--ax-border) !important;
+  background: var(--ax-surface-2) !important;
+  color: var(--ax-text) !important;
+  box-shadow: none !important;
+}
+
+body.profile-page .stat-icon{
+  color: var(--ax-brand-strong) !important;
+  background: color-mix(in srgb, var(--ax-brand) 12%, transparent) !important;
+  box-shadow: none !important;
+}
+
+body.profile-page .stat-value,
+body.profile-page .profile-info .value{
+  color: var(--ax-text) !important;
+}
+
+body.profile-page .profile-info{
+  display: grid !important;
+  gap: 10px !important;
+}
+
+body.profile-page .profile-info .info-row{
+  min-height: 52px !important;
+  border-radius: 17px !important;
+  padding: 12px 14px !important;
+}
+
+body.profile-page .edit-form{
+  border: 1px solid var(--ax-border) !important;
+  border-radius: 22px !important;
+  background: var(--ax-surface) !important;
+  box-shadow: var(--ax-shadow-soft) !important;
+}
+
+body.profile-page .edit-form .btn.outline,
+body.profile-page #efCancel{
+  color: var(--ax-text) !important;
+  background: var(--ax-surface-3) !important;
+  border: 1px solid var(--ax-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar cliente coherente en claro/oscuro
+   -------------------------------------------------------------------------- */
+
+body.pagos-page .client-bottom-nav,
+body.profile-page .client-bottom-nav,
+.client-bottom-nav{
+  background: color-mix(in srgb, var(--ax-surface) 94%, transparent) !important;
+  border-top: 1px solid var(--ax-border) !important;
+  box-shadow: 0 -14px 34px rgba(15, 23, 42, .08) !important;
+  backdrop-filter: blur(16px) saturate(120%) !important;
+}
+
+html[data-theme="dark"] .client-bottom-nav{
+  box-shadow: 0 -14px 34px rgba(0, 0, 0, .26) !important;
+}
+
+.client-bottom-nav a,
+.client-bottom-nav button{
+  color: var(--ax-muted) !important;
+}
+
+.client-bottom-nav a.active,
+.client-bottom-nav button.active,
+.client-bottom-nav [aria-current="page"]{
+  color: var(--ax-brand-strong) !important;
+  background: color-mix(in srgb, var(--ax-brand) 12%, transparent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Estados oscuros heredados que no deben sobrevivir en modo claro
+   -------------------------------------------------------------------------- */
+
+html[data-theme="light"] body.pagos-page .pay-form,
+html[data-theme="light"] body.profile-page .profile-hero,
+html[data-theme="light"] body.profile-page .profile-info .info-row,
+html[data-theme="light"] body.profile-page .hero-stats .stat,
+html[data-theme="light"] .client-bottom-sheet{
+  color: #0F172A !important;
+  background-color: #FFFFFF !important;
+}
+
+/* --------------------------------------------------------------------------
+   Clean 8.2: ajustes finales de agenda cliente en tema claro
+   -------------------------------------------------------------------------- */
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav,
+html[data-theme="light"] body.client-agenda-page.has-bottom-nav .client-bottom-nav,
+html[data-theme="light"] body[data-client-tab] .client-bottom-nav {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-top: 1px solid rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 -10px 24px rgba(15, 23, 42, 0.07) !important;
+  color: #64748B !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav::before,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav::after,
+html[data-theme="light"] body.client-agenda-page .client-main-with-bottom-nav::before,
+html[data-theme="light"] body.client-agenda-page .client-main-with-bottom-nav::after,
+html[data-theme="light"] body.client-agenda-page .client-agenda-shell::before,
+html[data-theme="light"] body.client-agenda-page .client-agenda-shell::after {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav a,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav button {
+  color: #64748B !important;
+  background: transparent !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item i,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav a i,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav button i {
+  color: #64748B !important;
+  background: transparent !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item.is-active,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item[aria-current="page"],
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav a.active,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav a.is-active,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav button.active,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav button.is-active {
+  color: var(--ax-brand-strong, #2563EB) !important;
+  background: color-mix(in srgb, var(--ax-brand, #2563EB) 13%, transparent) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item.is-active i,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item[aria-current="page"] i,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav a.active i,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav a.is-active i,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav button.active i,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav button.is-active i {
+  color: var(--ax-brand-strong, #2563EB) !important;
+  background: transparent !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-agenda-back,
+html[data-theme="light"] body.client-agenda-page .client-agenda-calendar,
+html[data-theme="light"] body.client-agenda-page .calendar-header-button,
+html[data-theme="light"] body.client-agenda-page .client-app-header__action {
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  border: 1px solid rgba(226, 232, 240, 0.96) !important;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.10) !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-agenda-back:hover,
+html[data-theme="light"] body.client-agenda-page .client-agenda-calendar:hover,
+html[data-theme="light"] body.client-agenda-page .calendar-header-button:hover,
+html[data-theme="light"] body.client-agenda-page .client-app-header__action:hover {
+  color: var(--ax-brand-strong, #2563EB) !important;
+  border-color: color-mix(in srgb, var(--ax-brand, #2563EB) 28%, #CBD5E1) !important;
+  background: #F8FAFC !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-agenda-shell,
+html[data-theme="light"] body.client-agenda-page .client-main-with-bottom-nav {
+  background: #F7F9FC !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Clean 8.3: corrección directa de agenda cliente
+   -------------------------------------------------------------------------- */
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E2E8F0 !important;
+  box-shadow: 0 -12px 24px rgba(15, 23, 42, 0.08) !important;
+  color: #64748B !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav::before,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav::after {
+  display: none !important;
+  content: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item {
+  color: #64748B !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item i {
+  color: #64748B !important;
+  background: transparent !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item.is-active,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item[aria-current="page"] {
+  color: var(--ax-brand-strong, #2563EB) !important;
+  background: color-mix(in srgb, var(--ax-brand, #2563EB) 14%, transparent) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item.is-active i,
+html[data-theme="light"] body.client-agenda-page .client-bottom-nav__item[aria-current="page"] i {
+  color: var(--ax-brand-strong, #2563EB) !important;
+  background: transparent !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-app-header__title-button,
+html[data-theme="light"] body.client-agenda-page #clientPrevMonthBtn,
+html[data-theme="light"] body.client-agenda-page #clientTodayBtn {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: 13px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.10) !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-app-header__title-button i,
+html[data-theme="light"] body.client-agenda-page #clientPrevMonthBtn i,
+html[data-theme="light"] body.client-agenda-page #clientTodayBtn i {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-app-header__title-button:hover,
+html[data-theme="light"] body.client-agenda-page #clientPrevMonthBtn:hover,
+html[data-theme="light"] body.client-agenda-page #clientTodayBtn:hover {
+  color: var(--ax-brand-strong, #2563EB) !important;
+  border-color: color-mix(in srgb, var(--ax-brand, #2563EB) 26%, #CBD5E1) !important;
+  background: #F8FAFC !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-app-header__title-button:hover i,
+html[data-theme="light"] body.client-agenda-page #clientPrevMonthBtn:hover i,
+html[data-theme="light"] body.client-agenda-page #clientTodayBtn:hover i {
+  color: var(--ax-brand-strong, #2563EB) !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-agenda-shell {
+  background: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%) !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-sheet {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 -24px 50px rgba(15, 23, 42, 0.18) !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-sheet__header {
+  border-bottom: 1px solid #E2E8F0 !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-bottom-sheet__header h2,
+html[data-theme="light"] body.client-agenda-page .client-bottom-sheet__header p,
+html[data-theme="light"] body.client-agenda-page .client-sheet-summary strong,
+html[data-theme="light"] body.client-agenda-page .client-sheet-copy {
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-sheet-summary > div {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+html[data-theme="light"] body.client-agenda-page .client-icon-button {
+  background: #F8FAFC !important;
+  color: #334155 !important;
+  border: 1px solid #E2E8F0 !important;
+}
