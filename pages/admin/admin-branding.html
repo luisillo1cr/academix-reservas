@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ajustes de academia | Academix Reservas</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../../css/style.css?v=2026.05.18.academix.clean.1" />
+  <link rel="icon" href="../../assets/favicon-32x32.png" type="image/x-icon" />
+  <link rel="manifest" href="../../manifest.webmanifest?v=2026.05.18.academix.clean.1" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <link rel="apple-touch-icon" href="../../assets/android-chrome-512x512.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+
+<body data-admin-tab="more" class="has-bottom-nav admin-branding-page">
+  <main class="admin-branding-shell" aria-labelledby="brandingTitle">
+    <header class="admin-branding-hero">
+      <p class="admin-branding-hero__eyebrow">Configuración de marca</p>
+      <h1 id="brandingTitle">Ajustes de academia</h1>
+      <p>Personaliza identidad, tema, sedes, membresías y pagos desde un solo lugar.</p>
+    </header>
+
+    <form id="brandingForm" class="admin-branding-grid" novalidate>
+      <section class="admin-branding-card admin-branding-card--preview" aria-labelledby="previewTitle">
+        <div class="admin-branding-preview">
+          <div class="admin-branding-preview__logo-wrap">
+            <img id="brandingPreviewLogo" src="../../assets/tenants/academix/logo.svg" alt="Logo de academia" />
+          </div>
+          <div>
+            <span id="previewShortName" class="admin-branding-preview__eyebrow">Academix</span>
+            <h2 id="previewSystemName">Academix Reservas</h2>
+            <p id="previewAcademyName">Academix Demo Academy</p>
+          </div>
+        </div>
+
+        <div class="admin-branding-preview__actions">
+          <label class="admin-branding-upload">
+            <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+            <span>Subir logo</span>
+            <input id="brandingLogoFile" type="file" accept="image/*" hidden />
+          </label>
+          <small id="brandingLogoStatus">PNG, JPG, WEBP o SVG. Máximo 3 MB.</small>
+        </div>
+      </section>
+
+      <details class="admin-branding-accordion" open>
+        <summary class="admin-branding-accordion__summary">
+          <span>
+            <small>01</small>
+            <strong>Identidad</strong>
+            <em>Nombre, logo y textos visibles del sistema.</em>
+          </span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </summary>
+
+        <div class="admin-branding-accordion__body">
+          <label class="admin-branding-field">
+            <span>Nombre de academia</span>
+            <input id="academyName" type="text" maxlength="80" required />
+          </label>
+
+          <label class="admin-branding-field">
+            <span>Nombre del sistema</span>
+            <input id="systemName" type="text" maxlength="80" required />
+          </label>
+
+          <label class="admin-branding-field">
+            <span>Nombre corto</span>
+            <input id="shortName" type="text" maxlength="32" required />
+          </label>
+
+          <label class="admin-branding-field">
+            <span>URL del logo</span>
+            <input id="logoUrl" type="url" placeholder="https://..." />
+          </label>
+        </div>
+      </details>
+
+      <details class="admin-branding-accordion" open>
+        <summary class="admin-branding-accordion__summary">
+          <span>
+            <small>02</small>
+            <strong>Tema visual</strong>
+            <em>Modo claro/oscuro y acentos seguros de marca.</em>
+          </span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </summary>
+
+        <div class="admin-branding-accordion__body">
+          <label class="admin-branding-field">
+            <span>Modo base</span>
+            <select id="themeMode">
+              <option value="dark">Oscuro</option>
+              <option value="light">Claro</option>
+            </select>
+          </label>
+
+          <div class="admin-branding-colors">
+            <label>
+              <span>Color principal</span>
+              <input id="primaryColor" type="color" value="#2563EB" />
+            </label>
+
+            <label>
+              <span>Color acento</span>
+              <input id="accentColor" type="color" value="#64748B" />
+            </label>
+
+          </div>
+
+          <div class="admin-theme-preview" aria-hidden="true">
+            <article>
+              <span>Vista previa</span>
+              <strong>Panel de reservas</strong>
+              <button type="button">Confirmar acción</button>
+            </article>
+            <article>
+              <span>Tarjeta</span>
+              <strong>Membresía activa</strong>
+              <small>Los colores de éxito, cancelar y eliminar se mantienen fijos.</small>
+            </article>
+          </div>
+
+          <button id="restoreBrandingDefaults" type="button" class="admin-branding-secondary-btn">
+            Restaurar colores recomendados
+          </button>
+        </div>
+      </details>
+
+      <details class="admin-branding-accordion" open>
+        <summary class="admin-branding-accordion__summary">
+          <span>
+            <small>03</small>
+            <strong>Sedes y membresías</strong>
+            <em>Configura precios, sedes y qué incluye cada membresía.</em>
+          </span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </summary>
+
+        <div class="admin-branding-accordion__body">
+          <label class="admin-branding-field admin-branding-field--compact">
+            <span>Multa por atraso mensual (CRC)</span>
+            <input id="latePaymentFeeCrc" type="number" min="0" step="500" inputmode="numeric" />
+          </label>
+
+          <div class="admin-branding-manager">
+            <div class="admin-branding-manager__title">
+              <div>
+                <h3>Sedes</h3>
+                <p>Agrega las sedes físicas o grupos de atención de la academia.</p>
+              </div>
+              <button id="addSedeBtn" type="button" class="admin-branding-secondary-btn admin-branding-secondary-btn--sm">
+                Agregar sede
+              </button>
+            </div>
+            <div id="sedeRows" class="admin-branding-repeaters" aria-live="polite"></div>
+          </div>
+
+          <div class="admin-branding-manager">
+            <div class="admin-branding-manager__title">
+              <div>
+                <h3>Membresías</h3>
+                <p>Define los planes mensuales y las sedes permitidas por plan.</p>
+              </div>
+              <button id="addPlanBtn" type="button" class="admin-branding-secondary-btn admin-branding-secondary-btn--sm">
+                Agregar membresía
+              </button>
+            </div>
+            <div id="planRows" class="admin-branding-repeaters" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="admin-branding-accordion">
+        <summary class="admin-branding-accordion__summary">
+          <span>
+            <small>04</small>
+            <strong>Pagos y contacto</strong>
+            <em>WhatsApp, SINPE e instrucciones para comprobantes.</em>
+          </span>
+          <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </summary>
+
+        <div class="admin-branding-accordion__body">
+          <label class="admin-branding-field">
+            <span>WhatsApp para comprobantes</span>
+            <input id="whatsappNumber" type="tel" inputmode="numeric" placeholder="50600000000" />
+          </label>
+
+          <label class="admin-branding-field">
+            <span>SINPE Móvil</span>
+            <input id="sinpePhone" type="tel" inputmode="numeric" placeholder="00000000" />
+          </label>
+
+          <label class="admin-branding-field">
+            <span>Titular</span>
+            <input id="accountHolder" type="text" maxlength="90" />
+          </label>
+
+          <label class="admin-branding-field">
+            <span>Banco</span>
+            <input id="bankName" type="text" maxlength="80" />
+          </label>
+
+          <label class="admin-branding-field admin-branding-field--full">
+            <span>Instrucciones de pago</span>
+            <textarea id="paymentInstructions" rows="4" maxlength="400"></textarea>
+          </label>
+        </div>
+      </details>
+
+      <section class="admin-branding-savebar" aria-label="Guardar configuración">
+        <div>
+          <strong>Configuración de academia</strong>
+          <span id="adminBrandingSaveStatus" data-state="idle">Sin cambios pendientes</span>
+        </div>
+
+        <button id="saveBrandingBtn" type="submit" class="admin-branding-primary-btn">
+          Guardar ajustes
+        </button>
+      </section>
+    </form>
+  </main>
+
+  <div id="toast-container"></div>
+  <div id="adminShellMount"></div>
+
+  <script type="module" src="../../js/config/branding-boot.js"></script>
+  <script type="module" src="../../js/admin-branding.js"></script>
+  <script type="module" src="../../js/admin-shell.js"></script>
+  <script type="module" src="../../js/sw-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "docs/**",
+      "site/**",
+      "mkdocs.yml",
+      "requirements-docs.txt",
+      "README-MKDOCS.md"
+    ],
+    "cleanUrls": true
+  },
+  "firestore": {
+    "rules": "firebase-rules/firestore.rules",
+    "indexes": "firebase-rules/firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "firebase-rules/storage.rules"
+  }
+}

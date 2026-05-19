@@ -1,0 +1,398 @@
+/* ============================================================================
+   ACADEMIX VISUAL POLISH V10
+   Correcciones finales sobre hojas directas: roles, bottom nav y calendario.
+   Esta capa debe cargar después de cualquier CSS de página.
+   ============================================================================ */
+
+:root {
+  --ax-v10-success: #22c55e;
+  --ax-v10-success-strong: #16a34a;
+  --ax-v10-danger: #ef4444;
+  --ax-v10-danger-strong: #dc2626;
+  --ax-v10-neutral: #2f343d;
+}
+
+:root[data-theme="light"] {
+  --ax-v10-bg: #f5f7fb;
+  --ax-v10-panel: #ffffff;
+  --ax-v10-panel-2: #f8fafc;
+  --ax-v10-panel-3: #eef2f7;
+  --ax-v10-text: #111827;
+  --ax-v10-text-2: #475569;
+  --ax-v10-muted: #64748b;
+  --ax-v10-line: rgba(15, 23, 42, 0.11);
+  --ax-v10-line-strong: rgba(15, 23, 42, 0.18);
+  --ax-v10-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --ax-v10-bg: #0e1117;
+  --ax-v10-panel: #171b22;
+  --ax-v10-panel-2: #202632;
+  --ax-v10-panel-3: #2a3140;
+  --ax-v10-text: #f8fafc;
+  --ax-v10-text-2: #cbd5e1;
+  --ax-v10-muted: #94a3b8;
+  --ax-v10-line: rgba(226, 232, 240, 0.12);
+  --ax-v10-line-strong: rgba(226, 232, 240, 0.20);
+  --ax-v10-shadow: 0 18px 42px rgba(0, 0, 0, 0.30);
+}
+
+/* --------------------------------------------------------------------------
+   Bottom navigation: evita que hojas directas de página devuelvan el nav a negro.
+   -------------------------------------------------------------------------- */
+
+:root[data-theme="light"] body .admin-bottom-nav,
+:root[data-theme="light"] body .client-bottom-nav,
+:root[data-theme="light"] body .mobile-bottom-nav,
+:root[data-theme="light"] body .bottom-nav,
+:root[data-theme="light"] body.roles-page.has-bottom-nav .admin-bottom-nav,
+:root[data-theme="light"] body.admin-calendar-config-page.has-bottom-nav .admin-bottom-nav {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 -8px 22px rgba(15, 23, 42, 0.08) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+:root[data-theme="dark"] body .admin-bottom-nav,
+:root[data-theme="dark"] body .client-bottom-nav,
+:root[data-theme="dark"] body .mobile-bottom-nav,
+:root[data-theme="dark"] body .bottom-nav {
+  background: rgba(20, 24, 32, 0.98) !important;
+  border-top: 1px solid rgba(226, 232, 240, 0.12) !important;
+  box-shadow: 0 -12px 26px rgba(0, 0, 0, 0.32) !important;
+}
+
+body .admin-bottom-nav :is(a, button, .admin-bottom-nav__item),
+body .client-bottom-nav :is(a, button, .client-bottom-nav__item),
+body .bottom-nav :is(a, button) {
+  color: var(--ax-v10-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body .admin-bottom-nav :is(a.active, a.is-active, button.active, button.is-active, .admin-bottom-nav__item.active, .admin-bottom-nav__item.is-active),
+body .client-bottom-nav :is(a.active, a.is-active, button.active, button.is-active, .client-bottom-nav__item.active, .client-bottom-nav__item.is-active),
+body .bottom-nav :is(a.active, a.is-active, button.active, button.is-active) {
+  color: var(--ax-brand, #2563eb) !important;
+  background: var(--ax-brand-soft, rgba(37, 99, 235, 0.12)) !important;
+  border-radius: 14px !important;
+}
+
+body .admin-bottom-nav :is(i, svg),
+body .client-bottom-nav :is(i, svg),
+body .bottom-nav :is(i, svg) {
+  color: currentColor !important;
+}
+
+/* --------------------------------------------------------------------------
+   Roles: tema claro completo para tarjetas, toggles y paginador.
+   -------------------------------------------------------------------------- */
+
+:root[data-theme="light"] body.roles-page,
+:root[data-theme="light"] body.roles-page .access-shell {
+  background: #f5f7fb !important;
+  color: #111827 !important;
+}
+
+:root[data-theme="light"] body.roles-page :is(
+  .access-command-panel,
+  .access-directory,
+  .access-summary,
+  .access-user-card
+) {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #111827 !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+:root[data-theme="light"] body.roles-page .access-user-card::before {
+  background: var(--ax-brand, #2563eb) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] body.roles-page :is(.access-name, .access-section-head h2, .access-hero h1, .access-summary-card strong) {
+  color: #111827 !important;
+}
+
+:root[data-theme="light"] body.roles-page :is(.access-mail, .access-card-note, .access-hero p:not(.access-kicker), .access-summary-card span) {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] body.roles-page .access-role-toggle {
+  color: #111827 !important;
+  background: #f8fafc !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] body.roles-page .access-role-toggle.is-selected {
+  color: var(--ax-brand, #2563eb) !important;
+  background: var(--ax-brand-soft, rgba(37, 99, 235, 0.12)) !important;
+  border-color: var(--ax-brand-border, rgba(37, 99, 235, 0.30)) !important;
+}
+
+:root[data-theme="light"] body.roles-page .access-role-toggle :is(strong, span, small, i) {
+  color: inherit !important;
+}
+
+:root[data-theme="light"] body.roles-page .access-role-toggle .access-role-check {
+  color: var(--ax-brand, #2563eb) !important;
+  background: rgba(37, 99, 235, 0.10) !important;
+  border-color: rgba(37, 99, 235, 0.22) !important;
+}
+
+:root[data-theme="light"] body.roles-page .access-pill {
+  color: #334155 !important;
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] body.roles-page .access-pill--active {
+  color: #166534 !important;
+  background: rgba(34, 197, 94, 0.12) !important;
+  border-color: rgba(34, 197, 94, 0.28) !important;
+}
+
+:root[data-theme="light"] body.roles-page .access-save-btn {
+  color: #052e16 !important;
+  background: linear-gradient(180deg, var(--ax-v10-success), var(--ax-v10-success-strong)) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] body.roles-page :is(.access-page-btn, .access-pager button) {
+  color: #334155 !important;
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] body.roles-page :is(.access-page-btn:disabled, .access-pager button:disabled) {
+  color: #94a3b8 !important;
+  background: #f1f5f9 !important;
+  opacity: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Calendario admin: modal y controles sin islas oscuras en tema claro.
+   -------------------------------------------------------------------------- */
+
+:root[data-theme="light"] body.admin-calendar-config-page,
+:root[data-theme="light"] body.admin-calendar-config-page .calendar-admin-shell,
+:root[data-theme="light"] body.admin-calendar-config-page .calendar-admin-page {
+  background: #f5f7fb !important;
+  color: #111827 !important;
+}
+
+:root[data-theme="light"] body.admin-calendar-config-page :is(
+  .calendar-stats-row,
+  .calendar-class-card,
+  .calendar-empty-state,
+  .calendar-action-button span,
+  .calendar-day-pill,
+  .modal-box,
+  .calendar-class-sheet,
+  .calendar-exception-sheet,
+  .calendar-modal-head,
+  .calendar-modal-body,
+  .modal-buttons
+) {
+  color: #111827 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08) !important;
+}
+
+:root[data-theme="light"] body.admin-calendar-config-page .modal-box {
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18) !important;
+}
+
+body.admin-calendar-config-page .calendar-modal-close,
+body.admin-calendar-config-page .modal-close,
+body.admin-calendar-config-page .modal-box button[aria-label="Cerrar"] {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  color: var(--ax-v10-text-2) !important;
+  background: var(--ax-v10-panel-2) !important;
+  border: 1px solid var(--ax-v10-line) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-modal-close:hover,
+body.admin-calendar-config-page .modal-close:hover,
+body.admin-calendar-config-page .modal-box button[aria-label="Cerrar"]:hover {
+  color: var(--ax-v10-text) !important;
+  background: var(--ax-v10-panel-3) !important;
+}
+
+body.admin-calendar-config-page .calendar-modal-close span,
+body.admin-calendar-config-page .modal-close span,
+body.admin-calendar-config-page .modal-box button[aria-label="Cerrar"] span {
+  color: currentColor !important;
+  line-height: 1 !important;
+  font-size: 1.25rem !important;
+  font-weight: 500 !important;
+}
+
+body.admin-calendar-config-page .calendar-switch {
+  min-height: auto !important;
+  padding: 14px !important;
+  border-radius: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  color: var(--ax-v10-text) !important;
+  background: var(--ax-v10-panel) !important;
+  background-image: none !important;
+  border: 1px solid var(--ax-v10-line) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] body.admin-calendar-config-page .calendar-switch {
+  background: #f8fafc !important;
+}
+
+body.admin-calendar-config-page .calendar-switch__content {
+  min-width: 0 !important;
+  display: grid !important;
+  gap: 3px !important;
+}
+
+body.admin-calendar-config-page .calendar-switch__content strong {
+  color: var(--ax-v10-text) !important;
+  font-size: 0.88rem !important;
+}
+
+body.admin-calendar-config-page .calendar-switch__content span {
+  color: var(--ax-v10-muted) !important;
+  font-size: 0.76rem !important;
+}
+
+body.admin-calendar-config-page .calendar-switch__control {
+  flex: 0 0 auto !important;
+  width: 52px !important;
+  height: 30px !important;
+}
+
+body.admin-calendar-config-page .calendar-switch__track {
+  background: var(--ax-v10-panel-3) !important;
+  border: 1px solid var(--ax-v10-line-strong) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-switch__track::after {
+  width: 22px !important;
+  height: 22px !important;
+  top: 3px !important;
+  left: 3px !important;
+  background: #ffffff !important;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18) !important;
+}
+
+body.admin-calendar-config-page .calendar-switch__control input:checked + .calendar-switch__track {
+  background: linear-gradient(180deg, var(--ax-v10-success), var(--ax-v10-success-strong)) !important;
+  border-color: rgba(34, 197, 94, 0.38) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-switch__control input:checked + .calendar-switch__track::after {
+  transform: translateX(22px) !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button span {
+  color: var(--ax-v10-text) !important;
+  background: var(--ax-v10-panel) !important;
+  border-color: var(--ax-v10-line) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button span i {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: currentColor !important;
+  font-size: 1.1rem !important;
+}
+
+body.admin-calendar-config-page .calendar-action-button--primary span,
+body.admin-calendar-config-page .calendar-day-pill.is-active {
+  color: var(--ax-brand-contrast, #ffffff) !important;
+  background: var(--ax-brand, #2563eb) !important;
+  border-color: var(--ax-brand-border, rgba(37, 99, 235, 0.30)) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-save-area {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 10px 0 0 !important;
+}
+
+body.admin-calendar-config-page .calendar-save-button {
+  color: #052e16 !important;
+  background: linear-gradient(180deg, var(--ax-v10-success), var(--ax-v10-success-strong)) !important;
+  border: 1px solid rgba(34, 197, 94, 0.34) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .modal-buttons {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page :is(#btnCreateSave, #btnEditSave, #btnSpecialSave, .modal-buttons .button-primary) {
+  color: #052e16 !important;
+  background: linear-gradient(180deg, var(--ax-v10-success), var(--ax-v10-success-strong)) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page :is(#btnCreateCancel, #btnEditCancel, #btnSpecialLoadDay, .modal-buttons .button-secondary) {
+  color: var(--ax-v10-text) !important;
+  background: var(--ax-v10-neutral) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] body.admin-calendar-config-page :is(#btnCreateCancel, #btnEditCancel, #btnSpecialLoadDay, .modal-buttons .button-secondary) {
+  color: #111827 !important;
+  background: #eef2f7 !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+body.admin-calendar-config-page :is(#btnEditDelete, #btnSpecialClear, .modal-buttons .button-danger) {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, var(--ax-v10-danger), var(--ax-v10-danger-strong)) !important;
+  border-color: rgba(239, 68, 68, 0.34) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] body.admin-calendar-config-page :is(input, select, textarea),
+:root[data-theme="light"] body.admin-calendar-config-page .modal-field :is(input, select, textarea) {
+  color: #111827 !important;
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow: none !important;
+}
+
+/* Evita sombras inferiores tipo mancha en páginas con bottom nav. */
+:root[data-theme="light"] body.roles-page::after,
+:root[data-theme="light"] body.admin-calendar-config-page::after,
+:root[data-theme="light"] body.roles-page .access-shell::after,
+:root[data-theme="light"] body.admin-calendar-config-page .calendar-admin-shell::after {
+  display: none !important;
+  content: none !important;
+}

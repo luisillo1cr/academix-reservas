@@ -1,0 +1,125 @@
+/* ==========================================================================
+   LAYOUT / SHELL
+   Base global de superficies y contenedores.
+   ========================================================================== */
+
+.container{
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  padding:16px;
+}
+
+.logo-img{
+  width:112px;
+  height:112px;
+  object-fit:cover;
+  border-radius:50%;
+  margin:0 auto 10px;
+}
+
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+body.auth-center{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  min-height:100dvh;
+}
+
+.client-main-safe-height{
+  min-height:100svh;
+  min-height:100dvh;
+}
+
+.client-main-with-bottom-nav{
+  padding-bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+body.has-bottom-nav{
+  padding-bottom:calc(82px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (display-mode:standalone){
+  body.has-bottom-nav{
+    padding-bottom:calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+}
+/* ==========================================================================
+   CLIENT DASHBOARD - FIX ESPACIO INFERIOR / NAVBAR
+   Corrige la franja negra entre el contenido y el bottom nav.
+   ========================================================================== */
+
+html,
+body.client-agenda-page{
+  background:#1e1e1e !important;
+}
+
+body.client-agenda-page{
+  min-height:100dvh !important;
+  padding-bottom:0 !important;
+  overflow-x:hidden !important;
+}
+
+/* Fondo fijo detrás del navbar para que nunca aparezca el fondo negro externo */
+body.client-agenda-page::after{
+  content:"";
+  position:fixed;
+  left:50%;
+  right:auto;
+  bottom:0;
+  width:min(100vw, 430px);
+  height:calc(86px + env(safe-area-inset-bottom, 0px));
+  transform:translateX(-50%);
+  background:#1e1e1e;
+  pointer-events:none;
+  z-index:19900;
+}
+
+/* El shell debe llegar hasta el navbar, pero sin crear un hueco gigante */
+body.client-agenda-page .client-agenda-shell{
+  position:relative;
+  min-height:100dvh !important;
+  padding-bottom:calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  background:
+    radial-gradient(circle at 16% 0%, rgba(218,198,20,.10), transparent 24%),
+    linear-gradient(180deg, #111111 0%, #1e1e1e 42%, #1b1b1b 100%) !important;
+}
+
+/* La sección de clases no debe empujar espacio adicional al final */
+body.client-agenda-page .client-classes-section{
+  margin-bottom:0 !important;
+  padding-bottom:0 !important;
+}
+
+body.client-agenda-page .client-class-list{
+  margin-bottom:0 !important;
+  padding-bottom:0 !important;
+}
+
+body.client-agenda-page .client-class-list::after{
+  display:none !important;
+  content:none !important;
+}
+
+/* Navbar siempre por encima del fondo fijo */
+body.client-agenda-page .client-bottom-nav{
+  z-index:20000 !important;
+  bottom:0 !important;
+  background:rgba(30,30,30,.98) !important;
+  border-top:1px solid rgba(228,228,228,.10) !important;
+  box-shadow:
+    0 -1px 0 rgba(255,255,255,.03),
+    0 -12px 28px rgba(0,0,0,.45) !important;
+}

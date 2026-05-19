@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Centro de accesos - Academix Reservas</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../../css/style.css?v=2026.05.18.academix.clean.1" />
+
+  <link rel="icon" href="../../assets/favicon-32x32.png" type="image/x-icon" />
+  <link rel="manifest" href="../../manifest.webmanifest?v=2026.05.18.academix.clean.1" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <link rel="apple-touch-icon" href="../../assets/android-chrome-512x512.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+
+<body class="roles-page has-bottom-nav" data-admin-tab="more">
+  <main class="access-shell">
+    <header class="access-hero">
+      <p class="access-kicker">Administración</p>
+      <h1>Centro de accesos</h1>
+      <p>Controla quién puede administrar, enseñar o reservar dentro del sistema.</p>
+    </header>
+
+    <section class="access-summary" aria-label="Resumen de usuarios y roles">
+      <article class="access-summary-card">
+        <span>Total</span>
+        <strong id="statTotalUsers">0</strong>
+      </article>
+
+      <article class="access-summary-card">
+        <span>Admins</span>
+        <strong id="statAdmins">0</strong>
+      </article>
+
+      <article class="access-summary-card">
+        <span>Profesores</span>
+        <strong id="statProfessors">0</strong>
+      </article>
+
+      <article class="access-summary-card">
+        <span>Estudiantes</span>
+        <strong id="statStudents">0</strong>
+      </article>
+    </section>
+
+    <section class="access-command-panel" aria-labelledby="accessSearchTitle">
+      <div class="access-section-head">
+        <div>
+          <p>Directorio</p>
+          <h2 id="accessSearchTitle">Buscar usuario</h2>
+        </div>
+
+        <span id="total" class="access-total-pill">0 usuarios</span>
+      </div>
+
+      <label class="access-search" for="fGlobal">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input
+          id="fGlobal"
+          type="search"
+          placeholder="Nombre, cédula o correo"
+          autocomplete="off"
+        />
+      </label>
+
+      <div class="access-filter-rail" aria-label="Filtros rápidos de rol">
+        <button class="access-filter-chip is-active" type="button" data-role-filter="">
+          Todos
+        </button>
+
+        <button class="access-filter-chip" type="button" data-role-filter="admin">
+          Admins
+        </button>
+
+        <button class="access-filter-chip" type="button" data-role-filter="professor">
+          Profesores
+        </button>
+
+        <button class="access-filter-chip" type="button" data-role-filter="student">
+          Estudiantes
+        </button>
+
+        <button class="access-filter-chip" type="button" data-role-filter="none">
+          Sin rol
+        </button>
+      </div>
+    </section>
+
+    <section class="access-directory" aria-labelledby="accessDirectoryTitle">
+      <div class="access-section-head access-section-head--compact">
+        <div>
+          <p>Permisos</p>
+          <h2 id="accessDirectoryTitle">Usuarios registrados</h2>
+        </div>
+      </div>
+
+      <section id="list" class="access-list" aria-live="polite"></section>
+
+      <div id="empty" class="access-empty" hidden>
+        <i class="bi bi-person-slash" aria-hidden="true"></i>
+        <strong>Sin resultados</strong>
+        <span>No hay usuarios que coincidan con la búsqueda o el filtro actual.</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container"></div>
+  <div id="adminShellMount"></div>
+
+  <script type="module" src="../../js/admin-roles.js"></script>
+  <script type="module" src="../../js/admin-shell.js"></script>
+  <script type="module" src="../../js/config/branding-boot.js"></script>
+  <script type="module" src="../../js/sw-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,1320 @@
+/* ==========================================================================
+   PAGES / CLIENT DASHBOARD
+   Agenda móvil cliente estilo SlotFlex dark premium.
+   Paleta base: #1e1e1e, #e4e4e4, #565656, #dac614, #7f7f7f
+   ========================================================================== */
+
+:root{
+  --client-black:#1e1e1e;
+  --client-deep:#000000;
+  --client-surface:#252525;
+  --client-surface-2:#303030;
+  --client-surface-3:#3a3a3a;
+  --client-border:rgba(228,228,228,.11);
+
+  --client-text:#e4e4e4;
+  --client-text-soft:#b8b8b8;
+  --client-muted:#7f7f7f;
+
+  --client-yellow:#dac614;
+  --client-yellow-strong:#c7b70f;
+  --client-yellow-soft:rgba(218,198,20,.15);
+
+  --client-success:#22c55e;
+  --client-success-soft:rgba(34,197,94,.16);
+  --client-danger:#ef4444;
+
+  --client-shadow-xs:0 3px 8px rgba(0,0,0,.22);
+  --client-shadow-sm:0 8px 18px rgba(0,0,0,.28);
+  --client-shadow-md:0 14px 30px rgba(0,0,0,.34);
+  --client-shadow-lg:0 24px 54px rgba(0,0,0,.46);
+}
+
+/* --------------------------------------------------------------------------
+   Base de pantalla
+   -------------------------------------------------------------------------- */
+
+html{
+  background:#000;
+}
+
+body.client-agenda-page{
+  min-height:100svh;
+  margin:0;
+  background:#000;
+  color:var(--client-text);
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+
+body.client-agenda-page.has-bottom-nav{
+  padding-bottom:0 !important;
+}
+
+body.client-agenda-page .client-cta,
+body.client-agenda-page #toggleNav,
+body.client-agenda-page #sidebar,
+body.client-agenda-page .header{
+  display:none !important;
+}
+
+.client-agenda-shell{
+  width:100%;
+  max-width:430px;
+  min-height:100svh;
+  margin:0 auto;
+  padding:16px 18px calc(84px + env(safe-area-inset-bottom, 0px));
+  box-sizing:border-box;
+  color:var(--client-text);
+  background:
+    radial-gradient(circle at 16% 0%, rgba(218,198,20,.10), transparent 24%),
+    linear-gradient(180deg, #111111 0%, #1e1e1e 42%, #1b1b1b 100%);
+  overflow-x:hidden;
+  overflow-y:visible;
+}
+
+.client-main,
+.client-dashboard-main,
+.client-content,
+.client-date-section,
+.client-filter-section,
+.client-classes-section{
+  min-height:auto !important;
+  overflow:visible !important;
+}
+
+/* --------------------------------------------------------------------------
+   Pull to refresh
+   -------------------------------------------------------------------------- */
+
+.client-pull-refresh{
+  position:fixed;
+  top:calc(10px + env(safe-area-inset-top, 0px));
+  left:50%;
+  z-index:32000;
+  transform:translate(-50%, -140%);
+  min-height:34px;
+  padding:7px 13px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--client-text);
+  background:rgba(37,37,37,.96);
+  border:1px solid rgba(218,198,20,.24);
+  box-shadow:var(--client-shadow-md);
+  opacity:0;
+  pointer-events:none;
+  transition:transform .24s ease, opacity .24s ease;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+
+.client-agenda-shell.is-pulling .client-pull-refresh,
+.client-pull-refresh.is-visible{
+  transform:translate(-50%, 0);
+  opacity:1;
+}
+
+.client-pull-refresh__spinner{
+  width:14px;
+  height:14px;
+  border-radius:999px;
+  border:2px solid rgba(218,198,20,.25);
+  border-top-color:var(--client-yellow);
+}
+
+.client-agenda-shell.is-refreshing .client-pull-refresh__spinner,
+.client-pull-refresh.is-refreshing .client-pull-refresh__spinner{
+  animation:clientPullSpin .8s linear infinite;
+}
+
+.client-pull-refresh__text{
+  color:var(--client-text);
+  font-size:.73rem;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.client-agenda-shell.is-refreshing .client-date-section,
+.client-agenda-shell.is-refreshing .client-filter-section,
+.client-agenda-shell.is-refreshing .client-classes-section{
+  opacity:.58;
+  transform:translateY(4px);
+  transition:opacity .2s ease, transform .2s ease;
+}
+
+@keyframes clientPullSpin{
+  to{ transform:rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.client-app-header{
+  display:grid;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.client-app-header__top{
+  min-height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.client-app-header__brand{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.client-app-header__logo{
+  width:34px;
+  height:34px;
+  min-width:34px;
+  border-radius:12px;
+  object-fit:cover;
+  background:#252525;
+  border:1px solid rgba(228,228,228,.10);
+  box-shadow:var(--client-shadow-sm);
+}
+
+.client-app-header__brand-name{
+  margin:0;
+  max-width:170px;
+  overflow:hidden;
+  color:var(--client-yellow);
+  font-size:.78rem;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:-.02em;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.client-app-header__actions{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+.client-app-header__notification,
+.client-app-header__avatar{
+  width:36px;
+  height:36px;
+  min-width:36px;
+  border:1px solid rgba(228,228,228,.10);
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  font-size:.88rem;
+  font-weight:900;
+  box-shadow:var(--client-shadow-sm);
+}
+
+.client-app-header__notification{
+  color:var(--client-text);
+  background:#252525;
+}
+
+.client-app-header__avatar{
+  color:#1e1e1e;
+  background:var(--client-yellow);
+  border-color:rgba(218,198,20,.55);
+}
+
+.client-app-header__titlebar{
+  min-height:34px;
+  display:grid;
+  grid-template-columns:34px 1fr 34px;
+  align-items:center;
+  gap:8px;
+  margin-top:2px;
+}
+
+.client-app-header__copy{
+  min-width:0;
+  text-align:center;
+}
+
+.client-app-header__eyebrow{
+  margin:0 0 2px;
+  color:var(--client-yellow);
+  font-size:.68rem;
+  font-weight:900;
+  line-height:1;
+}
+
+.client-app-header h1,
+#clientGreeting{
+  margin:0;
+  overflow:hidden;
+  color:var(--client-text);
+  font-size:1rem;
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-.035em;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+.client-app-header__title-button,
+.client-app-header__title-icon{
+  width:34px;
+  height:34px;
+  border:1px solid rgba(228,228,228,.10);
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--client-muted);
+  background:#252525;
+  box-shadow:var(--client-shadow-sm);
+  cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, color .18s ease, background .18s ease;
+}
+
+.client-app-header__title-button:hover{
+  color:var(--client-yellow);
+  background:#303030;
+  transform:translateY(-1px);
+  box-shadow:var(--client-shadow-md);
+}
+
+.client-app-header__title-button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:var(--client-shadow-xs);
+}
+
+/* --------------------------------------------------------------------------
+   Banner de mensualidad
+   -------------------------------------------------------------------------- */
+
+.membership-banner{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  margin:0 0 14px;
+  border-radius:16px;
+  color:var(--client-text);
+  background:rgba(218,198,20,.10);
+  border:1px solid rgba(218,198,20,.26);
+  box-shadow:var(--client-shadow-sm);
+}
+
+.membership-banner[hidden]{
+  display:none !important;
+}
+
+.membership-banner__icon{
+  width:34px;
+  height:34px;
+  min-width:34px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--client-yellow);
+  background:rgba(218,198,20,.10);
+}
+
+.membership-banner__content{
+  min-width:0;
+  flex:1;
+  display:grid;
+  gap:2px;
+}
+
+.membership-banner__content strong{
+  color:var(--client-text);
+  font-size:.86rem;
+  line-height:1.2;
+}
+
+.membership-banner__content span{
+  color:var(--client-muted);
+  font-size:.75rem;
+  line-height:1.35;
+}
+
+.membership-banner__action{
+  min-height:32px;
+  padding:0 12px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#1e1e1e;
+  text-decoration:none;
+  font-size:.76rem;
+  font-weight:900;
+  background:var(--client-yellow);
+}
+
+/* --------------------------------------------------------------------------
+   Secciones
+   -------------------------------------------------------------------------- */
+
+.client-date-section{
+  margin-top:8px;
+  margin-bottom:10px;
+}
+
+.client-classes-section{
+  margin-top:4px;
+  margin-bottom:12px;
+}
+
+.client-section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:8px;
+  text-align:center;
+}
+
+.client-section-heading > div{
+  width:100%;
+}
+
+.client-section-heading--compact{
+  margin-top:4px;
+  margin-bottom:8px;
+}
+
+.client-section-kicker,
+#currentMonthLabel{
+  margin:0 0 3px;
+  color:var(--client-muted);
+  font-size:.68rem;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  line-height:1;
+}
+
+.client-section-heading h2,
+#dateRailTitle,
+#selectedDateTitle{
+  margin:0;
+  color:var(--client-text);
+  font-size:1rem;
+  font-weight:900;
+  line-height:1.12;
+  letter-spacing:-.035em;
+}
+
+/* --------------------------------------------------------------------------
+   Rail de fechas
+   -------------------------------------------------------------------------- */
+
+.client-date-rail,
+#clientDateRail{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:2px 2px 10px;
+  margin:0 -2px 6px;
+  scroll-snap-type:x mandatory;
+  -ms-overflow-style:none;
+  scrollbar-width:none;
+}
+
+.client-date-rail::-webkit-scrollbar,
+#clientDateRail::-webkit-scrollbar{
+  display:none;
+}
+
+.client-date-pill{
+  width:58px;
+  min-width:58px;
+  height:58px;
+  min-height:58px;
+  padding:6px;
+  border:1px solid rgba(228,228,228,.10);
+  border-radius:999px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  color:var(--client-text);
+  background:#252525;
+  box-shadow:var(--client-shadow-sm);
+  cursor:pointer;
+  scroll-snap-align:start;
+  flex:0 0 auto;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.client-date-pill:hover{
+  transform:translateY(-1px);
+  box-shadow:var(--client-shadow-md);
+  background:#303030;
+}
+
+.client-date-pill span{
+  color:var(--client-muted);
+  font-size:.60rem;
+  font-weight:900;
+  letter-spacing:.06em;
+  line-height:1;
+}
+
+.client-date-pill strong{
+  color:var(--client-text);
+  font-size:1.18rem;
+  font-weight:900;
+  line-height:1;
+}
+
+.client-date-pill.is-active{
+  color:#1e1e1e;
+  background:var(--client-yellow);
+  border-color:var(--client-yellow);
+  box-shadow:0 10px 22px rgba(218,198,20,.26);
+}
+
+.client-date-pill.is-active span,
+.client-date-pill.is-active strong{
+  color:#1e1e1e;
+}
+
+.client-date-pill.is-preview{
+  opacity:.85;
+}
+
+/* --------------------------------------------------------------------------
+   Filtro
+   -------------------------------------------------------------------------- */
+
+.client-filter-section{
+  margin:4px 0 14px;
+}
+
+.client-filter-select,
+#clientClassFilter{
+  width:100%;
+  height:42px;
+  min-height:42px;
+  padding:0 12px;
+  border:1px solid rgba(228,228,228,.10);
+  border-radius:6px;
+  display:block;
+  color:var(--client-text-soft);
+  background:#252525;
+  box-shadow:var(--client-shadow-xs);
+  font:inherit;
+  font-size:.82rem;
+  outline:none;
+  appearance:auto;
+}
+
+.client-filter-select:focus,
+#clientClassFilter:focus{
+  border-color:rgba(218,198,20,.55);
+  box-shadow:0 0 0 4px rgba(218,198,20,.13);
+}
+
+/* --------------------------------------------------------------------------
+   Cards de clases
+   -------------------------------------------------------------------------- */
+
+.client-class-list{
+  display:grid;
+  gap:9px;
+}
+
+.client-class-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:66px 1fr;
+  grid-template-areas:
+    "time body"
+    "time cta";
+  gap:9px;
+  padding:12px;
+  border:1px solid rgba(228,228,228,.10);
+  border-radius:16px;
+  background:#252525;
+  box-shadow:var(--client-shadow-md);
+  overflow:hidden;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.client-class-card:hover{
+  transform:translateY(-1px);
+  box-shadow:var(--client-shadow-lg);
+  border-color:rgba(218,198,20,.22);
+}
+
+.client-class-card::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:14px;
+  bottom:14px;
+  width:3px;
+  border-radius:999px;
+  background:var(--client-yellow);
+}
+
+.client-class-card__time{
+  grid-area:time;
+  min-width:0;
+  padding-left:5px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  gap:4px;
+}
+
+.client-class-card__time strong{
+  color:var(--client-text);
+  font-size:1.28rem;
+  font-weight:900;
+  line-height:1.02;
+  letter-spacing:-.035em;
+}
+
+.client-class-card__time span{
+  color:var(--client-muted);
+  font-size:.66rem;
+  font-weight:700;
+  line-height:1.2;
+}
+
+.client-class-card__body{
+  grid-area:body;
+  min-width:0;
+}
+
+.client-class-card__topline{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.client-class-card__topline h3{
+  margin:0;
+  overflow:hidden;
+  color:var(--client-text);
+  font-size:.90rem;
+  font-weight:900;
+  line-height:1.1;
+  letter-spacing:-.02em;
+  text-overflow:ellipsis;
+}
+
+.client-class-card__badge{
+  min-height:22px;
+  padding:0 8px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#1e1e1e;
+  background:var(--client-yellow);
+  border:1px solid rgba(218,198,20,.45);
+  font-size:.63rem;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.client-class-card__badge.is-full{
+  color:#fecaca;
+  background:rgba(239,68,68,.12);
+  border-color:rgba(239,68,68,.22);
+}
+
+.client-class-card__meta{
+  margin:6px 0 8px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  color:var(--client-muted);
+  font-size:.72rem;
+  font-weight:800;
+}
+
+.client-class-card__capacity{
+  height:6px;
+  overflow:hidden;
+  border-radius:999px;
+  background:#565656;
+}
+
+.client-class-card__capacity span{
+  display:block;
+  height:100%;
+  min-width:0;
+  border-radius:inherit;
+  background:var(--client-yellow);
+}
+
+.client-class-card__cta{
+  grid-area:cta;
+  min-height:36px;
+  border:0;
+  border-radius:12px;
+  color:#1e1e1e;
+  background:var(--client-yellow);
+  font-size:.80rem;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:none;
+  transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.client-class-card__cta:hover{
+  transform:translateY(-1px);
+  box-shadow:var(--client-shadow-sm);
+}
+
+.client-class-card__cta.is-reserved{
+  color:#e4e4e4;
+  background:#565656;
+}
+
+.client-class-card__cta.is-warning{
+  color:#1e1e1e;
+  background:var(--client-yellow);
+}
+
+.client-class-card__cta:disabled{
+  color:#b8b8b8;
+  background:#565656;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+
+/* --------------------------------------------------------------------------
+   Empty states y skeletons
+   -------------------------------------------------------------------------- */
+
+.client-empty-state,
+.client-empty-state--inline{
+  padding:14px;
+  border:1px dashed rgba(228,228,228,.14);
+  border-radius:14px;
+  color:var(--client-muted);
+  background:#252525;
+  text-align:center;
+  font-size:.82rem;
+  line-height:1.45;
+  box-shadow:none;
+}
+
+.client-date-skeleton,
+.client-class-skeleton{
+  border-radius:16px;
+  background:linear-gradient(90deg, #252525 0%, #303030 48%, #252525 100%);
+  background-size:180% 100%;
+  animation:clientSkeleton 1.1s ease-in-out infinite;
+}
+
+.client-date-skeleton{
+  width:58px;
+  min-width:58px;
+  height:58px;
+  border-radius:999px;
+}
+
+.client-class-skeleton{
+  min-height:100px;
+}
+
+@keyframes clientSkeleton{
+  0%{ background-position:100% 0; }
+  100%{ background-position:-100% 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Sheet / modal de reserva y cancelación
+   -------------------------------------------------------------------------- */
+
+#clientSheetMount{
+  position:fixed;
+  inset:0;
+  z-index:31000;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+#clientSheetMount:empty{
+  display:none;
+}
+
+#clientSheetMount:not(:empty){
+  pointer-events:auto;
+}
+
+.client-bottom-sheet-backdrop{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:16px;
+  background:rgba(0,0,0,.62);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  opacity:0;
+  transition:opacity .18s ease;
+  overflow:hidden;
+}
+
+.client-bottom-sheet-backdrop.is-open{
+  opacity:1;
+}
+
+.client-bottom-sheet{
+  width:min(100%, 430px);
+  max-height:min(82svh, 700px);
+  overflow:auto;
+  border-radius:22px;
+  background:#1e1e1e;
+  border:1px solid rgba(228,228,228,.12);
+  box-shadow:0 24px 54px rgba(0,0,0,.58);
+  padding:12px 14px 14px;
+  transform:translateY(16px);
+  transition:transform .18s ease;
+  scrollbar-width:none;
+}
+
+.client-bottom-sheet::-webkit-scrollbar{
+  display:none;
+}
+
+.client-bottom-sheet-backdrop.is-open .client-bottom-sheet{
+  transform:translateY(0);
+}
+
+.client-bottom-sheet__handle{
+  width:54px;
+  height:5px;
+  border-radius:999px;
+  background:#565656;
+  margin:0 auto 12px;
+}
+
+.client-bottom-sheet__header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+
+.client-bottom-sheet__header h2{
+  margin:0;
+  color:var(--client-text);
+  font-size:1rem;
+  font-weight:900;
+}
+
+.client-bottom-sheet__header p{
+  margin:4px 0 0;
+  color:var(--client-muted);
+  font-size:.80rem;
+  line-height:1.35;
+}
+
+.client-bottom-sheet__body{
+  color:var(--client-text-soft);
+}
+
+.client-bottom-sheet__actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+
+.client-icon-button{
+  width:38px;
+  height:38px;
+  border:1px solid rgba(228,228,228,.10);
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--client-muted);
+  background:#252525;
+  cursor:pointer;
+}
+
+.client-reservation-summary{
+  display:grid;
+  gap:10px;
+}
+
+.client-reservation-summary > div{
+  padding:12px 14px;
+  border:1px solid rgba(228,228,228,.09);
+  border-radius:14px;
+  display:grid;
+  gap:2px;
+  background:#252525;
+}
+
+.client-reservation-summary span{
+  color:var(--client-muted);
+  font-size:.72rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+
+.client-reservation-summary strong{
+  color:var(--client-text);
+  font-size:.90rem;
+  font-weight:900;
+}
+
+.client-sheet-copy{
+  margin:0;
+  color:var(--client-text-soft);
+  font-size:.88rem;
+  line-height:1.55;
+}
+
+.client-sheet-primary,
+.client-sheet-secondary,
+.client-sheet-danger{
+  min-height:40px;
+  border:0;
+  border-radius:12px;
+  font:inherit;
+  font-size:.84rem;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.client-sheet-primary{
+  color:#1e1e1e;
+  background:var(--client-yellow);
+}
+
+.client-sheet-secondary{
+  color:#e4e4e4;
+  background:#565656;
+}
+
+.client-sheet-danger{
+  color:#fff;
+  background:#ef4444;
+}
+
+.client-sheet-primary:disabled,
+.client-sheet-secondary:disabled,
+.client-sheet-danger:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Ajuste local del bottom nav cliente
+   -------------------------------------------------------------------------- */
+
+body.client-agenda-page .client-bottom-nav{
+  left:50% !important;
+  right:auto !important;
+  bottom:0 !important;
+  transform:translateX(-50%) !important;
+  width:100% !important;
+  max-width:430px !important;
+  min-height:66px !important;
+  margin:0 auto !important;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+  border:0 !important;
+  border-top:1px solid rgba(228,228,228,.10) !important;
+  border-radius:0 !important;
+  background:rgba(30,30,30,.96) !important;
+  box-shadow:0 -12px 28px rgba(0,0,0,.38) !important;
+  backdrop-filter:blur(18px) saturate(1.05) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.05) !important;
+  z-index:20000 !important;
+}
+
+body.client-agenda-page .client-bottom-nav__item{
+  min-height:52px !important;
+  gap:3px !important;
+  border-radius:12px !important;
+  color:var(--client-muted) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  font-size:.66rem !important;
+  font-weight:800 !important;
+}
+
+body.client-agenda-page .client-bottom-nav__item i{
+  color:var(--client-muted) !important;
+  font-size:1rem !important;
+}
+
+body.client-agenda-page .client-bottom-nav__item.is-active,
+body.client-agenda-page .client-bottom-nav__item[aria-current="page"]{
+  color:var(--client-yellow) !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+body.client-agenda-page .client-bottom-nav__item.is-active i,
+body.client-agenda-page .client-bottom-nav__item[aria-current="page"] i{
+  color:var(--client-yellow) !important;
+  background:rgba(218,198,20,.14) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width:380px){
+  .client-agenda-shell{
+    padding-inline:14px;
+  }
+
+  .client-app-header__brand-name{
+    max-width:145px;
+  }
+
+  .client-app-header h1,
+  #clientGreeting{
+    font-size:.96rem;
+  }
+
+  .client-date-pill{
+    width:54px;
+    min-width:54px;
+    height:54px;
+    min-height:54px;
+  }
+
+  .client-date-pill strong{
+    font-size:1.10rem;
+  }
+
+  .client-class-card{
+    grid-template-columns:62px 1fr;
+    padding:11px;
+  }
+
+  .client-class-card__time strong{
+    font-size:1.15rem;
+  }
+
+  .client-class-card__topline{
+    gap:6px;
+  }
+
+  .client-class-card__badge{
+    font-size:.60rem;
+    padding-inline:7px;
+  }
+}
+
+@media (display-mode:standalone){
+  .client-agenda-shell{
+    padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+/* ==========================================================================
+   CLIENT DASHBOARD - AJUSTES FINOS FASE 1
+   - Empty states centrados
+   - Botones por acción
+   - Glow de fecha activa sin corte cuadrado
+   - Ajuste visual del final de la página / zona de clases
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Contenedor principal
+   -------------------------------------------------------------------------- */
+.client-agenda-shell {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  overflow-x: clip;
+}
+
+.client-dashboard-main,
+.client-main,
+.client-content {
+  overflow: visible !important;
+}
+
+.client-classes-section {
+  margin-bottom: 0 !important;
+  padding-bottom: 6px !important;
+}
+
+.client-class-list {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.client-class-list::after {
+  content: "";
+  display: block;
+  height: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Empty states centrados
+   -------------------------------------------------------------------------- */
+.client-empty-state,
+.client-empty-state--inline {
+  min-height: 76px !important;
+  padding: 18px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  border: 1px dashed rgba(228, 228, 228, 0.14) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  color: #b8b8b8 !important;
+  line-height: 1.5 !important;
+}
+
+.client-empty-state > *,
+.client-empty-state--inline > * {
+  max-width: 270px;
+  margin: 0 auto;
+  text-align: center !important;
+}
+
+/* --------------------------------------------------------------------------
+   Rail de fechas - corregir glow en extremos
+   -------------------------------------------------------------------------- */
+.client-date-rail,
+#clientDateRail {
+  gap: 10px !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  padding: 10px 14px 18px !important;
+  margin: 0 -14px 6px !important;
+  scroll-padding-inline: 14px !important;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.client-date-rail::-webkit-scrollbar,
+#clientDateRail::-webkit-scrollbar {
+  display: none;
+}
+
+.client-date-pill {
+  position: relative !important;
+  overflow: visible !important;
+  z-index: 1;
+}
+
+.client-date-pill::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(218, 198, 20, 0.28) 0%,
+    rgba(218, 198, 20, 0.14) 42%,
+    rgba(218, 198, 20, 0.00) 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.18s ease;
+}
+
+.client-date-pill.is-active {
+  background: linear-gradient(180deg, #dac614 0%, #cfbc14 100%) !important;
+  border-color: rgba(218, 198, 20, 0.65) !important;
+  box-shadow:
+    0 0 0 1px rgba(218, 198, 20, 0.10),
+    0 10px 24px rgba(0, 0, 0, 0.26) !important;
+  z-index: 2;
+}
+
+.client-date-pill.is-active::after {
+  opacity: 1;
+}
+
+.client-date-pill.is-active span,
+.client-date-pill.is-active strong {
+  color: #1e1e1e !important;
+}
+
+/* --------------------------------------------------------------------------
+   Filtro
+   -------------------------------------------------------------------------- */
+.client-filter-section {
+  margin: 6px 0 14px !important;
+}
+
+.client-filter-select,
+#clientClassFilter {
+  background: linear-gradient(180deg, #2a2a2a 0%, #242424 100%) !important;
+  border: 1px solid rgba(228, 228, 228, 0.10) !important;
+  color: #e4e4e4 !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Cards de clases
+   -------------------------------------------------------------------------- */
+.client-class-card {
+  background: linear-gradient(180deg, #2a2a2a 0%, #252525 100%) !important;
+  border: 1px solid rgba(228, 228, 228, 0.10) !important;
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+}
+
+.client-class-card::before {
+  background: linear-gradient(180deg, #dac614 0%, #bda90f 100%) !important;
+}
+
+.client-class-card__badge {
+  color: #1e1e1e !important;
+  background: linear-gradient(180deg, #dac614 0%, #cfbc14 100%) !important;
+  border: 1px solid rgba(218, 198, 20, 0.38) !important;
+  box-shadow: 0 6px 16px rgba(218, 198, 20, 0.12);
+}
+
+.client-class-card__capacity {
+  background: rgba(255, 255, 255, 0.10) !important;
+}
+
+.client-class-card__capacity span {
+  background: linear-gradient(90deg, #dac614 0%, #cfbc14 100%) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Botón principal de la card según acción
+   -------------------------------------------------------------------------- */
+.client-class-card__cta {
+  min-height: 40px !important;
+  border-radius: 13px !important;
+  font-size: 0.84rem !important;
+  font-weight: 900 !important;
+  border: 1px solid transparent !important;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    opacity 0.18s ease !important;
+}
+
+/* Acción positiva: reservar / aceptar / guardar */
+.client-class-card__cta:not(:disabled):not(.is-reserved):not(.is-warning):not(.is-neutral) {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%) !important;
+  border-color: rgba(34, 197, 94, 0.36) !important;
+  box-shadow: 0 8px 18px rgba(34, 197, 94, 0.18) !important;
+}
+
+/* Acción cancelar */
+.client-class-card__cta.is-reserved {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%) !important;
+  border-color: rgba(239, 68, 68, 0.34) !important;
+  box-shadow: 0 8px 18px rgba(239, 68, 68, 0.18) !important;
+}
+
+/* Acción acento / advertencia / pago */
+.client-class-card__cta.is-warning {
+  color: #1e1e1e !important;
+  background: linear-gradient(180deg, #dac614 0%, #cfbc14 100%) !important;
+  border-color: rgba(218, 198, 20, 0.44) !important;
+  box-shadow: 0 8px 18px rgba(218, 198, 20, 0.18) !important;
+}
+
+/* Acción neutra / próximo mes / bloqueado */
+.client-class-card__cta.is-neutral,
+.client-class-card__cta:disabled {
+  color: #d6d6d6 !important;
+  background: linear-gradient(180deg, #5b5b5b 0%, #505050 100%) !important;
+  border-color: rgba(228, 228, 228, 0.10) !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
+.client-class-card__cta:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.client-class-card__cta:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Títulos / jerarquía visual
+   -------------------------------------------------------------------------- */
+.client-section-heading {
+  margin-bottom: 8px !important;
+}
+
+.client-section-kicker,
+#currentMonthLabel {
+  color: #8d8d8d !important;
+}
+
+.client-section-heading h2,
+#dateRailTitle,
+#selectedDateTitle {
+  color: #f0f0f0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar inferior - evitar corte visual raro
+   -------------------------------------------------------------------------- */
+body.client-agenda-page .client-bottom-nav {
+  background: rgba(24, 24, 24, 0.96) !important;
+  border-top: 1px solid rgba(228, 228, 228, 0.08) !important;
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 -14px 30px rgba(0, 0, 0, 0.46) !important;
+}
+
+body.client-agenda-page .client-bottom-nav__item {
+  border-radius: 12px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Ajuste móvil fino
+   -------------------------------------------------------------------------- */
+@media (max-width: 380px) {
+  .client-date-rail,
+  #clientDateRail {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    margin-left: -12px !important;
+    margin-right: -12px !important;
+  }
+
+  .client-empty-state,
+  .client-empty-state--inline {
+    min-height: 72px !important;
+    padding: 16px 14px !important;
+  }
+}
+.client-class-card__meta--sede {
+  margin-top: 4px;
+  color: #a9a9a9;
+}

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   COMPONENTS / CARDS
+   ========================================================================== */
+
+.card,
+.report-card,
+.report-stat-card,
+.attendance-day-card,
+.users-pending{
+  background:var(--bg-card);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);
+}
+
+.card,
+.report-card{
+  padding:22px;
+}
+
+.report-stat-card{
+  min-height:116px;
+  padding:18px 16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:8px;
+}
+
+.report-stat-card strong{
+  font-size:1.9rem;
+  line-height:1;
+  font-weight:900;
+  color:var(--text-main);
+}
+
+.report-stat-label{
+  font-size:.84rem;
+  font-weight:800;
+  color:var(--text-muted);
+}
+
+.report-card-title{
+  margin:0;
+  color:var(--text-main);
+  font-size:1.04rem;
+  font-weight:900;
+  line-height:1.2;
+}
+
+.report-card-subtitle{
+  margin:6px 0 0;
+  color:var(--text-muted);
+  font-size:.93rem;
+  line-height:1.6;
+}
+
+.report-card-header,
+.report-top-header,
+.attendance-day-card__header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+
+.attendance-day-card{
+  padding:18px;
+}
+
+.attendance-day-card__header h3{
+  margin:0;
+  color:var(--text-main);
+  font-size:1rem;
+  font-weight:900;
+}
+
+.attendance-day-card__header p{
+  margin:4px 0 0;
+  color:var(--text-muted);
+  font-size:.84rem;
+}
+
+.attendance-day-card__stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:flex-end;
+}
+
+.report-empty-state,
+.report-loading-state,
+.empty{
+  border:1px dashed var(--border-soft);
+  border-radius:var(--radius-md);
+  background:var(--bg-card-2);
+  color:var(--text-muted);
+}
+
+.report-empty-state,
+.report-loading-state{
+  min-height:220px;
+  display:flex;
+  padding:22px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.report-empty-state h3{
+  margin:0 0 6px;
+  color:var(--text-main);
+  font-size:1rem;
+}
+
+.report-empty-state i{
+  margin-bottom:10px;
+  font-size:2rem;
+  color:var(--color-accent);
+}
+
+.empty{
+  margin-top:14px;
+  padding:18px;
+}
+
+.report-loading-state{
+  gap:10px;
+}
+
+.report-loading-state .dot{
+  width:14px;
+  height:14px;
+  border-radius:999px;
+  background:var(--color-accent);
+  animation:reportPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes reportPulse{
+  0%{transform:scale(1);opacity:.85}
+  50%{transform:scale(1.08);opacity:1}
+  100%{transform:scale(1);opacity:.85}
+}
+
+@media (max-width:768px){
+  .card,
+  .report-card,
+  .attendance-day-card{
+    padding:16px;
+    border-radius:20px;
+  }
+
+  .report-card-header,
+  .report-top-header,
+  .attendance-day-card__header{
+    flex-direction:column;
+  }
+
+  .attendance-day-card__stats{
+    justify-content:flex-start;
+  }
+}

@@ -1,0 +1,80 @@
+/* ==========================================================================
+   BASE / THEME
+   Tema global white-label con base claro/oscuro.
+   ========================================================================== */
+
+:root{
+  color-scheme:dark;
+}
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+}
+
+:root[data-theme="light"]{
+  color-scheme:light;
+}
+
+html,
+body{
+  background:
+    var(--bg-app-noise),
+    var(--bg-app);
+  color:var(--text-main);
+  transition:background .25s ease, color .25s ease;
+}
+
+html{
+  min-height:100%;
+  background:var(--bg-app);
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+}
+
+::selection{
+  background:var(--color-accent-border);
+  color:#1e1e1e;
+}
+
+img,
+svg,
+video,
+canvas{
+  max-width:100%;
+}
+
+button,
+input,
+select,
+textarea{
+  font:inherit;
+}
+
+button{
+  color:inherit;
+}
+
+a{
+  color:inherit;
+}
+
+hr{
+  border:0;
+  border-top:1px solid var(--border-soft);
+}
+
+input,
+select,
+textarea{
+  color:var(--text-main);
+  background:var(--bg-input);
+  border-color:var(--border-soft);
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:var(--text-muted);
+}

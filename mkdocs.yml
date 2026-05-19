@@ -1,0 +1,33 @@
+site_name: Academix Reservas Docs
+site_description: Documentación técnica y funcional de Academix Reservas
+site_url: https://github.com/luisillo1cr/academix-reservas/
+repo_name: luisillo1cr/academix-reservas
+repo_url: https://github.com/luisillo1cr/academix-reservas
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+nav:
+  - Inicio: index.md
+  - Introducción: 01-introduccion.md
+  - Instalación y configuración: 02-instalacion-y-configuracion.md
+  - Arquitectura general: 03-arquitectura-general.md
+  - Autenticación y roles: 04-autenticacion-y-roles.md
+  - Panel admin: 05-panel-admin.md
+  - Panel cliente: 06-panel-cliente.md
+  - Calendario y reservas: 07-calendario-y-reservas.md
+  - Asistencias: 08-asistencias.md
+  - Mensualidades: 09-mensualidades.md
+  - Reportes: 10-reportes.md
+  - Eventos: 11-eventos.md
+  - PWA y modo offline: 12-pwa-y-modo-offline.md
+  - Firebase y seguridad: 13-firebase-y-seguridad.md
+  - Estructura de archivos: 14-estructura-de-archivos.md
+  - Troubleshooting: 15-troubleshooting.md
+  - Roadmap: 16-roadmap.md
+  - White-label y ajustes de academia: 17-white-label.md

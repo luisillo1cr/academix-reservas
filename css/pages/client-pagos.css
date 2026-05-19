@@ -1,0 +1,503 @@
+/* ==========================================================================
+   PAGES / CLIENT PAGOS
+   Pago de mensualidad - dark premium Academix
+   Versión refinada: formulario más limpio, profesional e intuitivo.
+   ========================================================================== */
+
+html,
+body.pagos-page{
+  background:#000 !important;
+}
+
+body.pagos-page{
+  min-height:100svh !important;
+  margin:0 !important;
+  padding-bottom:0 !important;
+  color:#e4e4e4 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+}
+
+body.pagos-page #toggleNav,
+body.pagos-page #sidebar,
+body.pagos-page .header,
+body.pagos-page .client-cta{
+  display:none !important;
+}
+
+body.pagos-page.has-bottom-nav{
+  padding-bottom:0 !important;
+}
+
+body.pagos-page .container,
+body.pagos-page main.container,
+body.pagos-page .client-main-safe-height,
+body.pagos-page .client-main-with-bottom-nav{
+  width:100% !important;
+  max-width:430px !important;
+  min-height:100svh !important;
+  margin:0 auto !important;
+  padding:18px 18px calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing:border-box !important;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(218,198,20,.12), transparent 24%),
+    linear-gradient(180deg, #111111 0%, #1e1e1e 44%, #171717 100%) !important;
+}
+
+/* ==========================================================================
+   Layout general
+   ========================================================================== */
+
+body.pagos-page .pay-card{
+  display:grid !important;
+  gap:16px !important;
+  margin:0 !important;
+  padding:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+
+/* ==========================================================================
+   Encabezado
+   ========================================================================== */
+
+body.pagos-page .pay-hero{
+  display:grid !important;
+  grid-template-columns:48px 1fr !important;
+  align-items:center !important;
+  column-gap:12px !important;
+  row-gap:2px !important;
+  padding:4px 2px 2px !important;
+  text-align:left !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+
+body.pagos-page .pay-hero .icon{
+  grid-row:1 / span 2 !important;
+  width:48px !important;
+  height:48px !important;
+  border-radius:17px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  color:#dac614 !important;
+  background:
+    radial-gradient(circle at 35% 25%, rgba(218,198,20,.18), transparent 45%),
+    #252525 !important;
+  border:1px solid rgba(228,228,228,.11) !important;
+  box-shadow:
+    0 0 0 6px rgba(218,198,20,.035),
+    0 16px 34px rgba(0,0,0,.36) !important;
+  font-size:1.35rem !important;
+}
+
+body.pagos-page .pay-hero h1{
+  margin:0 !important;
+  color:#e4e4e4 !important;
+  font-size:1.18rem !important;
+  line-height:1.08 !important;
+  font-weight:950 !important;
+  letter-spacing:-.04em !important;
+  text-align:left !important;
+}
+
+body.pagos-page .pay-hero .session,
+body.pagos-page #sessionEmail{
+  margin:0 !important;
+  color:#7f7f7f !important;
+  font-size:.80rem !important;
+  font-weight:800 !important;
+  line-height:1.35 !important;
+  word-break:break-word !important;
+  text-align:left !important;
+}
+
+/* ==========================================================================
+   Formulario principal
+   ========================================================================== */
+
+body.pagos-page .pay-form{
+  display:grid !important;
+  gap:0 !important;
+  overflow:hidden !important;
+  padding:0 !important;
+  border:1px solid rgba(228,228,228,.10) !important;
+  border-radius:24px !important;
+  background:
+    linear-gradient(180deg, rgba(38,38,38,.98) 0%, rgba(29,29,29,.98) 100%) !important;
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+
+/* Cada campo se vuelve una fila limpia, no una card pesada */
+body.pagos-page .pay-form .field{
+  display:grid !important;
+  gap:8px !important;
+  padding:14px 16px !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(228,228,228,.075) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+body.pagos-page .pay-form .field:last-of-type{
+  border-bottom:0 !important;
+}
+
+body.pagos-page .pay-form label{
+  margin:0 !important;
+  color:#b8b8b8 !important;
+  font-size:.74rem !important;
+  font-weight:950 !important;
+  letter-spacing:.015em !important;
+  line-height:1.2 !important;
+}
+
+/* ==========================================================================
+   Inputs / Selects base
+   ========================================================================== */
+
+body.pagos-page .pay-form input,
+body.pagos-page .pay-form select,
+body.pagos-page .pay-form textarea{
+  width:100% !important;
+  min-height:44px !important;
+  height:44px !important;
+  padding:0 13px !important;
+  border:1px solid rgba(228,228,228,.105) !important;
+  border-radius:14px !important;
+  background:#151515 !important;
+  color:#e4e4e4 !important;
+  box-sizing:border-box !important;
+  outline:none !important;
+  font:inherit !important;
+  font-size:.88rem !important;
+  font-weight:850 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.025),
+    0 8px 18px rgba(0,0,0,.12) !important;
+  color-scheme:dark !important;
+  transition:
+    border-color .18s ease,
+    box-shadow .18s ease,
+    background .18s ease,
+    transform .18s ease !important;
+}
+
+body.pagos-page .pay-form input::placeholder,
+body.pagos-page .pay-form textarea::placeholder{
+  color:#6f6f6f !important;
+}
+
+body.pagos-page .pay-form input:focus,
+body.pagos-page .pay-form select:focus,
+body.pagos-page .pay-form textarea:focus{
+  border-color:rgba(218,198,20,.58) !important;
+  box-shadow:
+    0 0 0 4px rgba(218,198,20,.13),
+    inset 0 1px 0 rgba(255,255,255,.03) !important;
+  background:#1b1b1b !important;
+}
+
+body.pagos-page .pay-form input[hidden]{
+  display:none !important;
+}
+
+/* ==========================================================================
+   Selects refinados
+   ========================================================================== */
+
+body.pagos-page .pay-form select{
+  appearance:none !important;
+  -webkit-appearance:none !important;
+  cursor:pointer !important;
+  padding-right:40px !important;
+  background-color:#151515 !important;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #dac614 50%),
+    linear-gradient(135deg, #dac614 50%, transparent 50%),
+    linear-gradient(to right, rgba(228,228,228,.10), rgba(228,228,228,.10)) !important;
+  background-position:
+    calc(100% - 20px) 19px,
+    calc(100% - 15px) 19px,
+    calc(100% - 40px) 10px !important;
+  background-size:
+    5px 5px,
+    5px 5px,
+    1px 24px !important;
+  background-repeat:no-repeat !important;
+}
+
+body.pagos-page .pay-form select:hover{
+  border-color:rgba(218,198,20,.32) !important;
+  background-color:#1a1a1a !important;
+}
+
+body.pagos-page .pay-form select option{
+  color:#e4e4e4 !important;
+  background:#1e1e1e !important;
+}
+
+/* ==========================================================================
+   Campo de mes / calendario
+   ========================================================================== */
+
+body.pagos-page .pay-form input[type="month"],
+body.pagos-page .pay-form input[type="date"]{
+  cursor:pointer !important;
+  padding-right:12px !important;
+}
+
+body.pagos-page .pay-form input[type="month"]::-webkit-calendar-picker-indicator,
+body.pagos-page .pay-form input[type="date"]::-webkit-calendar-picker-indicator{
+  width:22px !important;
+  height:22px !important;
+  margin-left:8px !important;
+  padding:4px !important;
+  border-radius:9px !important;
+  background-color:rgba(218,198,20,.14) !important;
+  cursor:pointer !important;
+  filter:invert(84%) sepia(76%) saturate(651%) hue-rotate(6deg) brightness(91%) contrast(91%) !important;
+  opacity:1 !important;
+}
+
+/* ==========================================================================
+   Campos autocompletados / datos fijos
+   ========================================================================== */
+
+body.pagos-page .pay-form input[readonly],
+body.pagos-page .pay-form input:disabled{
+  color:#e4e4e4 !important;
+  background:#121212 !important;
+  border-color:rgba(228,228,228,.08) !important;
+  opacity:1 !important;
+}
+
+/* ==========================================================================
+   Comprobante
+   ========================================================================== */
+
+body.pagos-page .drop{
+  min-height:98px !important;
+  padding:16px !important;
+  border:1px dashed rgba(218,198,20,.38) !important;
+  border-radius:16px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  color:#b8b8b8 !important;
+  background:
+    radial-gradient(circle at center, rgba(218,198,20,.08), transparent 62%),
+    #151515 !important;
+  font-size:.84rem !important;
+  font-weight:900 !important;
+  line-height:1.45 !important;
+  cursor:pointer !important;
+  transition:
+    border-color .18s ease,
+    background .18s ease,
+    color .18s ease,
+    transform .18s ease !important;
+}
+
+body.pagos-page .drop:hover{
+  color:#e4e4e4 !important;
+  border-color:rgba(218,198,20,.62) !important;
+  background:
+    radial-gradient(circle at center, rgba(218,198,20,.12), transparent 62%),
+    #1b1b1b !important;
+  transform:translateY(-1px) !important;
+}
+
+body.pagos-page .preview{
+  overflow:hidden !important;
+  border:1px solid rgba(228,228,228,.10) !important;
+  border-radius:16px !important;
+  background:#151515 !important;
+}
+
+body.pagos-page .preview[hidden]{
+  display:none !important;
+}
+
+body.pagos-page .preview img{
+  display:block !important;
+  width:100% !important;
+  max-height:240px !important;
+  object-fit:cover !important;
+}
+
+body.pagos-page .text-muted,
+body.pagos-page #fileName{
+  color:#7f7f7f !important;
+  font-size:.76rem !important;
+  font-weight:800 !important;
+}
+
+/* ==========================================================================
+   Acción principal
+   ========================================================================== */
+
+body.pagos-page .pay-actions{
+  display:grid !important;
+  gap:10px !important;
+  padding:16px !important;
+  padding-top:8px !important;
+  margin:0 !important;
+}
+
+body.pagos-page #sendBtn,
+body.pagos-page .pay-actions .btn,
+body.pagos-page button.btn{
+  width:100% !important;
+  min-height:48px !important;
+  border:0 !important;
+  border-radius:16px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:10px !important;
+  color:#1e1e1e !important;
+  background:linear-gradient(180deg, #dac614 0%, #c7b70f 100%) !important;
+  font:inherit !important;
+  font-size:.92rem !important;
+  font-weight:950 !important;
+  cursor:pointer !important;
+  box-shadow:
+    0 0 0 1px rgba(218,198,20,.22),
+    0 18px 34px rgba(218,198,20,.18) !important;
+  transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease !important;
+}
+
+body.pagos-page #sendBtn:hover,
+body.pagos-page .pay-actions .btn:hover,
+body.pagos-page button.btn:hover{
+  transform:translateY(-1px) !important;
+  box-shadow:
+    0 0 0 1px rgba(218,198,20,.28),
+    0 22px 40px rgba(218,198,20,.24) !important;
+}
+
+body.pagos-page #sendBtn:disabled,
+body.pagos-page .pay-actions .btn:disabled,
+body.pagos-page button.btn:disabled{
+  opacity:.65 !important;
+  cursor:not-allowed !important;
+  transform:none !important;
+  box-shadow:none !important;
+}
+
+/* ==========================================================================
+   Estado
+   ========================================================================== */
+
+body.pagos-page .pay-status,
+body.pagos-page #payStatus{
+  display:none;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:10px !important;
+  min-height:42px !important;
+  margin:0 16px 16px !important;
+  padding:0 12px !important;
+  border-radius:14px !important;
+  color:#b8b8b8 !important;
+  background:rgba(228,228,228,.06) !important;
+  border:1px solid rgba(228,228,228,.08) !important;
+  font-size:.84rem !important;
+  font-weight:800 !important;
+}
+
+body.pagos-page .pay-status .dot{
+  width:10px !important;
+  height:10px !important;
+  border-radius:999px !important;
+  background:#dac614 !important;
+  box-shadow:0 0 0 5px rgba(218,198,20,.14) !important;
+  animation:payPulse 1.1s ease-in-out infinite !important;
+}
+
+@keyframes payPulse{
+  0%{transform:scale(1);opacity:.75}
+  50%{transform:scale(1.18);opacity:1}
+  100%{transform:scale(1);opacity:.75}
+}
+
+/* ==========================================================================
+   Bottom nav
+   ========================================================================== */
+
+body.pagos-page .client-bottom-nav{
+  background:rgba(24,24,24,.98) !important;
+  border-top:1px solid rgba(228,228,228,.08) !important;
+  box-shadow:
+    0 -1px 0 rgba(255,255,255,.03),
+    0 -14px 30px rgba(0,0,0,.46) !important;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width:380px){
+  body.pagos-page .container,
+  body.pagos-page main.container{
+    padding-inline:14px !important;
+  }
+
+  body.pagos-page .pay-hero{
+    grid-template-columns:44px 1fr !important;
+    column-gap:10px !important;
+  }
+
+  body.pagos-page .pay-hero .icon{
+    width:44px !important;
+    height:44px !important;
+    border-radius:15px !important;
+  }
+
+  body.pagos-page .pay-form .field{
+    padding:14px !important;
+  }
+
+  body.pagos-page .pay-hero h1{
+    font-size:1.14rem !important;
+  }
+}
+
+@media (display-mode:standalone){
+  body.pagos-page .container,
+  body.pagos-page main.container{
+    padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+.pay-settings-hint {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--color-accent-border);
+  border-radius: 18px;
+  background: var(--color-accent-soft);
+  color: var(--app-text);
+}
+
+.pay-settings-hint strong {
+  color: var(--app-accent);
+  font-size: 0.86rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.pay-settings-hint span {
+  color: var(--app-text-soft);
+  line-height: 1.45;
+}

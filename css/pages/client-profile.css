@@ -1,0 +1,533 @@
+/* ==========================================================================
+   PAGES / CLIENT PROFILE
+   Perfil cliente - dark premium Academix
+   ========================================================================== */
+
+html,
+body.profile-page{
+  background:#000 !important;
+}
+
+body.profile-page{
+  min-height:100svh !important;
+  margin:0 !important;
+  padding-bottom:0 !important;
+  color:#e4e4e4 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+}
+
+body.profile-page #toggleNav,
+body.profile-page #sidebar,
+body.profile-page .header,
+body.profile-page .client-cta{
+  display:none !important;
+}
+
+body.profile-page.has-bottom-nav{
+  padding-bottom:0 !important;
+}
+
+body.profile-page .client-main-safe-height{
+  min-height:100svh !important;
+}
+
+body.profile-page .client-main-with-bottom-nav{
+  padding-bottom:0 !important;
+}
+
+body.profile-page .profile-shell{
+  width:100% !important;
+  max-width:430px !important;
+  min-height:100svh !important;
+  margin:0 auto !important;
+  padding:18px 18px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing:border-box !important;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(218,198,20,.12), transparent 24%),
+    linear-gradient(180deg, #111111 0%, #1e1e1e 42%, #171717 100%) !important;
+}
+
+body.profile-page .profile-card,
+body.profile-page .card.profile-card,
+body.profile-page section.profile-card{
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+/* ==========================================================================
+   Skeleton
+   ========================================================================== */
+
+body.profile-page .pf-skeleton{
+  display:grid !important;
+  gap:12px !important;
+  padding:16px !important;
+  border:1px solid rgba(228,228,228,.10) !important;
+  border-radius:24px !important;
+  background:linear-gradient(180deg, #252525 0%, #202020 100%) !important;
+  box-shadow:0 20px 46px rgba(0,0,0,.42) !important;
+}
+
+body.profile-page .hidden{
+  display:none !important;
+}
+
+body.profile-page .sk{
+  border-radius:12px !important;
+  background:linear-gradient(90deg, #252525 0%, #303030 48%, #252525 100%) !important;
+  background-size:180% 100% !important;
+  animation:profileSkeleton 1.1s ease-in-out infinite !important;
+}
+
+body.profile-page .sk-avatar{
+  width:82px !important;
+  height:82px !important;
+  border-radius:999px !important;
+  margin:0 auto 4px !important;
+}
+
+body.profile-page .sk-title{
+  width:58% !important;
+  height:22px !important;
+  margin:0 auto !important;
+}
+
+body.profile-page .sk-subtitle{
+  width:72% !important;
+  height:14px !important;
+  margin:0 auto !important;
+}
+
+body.profile-page .sk-badges,
+body.profile-page .sk-cta{
+  width:52% !important;
+  height:34px !important;
+  margin:0 auto !important;
+}
+
+body.profile-page .sk-stat{
+  height:78px !important;
+}
+
+body.profile-page .sk-row{
+  height:54px !important;
+}
+
+@keyframes profileSkeleton{
+  0%{background-position:100% 0}
+  100%{background-position:-100% 0}
+}
+
+/* ==========================================================================
+   Principal
+   ========================================================================== */
+
+body.profile-page .pf-card{
+  display:grid !important;
+  gap:16px !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+
+body.profile-page .pf-card.reveal{
+  animation:profileReveal .28s ease both !important;
+}
+
+@keyframes profileReveal{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+body.profile-page .profile-hero{
+  padding:18px 16px !important;
+  border:1px solid rgba(228,228,228,.10) !important;
+  border-radius:26px !important;
+  display:grid !important;
+  gap:12px !important;
+  text-align:center !important;
+  background:
+    radial-gradient(circle at top, rgba(218,198,20,.08), transparent 42%),
+    linear-gradient(180deg, #252525 0%, #202020 100%) !important;
+  box-shadow:
+    0 20px 46px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+
+body.profile-page .avatar,
+body.profile-page #pfAvatar{
+  width:78px !important;
+  height:78px !important;
+  margin:0 auto !important;
+  border-radius:999px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  color:#dac614 !important;
+  background:#252525 !important;
+  border:1px solid rgba(218,198,20,.22) !important;
+  box-shadow:
+    0 0 0 7px rgba(218,198,20,.05),
+    0 18px 38px rgba(0,0,0,.38) !important;
+  font-size:1.95rem !important;
+}
+
+body.profile-page .hero-name,
+body.profile-page #pfDisplay{
+  margin:2px 0 0 !important;
+  color:#e4e4e4 !important;
+  font-size:1.18rem !important;
+  line-height:1.1 !important;
+  font-weight:950 !important;
+  letter-spacing:-.04em !important;
+  text-align:center !important;
+}
+
+body.profile-page .hero-sub,
+body.profile-page #pfEmail{
+  margin:0 !important;
+  color:#b8b8b8 !important;
+  font-size:.84rem !important;
+  font-weight:800 !important;
+  line-height:1.35 !important;
+  word-break:break-word !important;
+  text-align:center !important;
+}
+
+/* ==========================================================================
+   Badges
+   ========================================================================== */
+
+body.profile-page .badge-row{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-wrap:wrap !important;
+  gap:8px !important;
+  margin-top:0 !important;
+}
+
+body.profile-page .tag{
+  min-height:28px !important;
+  padding:0 10px !important;
+  border-radius:999px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  font-size:.72rem !important;
+  font-weight:900 !important;
+  border:1px solid rgba(228,228,228,.10) !important;
+  box-shadow:none !important;
+}
+
+body.profile-page .tag.info{
+  color:#1e1e1e !important;
+  background:#dac614 !important;
+  border-color:rgba(218,198,20,.45) !important;
+}
+
+body.profile-page .tag.success{
+  color:#bbf7d0 !important;
+  background:rgba(34,197,94,.16) !important;
+  border-color:rgba(34,197,94,.24) !important;
+}
+
+body.profile-page .tag.warn{
+  color:#fff7a8 !important;
+  background:rgba(218,198,20,.13) !important;
+  border-color:rgba(218,198,20,.22) !important;
+}
+
+body.profile-page .tag.error{
+  color:#fecaca !important;
+  background:rgba(239,68,68,.14) !important;
+  border-color:rgba(239,68,68,.22) !important;
+}
+
+/* ==========================================================================
+   CTA
+   ========================================================================== */
+
+body.profile-page .cta-row{
+  display:flex !important;
+  justify-content:center !important;
+  margin-top:2px !important;
+}
+
+body.profile-page .btn-cta,
+body.profile-page #pfEdit{
+  min-height:42px !important;
+  padding:0 18px !important;
+  border:0 !important;
+  border-radius:15px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  color:#1e1e1e !important;
+  background:linear-gradient(180deg, #dac614 0%, #c7b70f 100%) !important;
+  font:inherit !important;
+  font-size:.86rem !important;
+  font-weight:950 !important;
+  cursor:pointer !important;
+  box-shadow:
+    0 0 0 1px rgba(218,198,20,.22),
+    0 16px 30px rgba(218,198,20,.20) !important;
+  transition:transform .18s ease, box-shadow .18s ease !important;
+}
+
+body.profile-page .btn-cta:hover,
+body.profile-page #pfEdit:hover{
+  transform:translateY(-1px) !important;
+  box-shadow:
+    0 0 0 1px rgba(218,198,20,.28),
+    0 20px 38px rgba(218,198,20,.26) !important;
+}
+
+/* ==========================================================================
+   Stats
+   ========================================================================== */
+
+body.profile-page .hero-stats{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:10px !important;
+  margin-top:6px !important;
+}
+
+body.profile-page .stat{
+  min-width:0 !important;
+  padding:13px 8px !important;
+  border:1px solid rgba(228,228,228,.10) !important;
+  border-radius:20px !important;
+  display:grid !important;
+  gap:8px !important;
+  justify-items:center !important;
+  background:#1b1b1b !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+
+body.profile-page .stat-icon{
+  width:38px !important;
+  height:38px !important;
+  border-radius:15px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  color:#1e1e1e !important;
+  background:#dac614 !important;
+  box-shadow:0 12px 24px rgba(218,198,20,.18) !important;
+}
+
+body.profile-page .stat-icon.ig,
+body.profile-page .stat-icon.tg,
+body.profile-page .stat-icon.dr,
+body.profile-page .stat-icon.tm{
+  color:#1e1e1e !important;
+  background:#dac614 !important;
+}
+
+body.profile-page .stat-label{
+  color:#b8b8b8 !important;
+  font-size:.64rem !important;
+  font-weight:950 !important;
+  text-transform:uppercase !important;
+  letter-spacing:.05em !important;
+}
+
+body.profile-page .stat-value{
+  max-width:100% !important;
+  overflow:hidden !important;
+  color:#e4e4e4 !important;
+  font-size:.78rem !important;
+  font-weight:950 !important;
+  text-overflow:ellipsis !important;
+  white-space:normal !important;
+  line-height:1.2 !important;
+  text-align:center !important;
+}
+
+/* ==========================================================================
+   Información
+   ========================================================================== */
+
+body.profile-page .profile-info{
+  display:grid !important;
+  gap:8px !important;
+  overflow:visible !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+
+body.profile-page .info-row{
+  display:grid !important;
+  grid-template-columns:112px 1fr !important;
+  gap:12px !important;
+  padding:13px 14px !important;
+  border:1px solid rgba(228,228,228,.10) !important;
+  border-radius:16px !important;
+  background:#252525 !important;
+  box-shadow:0 10px 22px rgba(0,0,0,.22) !important;
+}
+
+body.profile-page .info-row .label{
+  color:#b8b8b8 !important;
+  font-size:.72rem !important;
+  font-weight:950 !important;
+  text-transform:uppercase !important;
+  letter-spacing:.04em !important;
+  line-height:1.25 !important;
+}
+
+body.profile-page .info-row .value{
+  min-width:0 !important;
+  color:#e4e4e4 !important;
+  font-size:.84rem !important;
+  font-weight:900 !important;
+  text-align:right !important;
+  word-break:break-word !important;
+  line-height:1.3 !important;
+}
+
+/* ==========================================================================
+   Formulario edición
+   ========================================================================== */
+
+body.profile-page .edit-form{
+  padding:14px !important;
+  border:1px solid rgba(228,228,228,.10) !important;
+  border-radius:22px !important;
+  background:linear-gradient(180deg, #252525 0%, #202020 100%) !important;
+  box-shadow:0 16px 34px rgba(0,0,0,.32) !important;
+}
+
+body.profile-page .edit-form[hidden]{
+  display:none !important;
+}
+
+body.profile-page .ef-grid{
+  display:grid !important;
+  gap:10px !important;
+}
+
+body.profile-page .ef-grid label{
+  color:#b8b8b8 !important;
+  font-size:.78rem !important;
+  font-weight:900 !important;
+}
+
+body.profile-page .ef-grid input,
+body.profile-page .ef-grid select{
+  width:100% !important;
+  min-height:44px !important;
+  height:44px !important;
+  padding:0 12px !important;
+  border:1px solid rgba(228,228,228,.12) !important;
+  border-radius:12px !important;
+  background:#151515 !important;
+  color:#e4e4e4 !important;
+  box-sizing:border-box !important;
+  outline:none !important;
+  font:inherit !important;
+  font-size:.88rem !important;
+  font-weight:800 !important;
+}
+
+body.profile-page .ef-grid input:focus,
+body.profile-page .ef-grid select:focus{
+  border-color:rgba(218,198,20,.58) !important;
+  box-shadow:0 0 0 4px rgba(218,198,20,.13) !important;
+  background:#1b1b1b !important;
+}
+
+body.profile-page .ef-actions{
+  display:grid !important;
+  grid-template-columns:1fr 1fr !important;
+  gap:10px !important;
+  margin-top:14px !important;
+}
+
+body.profile-page .ef-actions .btn{
+  min-height:42px !important;
+  border:0 !important;
+  border-radius:14px !important;
+  font:inherit !important;
+  font-size:.86rem !important;
+  font-weight:900 !important;
+  cursor:pointer !important;
+  transition:transform .18s ease, box-shadow .18s ease !important;
+}
+
+body.profile-page .ef-actions .btn:not(.outline){
+  color:#ffffff !important;
+  background:linear-gradient(180deg, #22c55e 0%, #16a34a 100%) !important;
+  box-shadow:0 12px 24px rgba(34,197,94,.16) !important;
+}
+
+body.profile-page .ef-actions .btn.outline{
+  color:#ffffff !important;
+  background:linear-gradient(180deg, #ef4444 0%, #dc2626 100%) !important;
+  box-shadow:0 12px 24px rgba(239,68,68,.16) !important;
+}
+
+body.profile-page .ef-actions .btn:hover{
+  transform:translateY(-1px) !important;
+}
+
+/* ==========================================================================
+   Bottom nav
+   ========================================================================== */
+
+body.profile-page .client-bottom-nav{
+  background:rgba(24,24,24,.98) !important;
+  border-top:1px solid rgba(228,228,228,.08) !important;
+  box-shadow:
+    0 -1px 0 rgba(255,255,255,.03),
+    0 -14px 30px rgba(0,0,0,.46) !important;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width:380px){
+  body.profile-page .profile-shell{
+    padding-inline:14px !important;
+  }
+
+  body.profile-page .profile-hero{
+    padding:16px 14px !important;
+  }
+
+  body.profile-page .hero-stats{
+    gap:8px !important;
+  }
+
+  body.profile-page .stat{
+    padding:11px 6px !important;
+  }
+
+  body.profile-page .info-row{
+    grid-template-columns:1fr !important;
+    gap:5px !important;
+  }
+
+  body.profile-page .info-row .value{
+    text-align:left !important;
+  }
+}
+
+@media (display-mode:standalone){
+  body.profile-page .profile-shell{
+    padding-bottom:calc(94px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

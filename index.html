@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  />
+  <title>Iniciar sesión | Academix Reservas</title>
+
+  <link rel="stylesheet" href="./css/style.css?v=2026.05.18.academix.clean.1" />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+  />
+
+  <link rel="icon" type="image/png" href="./assets/favicon-32x32.png" />
+  <link rel="manifest" href="./manifest.webmanifest?v=2026.05.18.academix.clean.1" />
+  <meta name="theme-color" content="#1e1e1e" />
+
+  <link rel="apple-touch-icon" href="./assets/android-chrome-512x512.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+
+<body class="rb-auth-page">
+  <main class="rb-auth-shell">
+    <section class="rb-auth-layout rb-auth-layout--login" aria-labelledby="loginTitle">
+      <div class="rb-auth-hero">
+        <div class="rb-auth-brand">
+          <img
+            src="./assets/tenants/academix/logo.svg"
+            alt="Academix Reservas"
+            class="rb-auth-brand__logo-img" data-academy-logo
+          />
+
+          <div class="rb-auth-brand__copy">
+            <span class="rb-auth-eyebrow" data-system-name>Academix Reservas</span>
+            <h1>Bienvenido</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="rb-auth-card">
+        <div class="rb-auth-card__header">
+          <h2 id="loginTitle">Iniciar sesión</h2>
+        </div>
+
+        <form id="loginForm" class="rb-auth-form" autocomplete="off">
+          <div class="rb-auth-field">
+            <label for="email">Correo electrónico</label>
+            <div class="rb-auth-input">
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <input
+                type="email"
+                id="email"
+                required
+                autocomplete="username"
+                placeholder="correo@ejemplo.com"
+              />
+            </div>
+          </div>
+
+          <div class="rb-auth-field">
+            <label for="password">Contraseña</label>
+            <div class="rb-auth-input">
+              <i class="bi bi-lock" aria-hidden="true"></i>
+              <input
+                type="password"
+                id="password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••"
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="rb-auth-btn rb-auth-btn--primary">
+            Iniciar sesión
+          </button>
+
+          <div class="rb-auth-links">
+            <p>
+              ¿No tienes cuenta?
+              <a href="./pages/auth/register.html">Crear cuenta</a>
+            </p>
+
+            <p id="forgotPasswordLink">
+              <a href="./pages/auth/change-password.html">¿Olvidaste tu contraseña?</a>
+            </p>
+          </div>
+
+          <div class="rb-auth-version">
+            <span id="appVersionLabel">Versión —</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de bloqueo por mensualidad vencida -->
+  <div id="expiredModal" class="expired-modal" hidden>
+    <div id="expiredBackdrop" class="expired-backdrop"></div>
+
+    <section
+      class="expired-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="expiredTitle"
+      aria-describedby="expiredDesc"
+    >
+      <button id="expiredClose" class="expired-close" type="button" aria-label="Cerrar">×</button>
+
+      <div class="expired-icon-wrap">
+        <div class="expired-icon">
+          <i class="bi bi-exclamation-triangle"></i>
+        </div>
+      </div>
+
+      <h3 id="expiredTitle">Mensualidad vencida</h3>
+
+      <p id="expiredDesc" class="expired-desc">
+        Tu mensualidad se encuentra vencida. Para ingresar al sistema debes realizar
+        el pago correspondiente y enviar el comprobante.
+      </p>
+
+      <div class="expired-summary">
+        <div class="expired-summary-grid">
+          <article class="expired-summary-card">
+            <span>Tipo de membresía</span>
+            <strong id="expiredMembershipType">—</strong>
+          </article>
+
+          <article class="expired-summary-card">
+            <span>Monto base</span>
+            <strong id="expiredMembershipAmount">—</strong>
+          </article>
+
+          <article class="expired-summary-card">
+            <span>Multa por atraso</span>
+            <strong id="expiredLateFeeAmount">—</strong>
+          </article>
+
+          <article class="expired-summary-card expired-summary-card--accent">
+            <span>Total a pagar</span>
+            <strong id="expiredTotalAmount">—</strong>
+          </article>
+
+          <article class="expired-summary-card expired-summary-card--full">
+            <span>Vencimiento</span>
+            <strong id="expiredExpiryDate">—</strong>
+          </article>
+        </div>
+
+        <p id="expiredLateFeeHint" class="expired-summary-hint">
+          Si el pago se realiza después del día 30 o el último día válido del mes,
+          se agrega una multa de ₡3.000.
+        </p>
+      </div>
+
+      <form id="expiredPaymentForm" class="expired-form" novalidate>
+        <div class="field">
+          <label for="expiredPayMethod">Método de pago</label>
+          <select id="expiredPayMethod" required>
+            <option value="" selected>— Selecciona —</option>
+            <option value="Sinpe Móvil">SINPE Móvil</option>
+            <option value="Transferencia">Transferencia bancaria</option>
+            <option value="Efectivo">Efectivo</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="expiredPayAmount">Monto exacto pagado (₡ o $)</label>
+          <input
+            id="expiredPayAmount"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Ej: 20000"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="expiredMonthPickerButton">Mes que estás pagando</label>
+          <button
+            id="expiredMonthPickerButton"
+            class="rb-auth-date-trigger expired-month-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+          >
+            <i class="bi bi-calendar3" aria-hidden="true"></i>
+            <span id="expiredMonthPickerLabel">Seleccionar mes</span>
+            <strong id="expiredMonthPickerValue">Seleccionar</strong>
+          </button>
+          <input id="expiredPayMonth" type="hidden" />
+        </div>
+
+        <div class="field">
+          <label for="expiredPayCode">Código de transacción (opcional)</label>
+          <input id="expiredPayCode" type="text" placeholder="Ej: TRX123456" />
+        </div>
+
+        <div class="field">
+          <label>Comprobante (imagen)</label>
+          <div id="expiredDrop" class="drop">Arrastra una imagen o toca para seleccionar</div>
+
+          <div id="expiredPreviewWrap" class="preview" hidden>
+            <img id="expiredPreviewImg" alt="" />
+          </div>
+
+          <input id="expiredPayFile" type="file" accept="image/*" hidden required />
+          <small id="expiredFileName" class="text-muted"></small>
+        </div>
+
+        <div class="expired-actions">
+          <button id="expiredSendBtn" type="submit" class="btn btn-success">
+            Enviar comprobante
+          </button>
+          <button id="expiredCancelBtn" type="button" class="btn btn-secondary">
+            Cancelar
+          </button>
+        </div>
+
+        <div id="expiredPayStatus" class="pay-status">
+          <span class="dot"></span>
+          <span>Subiendo comprobante…</span>
+        </div>
+      </form>
+    </section>
+  </div>
+
+
+  <div id="expiredMonthPickerModal" class="rb-auth-date-modal expired-month-modal" hidden>
+    <div id="expiredMonthPickerBackdrop" class="rb-auth-date-backdrop" aria-hidden="true"></div>
+
+    <section
+      class="rb-auth-date-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="expiredMonthPickerTitle"
+    >
+      <div class="rb-auth-date-sheet__handle" aria-hidden="true"></div>
+
+      <header class="rb-auth-date-sheet__header">
+        <div>
+          <span>Mes de pago</span>
+          <h3 id="expiredMonthPickerTitle">Selecciona el mes</h3>
+        </div>
+
+        <button
+          id="expiredMonthPickerClose"
+          class="rb-auth-date-close"
+          type="button"
+          aria-label="Cerrar selector de mes"
+        >
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="rb-auth-date-wheel-frame" aria-label="Selector de mes de pago">
+        <div class="rb-auth-date-wheel-fade rb-auth-date-wheel-fade--top" aria-hidden="true"></div>
+        <div class="rb-auth-date-wheel-selected" aria-hidden="true"></div>
+
+        <div class="rb-auth-date-wheels expired-month-wheels">
+          <div class="rb-auth-date-wheel-col">
+            <span>Mes</span>
+            <div id="expiredPayMonthWheel" class="rb-auth-date-wheel" role="listbox" aria-label="Mes que estás pagando"></div>
+          </div>
+
+          <div class="rb-auth-date-wheel-col">
+            <span>Año</span>
+            <div id="expiredPayYearWheel" class="rb-auth-date-wheel" role="listbox" aria-label="Año que estás pagando"></div>
+          </div>
+        </div>
+
+        <div class="rb-auth-date-wheel-fade rb-auth-date-wheel-fade--bottom" aria-hidden="true"></div>
+      </div>
+
+      <footer class="rb-auth-date-actions">
+        <button id="expiredMonthPickerClear" class="rb-auth-date-action rb-auth-date-action--ghost" type="button">Mes actual</button>
+        <button id="expiredMonthPickerConfirm" class="rb-auth-date-action rb-auth-date-action--primary" type="button">Confirmar</button>
+      </footer>
+    </section>
+  </div>
+
+  <script type="module" src="./js/login.js"></script>
+  <script type="module" src="./js/login-version.js"></script>
+  <script type="module" src="./js/config/branding-boot.js"></script>
+  <script type="module" src="./js/sw-register.js"></script>
+</body>
+</html>

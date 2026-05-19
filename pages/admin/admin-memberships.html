@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Membresías - Academix Reservas</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../../css/style.css?v=2026.05.18.academix.clean.1" />
+  <link rel="icon" href="../../assets/favicon-32x32.png" type="image/x-icon" />
+  <link rel="manifest" href="../../manifest.webmanifest?v=2026.05.18.academix.clean.1" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <link rel="apple-touch-icon" href="../../assets/android-chrome-512x512.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+
+<body data-admin-tab="more" class="has-bottom-nav admin-memberships-page">
+  <main class="admin-memberships-shell" aria-labelledby="membershipsTitle">
+    <header class="admin-memberships-hero">
+      <p class="admin-memberships-hero__eyebrow">Administración</p>
+      <h1 id="membershipsTitle">Membresías</h1>
+      <p>Asigna sede de matrícula y tipo de membresía a cada estudiante sin afectar reservas históricas.</p>
+    </header>
+
+    <section class="admin-memberships-summary" aria-label="Resumen de membresías"></section>
+
+    <section class="admin-memberships-toolbar" aria-label="Filtros de membresías">
+      <div class="admin-memberships-search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="membershipSearch" type="search" placeholder="Buscar por nombre, correo o cédula" autocomplete="off" />
+        <button id="membershipClearSearch" type="button" aria-label="Limpiar búsqueda" hidden>
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="admin-memberships-filters">
+        <label>
+          <span>Sede</span>
+          <select id="membershipSedeFilter">
+            <option value="">Cargando...</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Membresía</span>
+          <select id="membershipPlanFilter">
+            <option value="">Cargando...</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Estado</span>
+          <select id="membershipStatusFilter">
+            <option value="all">Todos</option>
+            <option value="authorized">Autorizados</option>
+            <option value="blocked">No autorizados</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section id="membershipsList" class="admin-memberships-list" aria-live="polite"></section>
+    <nav id="membershipsPagination" class="memberships-pagination" aria-label="Paginación de membresías" hidden></nav>
+  </main>
+
+  <div id="membershipSheetBackdrop" class="membership-sheet-backdrop" hidden></div>
+
+  <section id="membershipSheet" class="membership-sheet" role="dialog" aria-modal="true" aria-labelledby="membershipSheetTitle" hidden>
+    <div class="membership-sheet__handle" aria-hidden="true"></div>
+
+    <header class="membership-sheet__header">
+      <div>
+        <p class="membership-sheet__eyebrow">Editar membresía</p>
+        <h2 id="membershipSheetTitle">Usuario</h2>
+        <p id="membershipSheetSubtitle">Selecciona la sede de matrícula y la membresía activa del estudiante.</p>
+      </div>
+      <button id="closeMembershipSheet" type="button" aria-label="Cerrar">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="membership-sheet__body">
+      <input id="membershipUserId" type="hidden" />
+
+      <label>
+        <span>Sede de matrícula</span>
+        <select id="membershipSedeSelect">
+            <option value="">Cargando...</option>
+          </select>
+      </label>
+
+      <label>
+        <span>Membresía</span>
+        <select id="membershipPlanSelect">
+            <option value="">Cargando...</option>
+          </select>
+      </label>
+
+      <div id="membershipPreview" class="membership-preview">
+        Selecciona una membresía para ver el monto mensual y los horarios incluidos.
+      </div>
+    </div>
+
+    <footer class="membership-sheet__actions">
+      <button id="saveMembershipBtn" type="button" class="membership-primary-button">Guardar membresía</button>
+    </footer>
+  </section>
+
+  <div id="toast-container"></div>
+  <div id="adminShellMount"></div>
+
+  <script type="module" src="../../js/admin-memberships.js"></script>
+  <script type="module" src="../../js/admin-shell.js"></script>
+  <script type="module" src="../../js/config/branding-boot.js"></script>
+  <script type="module" src="../../js/sw-register.js"></script>
+</body>
+</html>

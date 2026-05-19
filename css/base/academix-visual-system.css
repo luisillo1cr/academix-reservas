@@ -1,0 +1,737 @@
+/* ============================================================================
+   ACADEMIX VISUAL SYSTEM STABILIZER
+   Capa final de tema claro/oscuro y branding seguro.
+
+   Objetivo:
+   - El color de marca NO redefine acciones semánticas.
+   - Confirmar/guardar/crear: verde fijo.
+   - Cancelar/eliminar/error: rojo fijo.
+   - El tema claro/oscuro usa superficies, textos y bordes coherentes.
+   - El branding queda limitado a acentos, navegación, foco y detalles visuales.
+   ============================================================================ */
+
+:root {
+  --ux-success: #22c55e;
+  --ux-success-strong: #16a34a;
+  --ux-success-soft: rgba(34, 197, 94, 0.16);
+  --ux-danger: #ef4444;
+  --ux-danger-strong: #dc2626;
+  --ux-danger-soft: rgba(239, 68, 68, 0.14);
+  --ux-warning: #f59e0b;
+  --ux-warning-soft: rgba(245, 158, 11, 0.16);
+
+  --ux-brand: var(--tenant-primary-readable, #60a5fa);
+  --ux-brand-raw: var(--tenant-primary, #2563eb);
+  --ux-brand-muted: var(--tenant-accent, #64748b);
+  --ux-brand-soft: var(--tenant-primary-soft, rgba(96, 165, 250, 0.14));
+  --ux-brand-border: var(--tenant-primary-border, rgba(96, 165, 250, 0.32));
+  --ux-on-brand: var(--tenant-on-primary, #ffffff);
+
+  --ux-bg: #0d0f12;
+  --ux-bg-elevated: #121418;
+  --ux-shell: #111317;
+  --ux-surface: #191c21;
+  --ux-surface-2: #20242b;
+  --ux-surface-3: #272c34;
+  --ux-input: #1f2633;
+  --ux-text: #f8fafc;
+  --ux-text-2: #cbd5e1;
+  --ux-muted: #94a3b8;
+  --ux-border: rgba(226, 232, 240, 0.11);
+  --ux-border-strong: rgba(226, 232, 240, 0.18);
+  --ux-shadow-sm: 0 10px 24px rgba(0, 0, 0, 0.28);
+  --ux-shadow-md: 0 18px 42px rgba(0, 0, 0, 0.36);
+  --ux-shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.45);
+  --ux-page-gradient:
+    radial-gradient(circle at 50% -14%, rgba(96, 165, 250, 0.10), transparent 28%),
+    linear-gradient(180deg, #0c0e11 0%, #111317 48%, #0d0f12 100%);
+}
+
+:root[data-theme="light"] {
+  --ux-bg: #f6f7fb;
+  --ux-bg-elevated: #ffffff;
+  --ux-shell: #f7f8fb;
+  --ux-surface: #ffffff;
+  --ux-surface-2: #f2f4f7;
+  --ux-surface-3: #e5e7eb;
+  --ux-input: #ffffff;
+  --ux-text: #101828;
+  --ux-text-2: #475467;
+  --ux-muted: #667085;
+  --ux-border: rgba(16, 24, 40, 0.11);
+  --ux-border-strong: rgba(16, 24, 40, 0.18);
+  --ux-shadow-sm: 0 8px 18px rgba(16, 24, 40, 0.08);
+  --ux-shadow-md: 0 16px 38px rgba(16, 24, 40, 0.12);
+  --ux-shadow-lg: 0 26px 64px rgba(16, 24, 40, 0.16);
+  --ux-page-gradient:
+    radial-gradient(circle at 50% -18%, rgba(37, 99, 235, 0.10), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, #f7f8fb 48%, #f3f4f6 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Token bridge: neutraliza amarillos heredados y fija semántica.
+   -------------------------------------------------------------------------- */
+
+:root {
+  --color-accent: var(--ux-brand) !important;
+  --color-accent-strong: var(--ux-brand) !important;
+  --color-accent-soft: var(--ux-brand-soft) !important;
+  --color-accent-border: var(--ux-brand-border) !important;
+  --app-accent: var(--ux-brand) !important;
+  --app-accent-soft: var(--ux-brand-soft) !important;
+  --brand-yellow: var(--ux-brand) !important;
+  --shell-accent: var(--ux-brand) !important;
+  --auth-yellow: var(--ux-brand) !important;
+  --auth-yellow-2: var(--ux-brand-muted) !important;
+
+  --brand-green: var(--ux-success) !important;
+  --brand-red: var(--ux-danger) !important;
+  --color-success: var(--ux-success) !important;
+  --color-success-soft: var(--ux-success-soft) !important;
+  --color-danger: var(--ux-danger) !important;
+  --color-danger-soft: var(--ux-danger-soft) !important;
+  --color-warning: var(--ux-warning) !important;
+  --color-warning-soft: var(--ux-warning-soft) !important;
+  --tenant-button: var(--ux-success) !important;
+
+  --admin-yellow: var(--ux-brand) !important;
+  --admin-yellow-strong: var(--ux-brand) !important;
+  --admin-yellow-soft: var(--ux-brand-soft) !important;
+  --client-yellow: var(--ux-brand) !important;
+  --client-yellow-strong: var(--ux-brand) !important;
+  --client-yellow-soft: var(--ux-brand-soft) !important;
+  --monthly-accent: var(--ux-brand) !important;
+  --monthly-accent-strong: var(--ux-brand) !important;
+  --monthly-accent-soft: var(--ux-brand-soft) !important;
+  --admin-users-accent: var(--ux-brand) !important;
+  --admin-users-accent-soft: var(--ux-brand-soft) !important;
+  --cal-yellow: var(--ux-brand) !important;
+  --cal-yellow-strong: var(--ux-brand) !important;
+  --rp-yellow: var(--ux-brand) !important;
+  --access-yellow: var(--ux-brand) !important;
+  --access-yellow-strong: var(--ux-brand) !important;
+
+  --admin-success: var(--ux-success) !important;
+  --client-success: var(--ux-success) !important;
+  --monthly-success: var(--ux-success) !important;
+  --admin-users-success: var(--ux-success) !important;
+  --cal-success: var(--ux-success) !important;
+  --rp-green: var(--ux-success) !important;
+  --access-green: var(--ux-success) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Tema base por página.
+   -------------------------------------------------------------------------- */
+
+html,
+body,
+body.admin-agenda-page,
+body[data-admin-tab="dashboard"],
+body[data-admin-tab="usuarios"],
+body[data-admin-tab="mensualidades"],
+body[data-admin-tab="more"],
+body.metrics-page,
+body.reportes-admin-page,
+body.roles-page,
+body.admin-calendar-config-page,
+body.admin-memberships-page,
+body.client-agenda-page,
+body.profile-page,
+body.pagos-page,
+body.rb-auth-page,
+body.admin-branding-page {
+  background: var(--ux-page-gradient) !important;
+  color: var(--ux-text) !important;
+}
+
+/* Variables internas de páginas heredadas. */
+body.admin-agenda-page,
+body[data-admin-tab="dashboard"] {
+  --admin-black: var(--ux-bg);
+  --admin-deep: var(--ux-bg);
+  --admin-surface: var(--ux-surface);
+  --admin-surface-2: var(--ux-surface-2);
+  --admin-border: var(--ux-border);
+  --admin-text: var(--ux-text);
+  --admin-text-soft: var(--ux-text-2);
+  --admin-muted: var(--ux-muted);
+  --admin-shadow-sm: var(--ux-shadow-sm);
+  --admin-shadow-md: var(--ux-shadow-md);
+  --admin-shadow-lg: var(--ux-shadow-lg);
+}
+
+body.client-agenda-page {
+  --client-black: var(--ux-bg);
+  --client-deep: var(--ux-bg);
+  --client-surface: var(--ux-surface);
+  --client-surface-2: var(--ux-surface-2);
+  --client-surface-3: var(--ux-surface-3);
+  --client-border: var(--ux-border);
+  --client-text: var(--ux-text);
+  --client-text-soft: var(--ux-text-2);
+  --client-muted: var(--ux-muted);
+  --client-shadow-xs: var(--ux-shadow-sm);
+  --client-shadow-sm: var(--ux-shadow-sm);
+  --client-shadow-md: var(--ux-shadow-md);
+  --client-shadow-lg: var(--ux-shadow-lg);
+}
+
+body[data-admin-tab="usuarios"] {
+  --admin-users-bg: var(--ux-bg);
+  --admin-users-shell: var(--ux-shell);
+  --admin-users-surface: var(--ux-surface);
+  --admin-users-surface-soft: var(--ux-surface-2);
+  --admin-users-surface-deep: var(--ux-surface-3);
+  --admin-users-border: var(--ux-border);
+  --admin-users-border-soft: var(--ux-border);
+  --admin-users-text: var(--ux-text);
+  --admin-users-text-soft: var(--ux-text-2);
+  --admin-users-muted: var(--ux-muted);
+  --admin-users-shadow-sm: var(--ux-shadow-sm);
+  --admin-users-shadow-md: var(--ux-shadow-md);
+}
+
+body[data-admin-tab="mensualidades"] {
+  --monthly-bg: var(--ux-bg);
+  --monthly-shell: var(--ux-shell);
+  --monthly-surface: var(--ux-surface);
+  --monthly-surface-soft: var(--ux-surface-2);
+  --monthly-surface-deep: var(--ux-surface-3);
+  --monthly-border: var(--ux-border);
+  --monthly-border-soft: var(--ux-border);
+  --monthly-text: var(--ux-text);
+  --monthly-text-soft: var(--ux-text-2);
+  --monthly-muted: var(--ux-muted);
+  --monthly-shadow-sm: var(--ux-shadow-sm);
+  --monthly-shadow-md: var(--ux-shadow-md);
+}
+
+body.admin-calendar-config-page {
+  --cal-bg: var(--ux-bg);
+  --cal-surface: var(--ux-surface);
+  --cal-surface-2: var(--ux-surface-2);
+  --cal-surface-3: var(--ux-surface-3);
+  --cal-border: var(--ux-border);
+  --cal-border-soft: var(--ux-border);
+  --cal-text: var(--ux-text);
+  --cal-text-soft: var(--ux-text-2);
+  --cal-text-muted: var(--ux-muted);
+  --cal-shadow: var(--ux-shadow-md);
+}
+
+body.roles-page {
+  --access-bg: var(--ux-bg);
+  --access-surface: var(--ux-surface);
+  --access-surface-2: var(--ux-surface-2);
+  --access-surface-3: var(--ux-surface-3);
+  --access-border: var(--ux-border);
+  --access-border-soft: var(--ux-border);
+  --access-text: var(--ux-text);
+  --access-soft: var(--ux-text-2);
+  --access-muted: var(--ux-muted);
+  --access-shadow: var(--ux-shadow-md);
+}
+
+/* --------------------------------------------------------------------------
+   Shells y contenedores principales.
+   -------------------------------------------------------------------------- */
+
+.admin-agenda-shell,
+.client-agenda-shell,
+.monthly-app-shell,
+.admin-users-shell,
+.metrics-wrap,
+.access-shell,
+.admin-calendar-shell,
+.admin-memberships-shell,
+.admin-branding-shell,
+.profile-shell,
+body.pagos-page .client-main-safe-height,
+body.pagos-page .client-main-with-bottom-nav {
+  background: var(--ux-page-gradient) !important;
+  color: var(--ux-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Cards, paneles, listas y toolbars.
+   -------------------------------------------------------------------------- */
+
+.admin-agenda-card,
+.admin-class-card,
+.client-class-card,
+.monthly-card,
+.monthly-panel,
+.monthly-toolbar,
+.monthly-sheet,
+.admin-users-panel,
+.admin-users-card,
+.admin-users-search,
+.access-summary,
+.access-command-panel,
+.access-directory,
+.access-card,
+.m-card,
+.chart-card,
+.calendar-config-panel,
+.calendar-class-card,
+.calendar-empty-state,
+.admin-memberships-summary,
+.admin-memberships-toolbar,
+.admin-membership-card,
+.membership-sheet,
+.profile-card,
+.payment-card,
+.pay-card,
+.admin-branding-card,
+.admin-branding-accordion,
+.admin-branding-manager,
+.admin-branding-repeater,
+.modal-content,
+.card {
+  background: var(--ux-surface) !important;
+  color: var(--ux-text) !important;
+  border-color: var(--ux-border) !important;
+  box-shadow: var(--ux-shadow-sm) !important;
+}
+
+.admin-class-card:hover,
+.client-class-card:hover,
+.monthly-card:hover,
+.admin-users-card:hover,
+.admin-membership-card:hover,
+.calendar-class-card:hover {
+  border-color: var(--ux-brand-border) !important;
+  box-shadow: var(--ux-shadow-md) !important;
+}
+
+.admin-agenda-card::before,
+.admin-class-card::before,
+.client-class-card::before,
+.calendar-class-card::before {
+  background: var(--ux-brand) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Tipografía: texto neutral; el color de marca no se usa como texto primario.
+   -------------------------------------------------------------------------- */
+
+.admin-app-header__title,
+.admin-app-header__copy h1,
+.admin-app-header h1,
+.client-app-header__title,
+.client-app-header__copy h1,
+.client-app-header h1,
+.admin-users-hero h1,
+.admin-users-panel__head h2,
+.monthly-page-header h1,
+.monthly-card h3,
+.monthly-card strong,
+.access-hero h1,
+.access-section-head h2,
+.access-card h3,
+.metrics-header h1,
+.m-card strong,
+.chart-card h3,
+.admin-memberships-hero h1,
+.admin-memberships-card h3,
+.admin-membership-card h3,
+.admin-branding-hero h1,
+.admin-branding-preview h2,
+.admin-branding-accordion__summary strong,
+.calendar-selected-head h2,
+.calendar-class-card__top h4,
+.client-section-heading h2,
+#dateRailTitle,
+#selectedDateTitle,
+#adminSelectedDateTitle,
+.client-class-card__topline h3,
+.admin-class-card__topline h3,
+.client-class-card__time strong,
+.admin-class-card__time strong,
+body :is(h1, h2, h3, h4) {
+  color: var(--ux-text) !important;
+}
+
+.admin-app-header__eyebrow,
+.client-app-header__eyebrow,
+.admin-users-hero__eyebrow,
+.admin-users-panel__kicker,
+.monthly-page-header__eyebrow,
+.monthly-sheet__eyebrow,
+.access-kicker,
+.metrics-header__eyebrow,
+.admin-memberships-hero__eyebrow,
+.admin-memberships-panel__kicker,
+.admin-branding-hero__eyebrow,
+.admin-branding-preview__eyebrow,
+.client-section-kicker,
+#currentMonthLabel,
+.calendar-selected-head span,
+.admin-branding-accordion__summary small {
+  color: var(--ux-brand) !important;
+}
+
+.admin-app-header p,
+.client-app-header p,
+.admin-users-hero p,
+.monthly-page-header p,
+.access-hero p,
+.metrics-muted,
+.admin-memberships-hero p,
+.admin-branding-hero p,
+.admin-branding-preview p,
+.admin-branding-accordion__summary em,
+.admin-users-field label,
+.monthly-card small,
+.client-class-card__meta,
+.admin-class-card__meta,
+.calendar-class-card__teacher,
+.calendar-class-card__footer,
+.muted,
+.text-muted,
+small {
+  color: var(--ux-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Inputs y filtros.
+   -------------------------------------------------------------------------- */
+
+input,
+select,
+textarea,
+.search-input,
+.filter-select,
+.admin-filter-select,
+.client-filter-select,
+#clientClassFilter,
+.admin-users-select,
+.admin-users-search input,
+.monthly-search input,
+.monthly-filter-row select,
+.admin-memberships-search input,
+.admin-memberships-filters select,
+.access-search input,
+.admin-branding-field input,
+.admin-branding-field select,
+.admin-branding-field textarea {
+  background: var(--ux-input) !important;
+  color: var(--ux-text) !important;
+  border-color: var(--ux-border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ux-muted) !important;
+  opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.search-input:focus,
+.filter-select:focus,
+.admin-filter-select:focus,
+.client-filter-select:focus,
+#clientClassFilter:focus,
+.admin-users-select:focus,
+.monthly-search:focus-within,
+.admin-users-search:focus-within,
+.access-search:focus-within,
+.admin-memberships-search:focus-within {
+  border-color: var(--ux-brand-border) !important;
+  box-shadow: 0 0 0 4px var(--ux-brand-soft) !important;
+  outline: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Navegación inferior.
+   -------------------------------------------------------------------------- */
+
+.client-bottom-nav,
+.admin-bottom-nav,
+.mobile-bottom-nav,
+.bottom-nav {
+  background: color-mix(in srgb, var(--ux-bg-elevated) 92%, transparent) !important;
+  border-top: 1px solid var(--ux-border) !important;
+  box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.18) !important;
+}
+
+:root[data-theme="light"] .client-bottom-nav,
+:root[data-theme="light"] .admin-bottom-nav,
+:root[data-theme="light"] .mobile-bottom-nav,
+:root[data-theme="light"] .bottom-nav {
+  box-shadow: 0 -14px 34px rgba(16, 24, 40, 0.10) !important;
+}
+
+.client-bottom-nav__item,
+.admin-bottom-nav__item,
+.mobile-bottom-nav a,
+.bottom-nav a {
+  color: var(--ux-muted) !important;
+}
+
+.client-bottom-nav__item i,
+.admin-bottom-nav__item i {
+  color: var(--ux-muted) !important;
+}
+
+.client-bottom-nav__item.is-active,
+.client-bottom-nav__item[aria-current="page"],
+.admin-bottom-nav__item.is-active,
+.admin-bottom-nav__item[aria-current="page"],
+.mobile-bottom-nav a.active,
+.bottom-nav a.active {
+  color: var(--ux-brand) !important;
+}
+
+.client-bottom-nav__item.is-active i,
+.client-bottom-nav__item[aria-current="page"] i,
+.admin-bottom-nav__item.is-active i,
+.admin-bottom-nav__item[aria-current="page"] i {
+  color: var(--ux-brand) !important;
+  background: var(--ux-brand-soft) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Fechas, chips y acentos visuales.
+   -------------------------------------------------------------------------- */
+
+.client-date-pill,
+.admin-date-pill,
+.calendar-day-pill,
+.access-filter-chip,
+.admin-users-counter,
+.admin-memberships-summary,
+.monthly-status,
+.tag,
+.pill {
+  border-color: var(--ux-border) !important;
+}
+
+.client-date-pill,
+.admin-date-pill,
+.calendar-day-pill {
+  background: var(--ux-surface) !important;
+  color: var(--ux-text) !important;
+  box-shadow: var(--ux-shadow-sm) !important;
+}
+
+.client-date-pill span,
+.admin-date-pill span,
+.calendar-day-pill span,
+.client-date-pill strong,
+.admin-date-pill strong,
+.calendar-day-pill strong {
+  color: inherit !important;
+}
+
+.client-date-pill.is-active,
+.admin-date-pill.is-active,
+.calendar-day-pill.is-active,
+.access-filter-chip.is-active,
+.admin-users-counter:not(.admin-users-counter--neutral),
+.access-total-pill {
+  background: var(--ux-brand) !important;
+  border-color: var(--ux-brand) !important;
+  color: var(--ux-on-brand) !important;
+  box-shadow: 0 12px 28px var(--ux-brand-soft) !important;
+}
+
+.client-date-pill.is-active span,
+.client-date-pill.is-active strong,
+.admin-date-pill.is-active span,
+.admin-date-pill.is-active strong,
+.calendar-day-pill.is-active span,
+.calendar-day-pill.is-active strong,
+.access-filter-chip.is-active,
+.admin-users-counter:not(.admin-users-counter--neutral),
+.access-total-pill {
+  color: var(--ux-on-brand) !important;
+}
+
+.admin-users-counter--neutral,
+.admin-class-card__badge.is-empty,
+.client-class-card__badge.is-empty {
+  background: var(--ux-surface-2) !important;
+  color: var(--ux-text-2) !important;
+  border-color: var(--ux-border) !important;
+}
+
+.admin-class-card__badge,
+.client-class-card__badge,
+.calendar-class-card__capacity {
+  background: var(--ux-surface-2) !important;
+  color: var(--ux-text) !important;
+  border: 1px solid var(--ux-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Botones semánticos: fijos, no controlados por branding.
+   -------------------------------------------------------------------------- */
+
+button[type="submit"],
+.btn-success,
+button.btn-success,
+.btn-primary,
+button.btn-primary,
+.btn-action--success,
+.button-action--success,
+.admin-branding-primary-btn,
+.monthly-primary-button,
+.membership-primary-button,
+.calendar-save-button,
+.calendar-action-button--save,
+.pay-actions .btn,
+.date-action--primary {
+  background: linear-gradient(180deg, var(--ux-success) 0%, var(--ux-success-strong) 100%) !important;
+  border-color: rgba(34, 197, 94, 0.38) !important;
+  color: #07140b !important;
+  box-shadow: 0 14px 28px rgba(34, 197, 94, 0.20) !important;
+}
+
+.btn-danger,
+button.btn-danger,
+.btn.error,
+button.error,
+.delete-btn,
+.remove-btn,
+.monthly-danger-button,
+.admin-branding-danger-btn,
+.btn-action--danger,
+.button-action--danger {
+  background: linear-gradient(180deg, var(--ux-danger) 0%, var(--ux-danger-strong) 100%) !important;
+  border-color: rgba(239, 68, 68, 0.38) !important;
+  color: #ffffff !important;
+  box-shadow: 0 14px 28px rgba(239, 68, 68, 0.18) !important;
+}
+
+.btn-secondary,
+button.btn-secondary,
+.monthly-secondary-button,
+.admin-branding-secondary-btn,
+.date-action--ghost,
+.btn-action--neutral,
+.button-action--neutral,
+.admin-memberships-clear,
+.monthly-icon-button,
+.admin-users-icon-button {
+  background: var(--ux-surface-2) !important;
+  border-color: var(--ux-border) !important;
+  color: var(--ux-text) !important;
+  box-shadow: none !important;
+}
+
+/* Acciones no destructivas de edición o consulta: neutras, no amarillas. */
+.admin-membership-card button,
+.admin-memberships-card button,
+.monthly-card button:not(.monthly-danger-button),
+.calendar-action-button--primary span,
+.access-role-option,
+.access-filter-chip:not(.is-active) {
+  background: var(--ux-surface-2) !important;
+  border-color: var(--ux-border) !important;
+  color: var(--ux-text) !important;
+}
+
+.access-role-option.is-selected,
+.access-role-option[aria-pressed="true"] {
+  border-color: rgba(34, 197, 94, 0.42) !important;
+  background: var(--ux-success-soft) !important;
+  color: var(--ux-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Autenticación.
+   -------------------------------------------------------------------------- */
+
+.rb-auth-page,
+body.auth-center,
+body.login-page {
+  background: var(--ux-page-gradient) !important;
+  color: var(--ux-text) !important;
+}
+
+.rb-auth-card,
+.auth-card,
+.login-card,
+.register-card,
+#loginForm,
+#registerForm {
+  background: var(--ux-surface) !important;
+  color: var(--ux-text) !important;
+  border-color: var(--ux-border) !important;
+  box-shadow: var(--ux-shadow-md) !important;
+}
+
+.rb-auth-card input,
+.auth-card input,
+.auth-card select,
+.login-card input,
+.register-card input,
+.register-card select {
+  background: var(--ux-input) !important;
+  color: var(--ux-text) !important;
+  border-color: var(--ux-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Correcciones light mode para tarjetas oscuras heredadas.
+   -------------------------------------------------------------------------- */
+
+:root[data-theme="light"] .admin-class-card,
+:root[data-theme="light"] .client-class-card,
+:root[data-theme="light"] .monthly-card,
+:root[data-theme="light"] .admin-users-card,
+:root[data-theme="light"] .admin-membership-card,
+:root[data-theme="light"] .access-card,
+:root[data-theme="light"] .calendar-class-card,
+:root[data-theme="light"] .m-card,
+:root[data-theme="light"] .chart-card,
+:root[data-theme="light"] .admin-branding-accordion,
+:root[data-theme="light"] .admin-branding-repeater {
+  background: #ffffff !important;
+  color: #101828 !important;
+}
+
+:root[data-theme="light"] .admin-users-panel,
+:root[data-theme="light"] .monthly-toolbar,
+:root[data-theme="light"] .admin-memberships-toolbar,
+:root[data-theme="light"] .access-command-panel,
+:root[data-theme="light"] .access-directory,
+:root[data-theme="light"] .calendar-config-panel,
+:root[data-theme="light"] .admin-branding-manager {
+  background: #ffffff !important;
+  border-color: rgba(16, 24, 40, 0.10) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Evita residuos de brillo amarillo heredado.
+   -------------------------------------------------------------------------- */
+
+.admin-agenda-shell,
+.client-agenda-shell,
+.monthly-app-shell,
+.admin-users-shell,
+.metrics-wrap,
+.access-shell,
+.admin-calendar-shell,
+.admin-memberships-shell {
+  background:
+    radial-gradient(circle at 50% -14%, var(--ux-brand-soft), transparent 28%),
+    linear-gradient(180deg, var(--ux-bg-elevated) 0%, var(--ux-shell) 48%, var(--ux-bg) 100%) !important;
+}
+
+:root[data-theme="light"] .admin-agenda-shell,
+:root[data-theme="light"] .client-agenda-shell,
+:root[data-theme="light"] .monthly-app-shell,
+:root[data-theme="light"] .admin-users-shell,
+:root[data-theme="light"] .metrics-wrap,
+:root[data-theme="light"] .access-shell,
+:root[data-theme="light"] .admin-calendar-shell,
+:root[data-theme="light"] .admin-memberships-shell {
+  background:
+    radial-gradient(circle at 50% -14%, rgba(37, 99, 235, 0.08), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 48%, #f3f4f6 100%) !important;
+}

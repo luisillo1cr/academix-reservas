@@ -1,0 +1,91 @@
+/* ==========================================================================
+   BOTONES SEMÁNTICOS GLOBALES
+   Paleta Academix dark premium
+   ========================================================================== */
+
+.btn-action,
+.button-action {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    opacity 0.18s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.btn-action:hover,
+.button-action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.28);
+}
+
+.btn-action:active,
+.button-action:active {
+  transform: translateY(0);
+}
+
+.btn-action:disabled,
+.button-action:disabled,
+.btn-action.is-disabled,
+.button-action.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Primario / crear / pagar / principal */
+.btn-action--accent,
+.button-action--accent {
+  color: #1e1e1e;
+  background: linear-gradient(180deg, #dac614 0%, #cdb810 100%);
+  border-color: rgba(218, 198, 20, 0.45);
+}
+
+/* Confirmar / guardar / aceptar / reservar */
+.btn-action--success,
+.button-action--success {
+  color: #ffffff;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  border-color: rgba(34, 197, 94, 0.38);
+}
+
+/* Cancelar / borrar / eliminar */
+.btn-action--danger,
+.button-action--danger {
+  color: #ffffff;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+  border-color: rgba(239, 68, 68, 0.34);
+}
+
+/* Secundario / neutro / deshabilitado visual */
+.btn-action--neutral,
+.button-action--neutral {
+  color: #e4e4e4;
+  background: linear-gradient(180deg, #565656 0%, #4b4b4b 100%);
+  border-color: rgba(228, 228, 228, 0.12);
+}
+
+/* Fantasma */
+.btn-action--ghost,
+.button-action--ghost {
+  color: #e4e4e4;
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(228, 228, 228, 0.12);
+  box-shadow: none;
+}

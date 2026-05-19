@@ -1,0 +1,614 @@
+/* ============================================================================
+   ACADEMIX VISUAL POLISH V9
+   Cierre visual: tema claro real para roles/calendario, navbar consistente,
+   modales globales por tema y eliminación de residuos amarillos/heredados.
+   ============================================================================ */
+
+:root {
+  --ax-action-success: #22c55e;
+  --ax-action-success-strong: #16a34a;
+  --ax-action-danger: #ef4444;
+  --ax-action-danger-strong: #dc2626;
+  --ax-action-neutral: #374151;
+  --ax-action-neutral-soft: #f1f5f9;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Regla global: nada de halos/radiales amarillos en elementos de marca.
+   -------------------------------------------------------------------------- */
+
+:is(
+  .rb-auth-date-wheel-frame,
+  .rb-auth-date-wheel,
+  .rb-auth-date-sheet,
+  .calendar-save-area,
+  .calendar-save-button,
+  .calendar-day-pill,
+  .calendar-action-button span,
+  .access-user-card,
+  .access-save-btn,
+  .app-modal__dialog,
+  .modal-box.calendar-class-sheet,
+  .modal-box.calendar-exception-sheet,
+  .admin-bottom-nav,
+  .client-bottom-nav
+) {
+  background-image: none !important;
+}
+
+:is(
+  .calendar-save-button,
+  .calendar-day-pill.is-active,
+  .calendar-action-button--primary span,
+  .access-avatar,
+  .access-save-btn,
+  .app-modal__button,
+  .calendar-modal-close,
+  .modal-buttons button
+) {
+  text-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Selector wheel de fecha: alineado, sin glow amarillo residual.
+   -------------------------------------------------------------------------- */
+
+.rb-auth-date-wheel-frame {
+  position: relative !important;
+  background: var(--ax-panel-2-final) !important;
+  border-top: 1px solid var(--ax-line-final) !important;
+  border-bottom: 1px solid var(--ax-line-final) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.rb-auth-date-wheels {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.72fr) minmax(0, 0.98fr) !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+
+.rb-auth-date-wheel-col {
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-rows: 22px 1fr !important;
+  gap: 8px !important;
+}
+
+.rb-auth-date-wheel-col > span {
+  min-height: 22px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: var(--ax-muted-final) !important;
+  font-size: 0.66rem !important;
+  font-weight: 950 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+.rb-auth-date-wheel {
+  min-height: 168px !important;
+  max-height: 168px !important;
+  padding: 0 !important;
+  display: block !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow-y: auto !important;
+  scroll-snap-type: y mandatory !important;
+  scrollbar-width: none !important;
+}
+
+.rb-auth-date-wheel::-webkit-scrollbar {
+  display: none !important;
+}
+
+.rb-auth-date-wheel__spacer {
+  height: 56px !important;
+}
+
+.rb-auth-date-wheel__item {
+  width: 100% !important;
+  min-height: 46px !important;
+  height: 46px !important;
+  margin: 2px 0 !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  color: var(--ax-text-2-final) !important;
+  box-shadow: none !important;
+  scroll-snap-align: center !important;
+  font-size: 0.96rem !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+
+.rb-auth-date-wheel__item.is-selected {
+  color: var(--ax-brand-contrast) !important;
+  background: var(--ax-brand) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.rb-auth-date-wheel-selected {
+  display: none !important;
+}
+
+.rb-auth-date-wheel-fade,
+.rb-auth-date-wheel-fade--top,
+.rb-auth-date-wheel-fade--bottom {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Modal global de información/confirmación: tema real, sin amarillo fijo.
+   -------------------------------------------------------------------------- */
+
+.app-modal__dialog {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-final) !important;
+  border: 1px solid var(--ax-line-final) !important;
+  box-shadow: var(--ax-card-shadow-final) !important;
+}
+
+.app-modal__handle {
+  background: var(--ax-line-strong-final) !important;
+}
+
+.app-modal__header,
+.app-modal__footer {
+  border-color: var(--ax-line-final) !important;
+  background: var(--ax-panel-final) !important;
+}
+
+.app-modal__icon {
+  color: var(--ax-brand) !important;
+  background: var(--ax-brand-soft) !important;
+  border-color: var(--ax-brand-border) !important;
+  box-shadow: none !important;
+}
+
+.app-modal__eyebrow,
+.app-modal__message a {
+  color: var(--ax-brand) !important;
+}
+
+.app-modal__title,
+.app-modal__message strong,
+.app-modal-meta__value,
+.app-modal-section h3 {
+  color: var(--ax-text-final) !important;
+}
+
+.app-modal__message,
+.app-modal__message p,
+.app-modal-section li,
+.app-modal-list li {
+  color: var(--ax-text-2-final) !important;
+}
+
+.app-modal__close {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-2-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+.app-modal-meta__row,
+.app-modal-section {
+  background: var(--ax-panel-2-final) !important;
+  border-color: var(--ax-line-final) !important;
+}
+
+.app-modal__button--primary,
+.app-modal__button--success {
+  color: #052e16 !important;
+  background: linear-gradient(180deg, var(--ax-action-success), var(--ax-action-success-strong)) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+  box-shadow: none !important;
+}
+
+.app-modal__button--danger {
+  color: #fff !important;
+  background: linear-gradient(180deg, var(--ax-action-danger), var(--ax-action-danger-strong)) !important;
+  border-color: rgba(239, 68, 68, 0.34) !important;
+  box-shadow: none !important;
+}
+
+.app-modal__button--neutral {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-2-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom nav: forzar light/dark incluso en hojas específicas de roles/calendario.
+   -------------------------------------------------------------------------- */
+
+body.has-bottom-nav .admin-bottom-nav,
+body.has-bottom-nav .client-bottom-nav,
+body[data-admin-tab] .admin-bottom-nav,
+body[data-client-tab] .client-bottom-nav,
+body[data-admin-tab="more"].roles-page .admin-bottom-nav,
+body[data-admin-tab="more"].admin-calendar-config-page .admin-bottom-nav {
+  background: var(--ax-panel-final) !important;
+  border-top: 1px solid var(--ax-line-final) !important;
+  box-shadow: 0 -10px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+:root[data-theme="dark"] body.has-bottom-nav .admin-bottom-nav,
+:root[data-theme="dark"] body.has-bottom-nav .client-bottom-nav,
+:root[data-theme="dark"] body[data-admin-tab] .admin-bottom-nav,
+:root[data-theme="dark"] body[data-client-tab] .client-bottom-nav,
+:root[data-theme="dark"] body[data-admin-tab="more"].roles-page .admin-bottom-nav,
+:root[data-theme="dark"] body[data-admin-tab="more"].admin-calendar-config-page .admin-bottom-nav {
+  background: #151922 !important;
+  border-top-color: rgba(226, 232, 240, 0.12) !important;
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.has-bottom-nav :is(.admin-bottom-nav a, .client-bottom-nav a),
+body[data-admin-tab] .admin-bottom-nav a,
+body[data-client-tab] .client-bottom-nav a {
+  color: var(--ax-muted-final) !important;
+}
+
+body.has-bottom-nav :is(.admin-bottom-nav a.active, .admin-bottom-nav a.is-active, .client-bottom-nav a.active, .client-bottom-nav a.is-active),
+body[data-admin-tab] .admin-bottom-nav a.is-active,
+body[data-admin-tab] .admin-bottom-nav a.active,
+body[data-client-tab] .client-bottom-nav a.is-active,
+body[data-client-tab] .client-bottom-nav a.active {
+  color: var(--ax-brand) !important;
+  background: var(--ax-brand-soft) !important;
+  border-radius: 14px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Roles: tarjetas blancas en claro, semántica fija y sin islands negras.
+   -------------------------------------------------------------------------- */
+
+.roles-page {
+  background: var(--ax-page-bg-final) !important;
+  color: var(--ax-text-final) !important;
+}
+
+.roles-page .access-shell {
+  background: var(--ax-page-bg-final) !important;
+  color: var(--ax-text-final) !important;
+}
+
+.roles-page :is(.access-command-panel, .access-directory, .access-summary, .access-user-card) {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: var(--ax-soft-shadow-final) !important;
+}
+
+.roles-page .access-user-card {
+  background: var(--ax-panel-final) !important;
+  background-image: none !important;
+}
+
+:root[data-theme="light"] .roles-page .access-user-card,
+:root[data-theme="light"] .roles-page .access-command-panel,
+:root[data-theme="light"] .roles-page .access-directory,
+:root[data-theme="light"] .roles-page .access-summary {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
+}
+
+.roles-page .access-user-card::before {
+  background: var(--ax-brand) !important;
+}
+
+.roles-page .access-avatar {
+  color: var(--ax-brand-contrast) !important;
+  background: var(--ax-brand) !important;
+  box-shadow: none !important;
+}
+
+.roles-page :is(.access-name, .access-section-head h2, .access-hero h1, .access-summary-card strong, .access-empty strong) {
+  color: var(--ax-text-final) !important;
+}
+
+.roles-page :is(.access-mail, .access-section-head p, .access-hero p:not(.access-kicker), .access-summary-card span, .access-card-note, .access-pager-count) {
+  color: var(--ax-muted-final) !important;
+}
+
+.roles-page .access-pill {
+  color: var(--ax-text-2-final) !important;
+  background: var(--ax-panel-2-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+.roles-page .access-pill--active {
+  color: #166534 !important;
+  background: rgba(34, 197, 94, 0.12) !important;
+  border-color: rgba(34, 197, 94, 0.28) !important;
+}
+
+.roles-page .access-pill--protected {
+  color: var(--ax-brand) !important;
+  background: var(--ax-brand-soft) !important;
+  border-color: var(--ax-brand-border) !important;
+}
+
+.roles-page .access-role-toggle {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-2-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+.roles-page .access-role-toggle i,
+.roles-page .access-role-toggle small {
+  color: var(--ax-muted-final) !important;
+}
+
+.roles-page .access-role-toggle.is-active {
+  color: var(--ax-brand-contrast) !important;
+  background: var(--ax-brand) !important;
+  border-color: var(--ax-brand-border) !important;
+}
+
+.roles-page .access-role-toggle.is-active i,
+.roles-page .access-role-toggle.is-active small,
+.roles-page .access-role-toggle.is-active strong {
+  color: var(--ax-brand-contrast) !important;
+}
+
+.roles-page .access-role-toggle .role-check {
+  background: var(--ax-panel-final) !important;
+  border-color: var(--ax-line-final) !important;
+}
+
+.roles-page .access-role-toggle.is-active .role-check {
+  color: var(--ax-brand-contrast) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.roles-page .access-save-btn,
+.roles-page .access-save-button {
+  color: #052e16 !important;
+  background: linear-gradient(180deg, var(--ax-action-success), var(--ax-action-success-strong)) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+  box-shadow: none !important;
+}
+
+.roles-page .access-pager-btn {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-2-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Admin calendario: tema claro real, sin guardado con glow ni modales oscuros.
+   -------------------------------------------------------------------------- */
+
+body.admin-calendar-config-page,
+body.admin-calendar-config-page .calendar-admin-page,
+body.admin-calendar-config-page .calendar-admin-shell {
+  background: var(--ax-page-bg-final) !important;
+  color: var(--ax-text-final) !important;
+}
+
+body.admin-calendar-config-page :is(
+  .calendar-stats-row,
+  .calendar-class-card,
+  .calendar-empty-state,
+  .modal-box,
+  .modal-box.calendar-class-sheet,
+  .modal-box.calendar-exception-sheet
+) {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: var(--ax-soft-shadow-final) !important;
+}
+
+:root[data-theme="light"] body.admin-calendar-config-page :is(
+  .calendar-stats-row,
+  .calendar-class-card,
+  .calendar-empty-state,
+  .modal-box,
+  .modal-box.calendar-class-sheet,
+  .modal-box.calendar-exception-sheet
+) {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08) !important;
+}
+
+body.admin-calendar-config-page :is(.calendar-page-head__copy h1, .calendar-selected-head h2, .calendar-class-card__top h4, .calendar-class-card__time strong, .calendar-modal-head h2, .modal-box h2, .modal-switch__copy strong) {
+  color: var(--ax-text-final) !important;
+}
+
+body.admin-calendar-config-page :is(.calendar-page-head__copy p, .calendar-stat-tile span, .calendar-class-card__teacher, .calendar-class-card__footer, .calendar-modal-subtitle, .modal-field label, .modal-switch__copy span) {
+  color: var(--ax-muted-final) !important;
+}
+
+body.admin-calendar-config-page .calendar-stat-tile i,
+body.admin-calendar-config-page .calendar-modal-eyebrow,
+body.admin-calendar-config-page .special-divider,
+body.admin-calendar-config-page .calendar-selected-head span {
+  color: var(--ax-brand) !important;
+}
+
+body.admin-calendar-config-page .calendar-day-pill,
+body.admin-calendar-config-page .calendar-action-button span {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] body.admin-calendar-config-page .calendar-day-pill,
+:root[data-theme="light"] body.admin-calendar-config-page .calendar-action-button span {
+  background: #ffffff !important;
+}
+
+body.admin-calendar-config-page .calendar-day-pill.is-active,
+body.admin-calendar-config-page .calendar-action-button--primary span,
+body.admin-calendar-config-page .special-type-pill input:checked + span {
+  color: var(--ax-brand-contrast) !important;
+  background: var(--ax-brand) !important;
+  border-color: var(--ax-brand-border) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-day-pill::before {
+  display: none !important;
+}
+
+body.admin-calendar-config-page .calendar-save-area {
+  position: sticky !important;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 8px 0 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-save-button {
+  color: #052e16 !important;
+  background: linear-gradient(180deg, var(--ax-action-success), var(--ax-action-success-strong)) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .modal-overlay {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+:root[data-theme="dark"] body.admin-calendar-config-page .modal-overlay {
+  background: rgba(0, 0, 0, 0.72) !important;
+}
+
+body.admin-calendar-config-page .modal-handle {
+  background: var(--ax-line-strong-final) !important;
+}
+
+body.admin-calendar-config-page .calendar-modal-head,
+body.admin-calendar-config-page .modal-buttons,
+body.admin-calendar-config-page .modal-buttons--edit,
+body.admin-calendar-config-page .modal-buttons--special {
+  background: var(--ax-panel-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-modal-close {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-2-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-modal-body,
+body.admin-calendar-config-page .modal-switch,
+body.admin-calendar-config-page .special-type-pill span {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-2-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .calendar-modal-body input,
+body.admin-calendar-config-page .calendar-modal-body select,
+body.admin-calendar-config-page .modal-box input:not([type="checkbox"]),
+body.admin-calendar-config-page .modal-box select,
+body.admin-calendar-config-page .special-field input,
+body.admin-calendar-config-page .special-field select {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-input-final) !important;
+  border-color: var(--ax-line-strong-final) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .modal-buttons button,
+body.admin-calendar-config-page #btnCreateSave,
+body.admin-calendar-config-page #btnEditSave,
+body.admin-calendar-config-page #btnSpecialSave {
+  color: #052e16 !important;
+  background: linear-gradient(180deg, var(--ax-action-success), var(--ax-action-success-strong)) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page #btnEditDelete,
+body.admin-calendar-config-page #btnSpecialClear,
+body.admin-calendar-config-page .modal-buttons .button-danger {
+  color: #fff !important;
+  background: linear-gradient(180deg, var(--ax-action-danger), var(--ax-action-danger-strong)) !important;
+  border-color: rgba(239, 68, 68, 0.34) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page #btnCreateCancel,
+body.admin-calendar-config-page #btnEditCancel,
+body.admin-calendar-config-page #btnSpecialLoadDay,
+body.admin-calendar-config-page .modal-buttons .button-secondary {
+  color: var(--ax-text-final) !important;
+  background: var(--ax-panel-2-final) !important;
+  border-color: var(--ax-line-final) !important;
+  box-shadow: none !important;
+}
+
+body.admin-calendar-config-page .modal-switch__slider {
+  background: var(--ax-panel-3-final) !important;
+  border-color: var(--ax-line-final) !important;
+}
+
+body.admin-calendar-config-page .modal-switch__control input:checked + .modal-switch__slider {
+  background: linear-gradient(180deg, var(--ax-action-success), var(--ax-action-success-strong)) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Pequeños ajustes de cliente/estudiante y páginas generales.
+   -------------------------------------------------------------------------- */
+
+:is(.client-bottom-nav, .admin-bottom-nav) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+:is(.monthly-action--pay, [data-action="open-payment"]) {
+  color: #052e16 !important;
+  background: linear-gradient(180deg, var(--ax-action-success), var(--ax-action-success-strong)) !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+  box-shadow: none !important;
+}
+
+:is(.monthly-action--delete, [data-action="open-cancel"], .delete-btn, .remove-btn) {
+  color: #fff !important;
+  background: linear-gradient(180deg, var(--ax-action-danger), var(--ax-action-danger-strong)) !important;
+  border-color: rgba(239, 68, 68, 0.34) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] :is(.monthly-info-card, .monthly-member-card .monthly-meta, .membership-user-card__meta, .reportes-option-card, .reportes-export-option, .reportes-column-option) {
+  background: #f8fafc !important;
+  color: #111827 !important;
+}
+

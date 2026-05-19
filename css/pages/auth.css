@@ -1,0 +1,1183 @@
+/* ==========================================================================
+   AUTH - ACADEMIX RESERVAS
+   Login, registro y recuperación con paleta alineada al dashboard.
+   ========================================================================== */
+
+:root {
+  --auth-bg: #101010;
+  --auth-bg-2: #171717;
+  --auth-surface: #1e1e1e;
+  --auth-surface-2: #242424;
+  --auth-surface-3: #2b2b2b;
+  --auth-input: #202020;
+  --auth-input-soft: #262626;
+
+  --auth-border: rgba(228, 228, 228, 0.08);
+  --auth-border-soft: rgba(228, 228, 228, 0.05);
+  --auth-border-strong: rgba(218, 198, 20, 0.38);
+
+  --auth-text: #e4e4e4;
+  --auth-text-soft: #b8b8b8;
+  --auth-muted: #7f7f7f;
+
+  --auth-yellow: #dac614;
+  --auth-yellow-2: #f0dd1e;
+
+  --auth-success: #22c55e;
+  --auth-danger: #ef4444;
+  --auth-warning: #dac614;
+  --auth-info: #7f7f7f;
+
+  --auth-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.42);
+  --auth-shadow-md: 0 14px 32px rgba(0, 0, 0, 0.28);
+
+  --auth-radius-xl: 30px;
+  --auth-radius-lg: 22px;
+  --auth-radius-md: 16px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body.rb-auth-page {
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(218, 198, 20, 0.1), transparent 30%),
+    linear-gradient(180deg, #161616 0%, #101010 100%) !important;
+  color: var(--auth-text);
+  overflow-x: hidden;
+}
+
+.rb-auth-page *,
+.rb-auth-page *::before,
+.rb-auth-page *::after {
+  box-sizing: border-box;
+}
+
+.rb-auth-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.rb-auth-shell {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 20px 14px 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.rb-auth-layout {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+.rb-auth-hero {
+  position: relative;
+  padding: 12px 6px 0;
+}
+
+.rb-auth-hero--compact {
+  padding-top: 22px;
+}
+
+.rb-auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 2px 8px 0;
+}
+
+.rb-auth-brand__logo-img {
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+  display: block;
+  filter:
+    drop-shadow(0 14px 24px rgba(0, 0, 0, 0.34))
+    drop-shadow(0 0 14px rgba(218, 198, 20, 0.08));
+}
+
+.rb-auth-brand__copy,
+.rb-auth-hero__simple {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.rb-auth-eyebrow {
+  color: var(--auth-yellow);
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rb-auth-brand__copy h1,
+.rb-auth-hero__simple h1 {
+  margin: 0;
+  color: var(--auth-text);
+  font-size: 2.08rem;
+  font-weight: 950;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+
+.rb-auth-brand__copy p,
+.rb-auth-hero__simple p {
+  margin: 0;
+  max-width: 320px;
+  color: var(--auth-text-soft);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  font-weight: 650;
+}
+
+/* ==========================================================================
+   CARD
+   ========================================================================== */
+
+.rb-auth-card {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(218, 198, 20, 0.06), transparent 28%),
+    linear-gradient(180deg, #242424 0%, #1e1e1e 100%);
+  color: var(--auth-text);
+  border-radius: var(--auth-radius-xl);
+  padding: 28px 22px 24px;
+  border: 1px solid var(--auth-border);
+  box-shadow:
+    var(--auth-shadow-lg),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.rb-auth-card--long {
+  padding-bottom: 26px;
+}
+
+.rb-auth-card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.rb-auth-kicker {
+  color: var(--auth-yellow);
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rb-auth-card__header h2 {
+  margin: 0;
+  color: var(--auth-text);
+  font-size: 1.92rem;
+  font-weight: 950;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.rb-auth-card__header p {
+  margin: 0;
+  max-width: 292px;
+  color: var(--auth-text-soft);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  font-weight: 650;
+}
+
+/* ==========================================================================
+   FORM
+   ========================================================================== */
+
+.rb-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rb-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rb-auth-field label {
+  color: var(--auth-text);
+  font-size: 0.84rem;
+  font-weight: 850;
+}
+
+.rb-auth-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-radius: var(--auth-radius-md);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01)),
+    var(--auth-input);
+  border: 1px solid var(--auth-border);
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.rb-auth-input:focus-within,
+.rb-auth-email-group:focus-within {
+  border-color: var(--auth-border-strong);
+  box-shadow: 0 0 0 4px rgba(218, 198, 20, 0.09);
+}
+
+.rb-auth-input i {
+  width: 48px;
+  flex: 0 0 48px;
+  text-align: center;
+  color: var(--auth-muted);
+  font-size: 0.98rem;
+}
+
+.rb-auth-input input,
+.rb-auth-input select {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--auth-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 750;
+  padding: 0 14px 0 0;
+  color-scheme: dark;
+}
+
+.rb-auth-input input::placeholder {
+  color: #8f8f8f;
+  font-weight: 650;
+}
+
+.rb-auth-input--select {
+  padding-right: 10px;
+}
+
+.rb-auth-input--select select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.rb-auth-input--select::after {
+  content: "\f282";
+  font-family: "bootstrap-icons";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--auth-muted);
+  pointer-events: none;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   EMAIL GROUP
+   ========================================================================== */
+
+.rb-auth-email-group {
+  position: relative;
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-radius: var(--auth-radius-md);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01)),
+    var(--auth-input);
+  border: 1px solid var(--auth-border);
+  overflow: visible;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rb-auth-email-group input {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--auth-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 750;
+  padding: 0 14px;
+}
+
+.rb-auth-email-group input::placeholder {
+  color: #8f8f8f;
+}
+
+.rb-auth-email-domain {
+  min-width: 124px;
+  height: 56px;
+  border: 0;
+  border-left: 1px solid var(--auth-border);
+  background: rgba(255, 255, 255, 0.035);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  cursor: pointer;
+  color: var(--auth-text);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 850;
+}
+
+.rb-auth-email-domain span {
+  color: var(--auth-yellow);
+  font-weight: 950;
+}
+
+.rb-auth-email-domain strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 78px;
+}
+
+.email-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 50;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 16px;
+  background: #242424;
+  border: 1px solid var(--auth-border);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+}
+
+.email-menu .item {
+  padding: 11px 12px;
+  border-radius: 12px;
+  color: var(--auth-text);
+  font-size: 0.88rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.email-menu .item:hover {
+  background: rgba(218, 198, 20, 0.14);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.rb-auth-btn {
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.rb-auth-btn:hover {
+  transform: translateY(-1px);
+}
+
+.rb-auth-btn:active {
+  transform: translateY(0);
+}
+
+.rb-auth-btn--primary {
+  background:
+    linear-gradient(180deg, var(--auth-yellow-2) 0%, var(--auth-yellow) 64%, #c5b30f 100%);
+  color: #151515;
+  box-shadow: 0 16px 30px rgba(218, 198, 20, 0.18);
+}
+
+.rb-auth-btn--secondary {
+  background: #303030;
+  color: var(--auth-text);
+  border: 1px solid var(--auth-border);
+}
+
+/* ==========================================================================
+   LINKS / VERSION / LOADER
+   ========================================================================== */
+
+.rb-auth-links {
+  padding-top: 4px;
+  text-align: center;
+}
+
+.rb-auth-links p {
+  margin: 0 0 8px;
+  color: var(--auth-text-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  font-weight: 650;
+}
+
+.rb-auth-links a {
+  color: var(--auth-text);
+  font-weight: 900;
+}
+
+.rb-auth-links a:hover {
+  color: var(--auth-yellow);
+}
+
+.rb-auth-version {
+  padding-top: 10px;
+  min-height: 20px;
+  text-align: center;
+  color: var(--auth-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.rb-auth-loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--auth-text-soft);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.rb-auth-loader__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(228, 228, 228, 0.16);
+  border-top-color: var(--auth-yellow);
+  border-radius: 50%;
+  animation: rbAuthSpin 0.8s linear infinite;
+}
+
+@keyframes rbAuthSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   UTILS
+   ========================================================================== */
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   MODAL DE MENSUALIDAD VENCIDA
+   Estética sobria alineada con el sistema Academix.
+   ========================================================================== */
+
+.expired-modal {
+  padding: 16px;
+}
+
+.expired-backdrop {
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(6px);
+}
+
+.expired-card {
+  width: min(92vw, 520px);
+  max-height: 92dvh;
+  padding: 20px 16px 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(218, 198, 20, 0.18);
+  color: var(--auth-text);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(218, 198, 20, 0.08), transparent 28%),
+    linear-gradient(180deg, #242424 0%, #171717 100%);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
+}
+
+.expired-close {
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  border: 1px solid var(--auth-border);
+  color: var(--auth-text-soft);
+  background: rgba(255, 255, 255, 0.045);
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.expired-close:hover {
+  border-color: rgba(218, 198, 20, 0.32);
+  color: var(--auth-text);
+  background: rgba(218, 198, 20, 0.08);
+}
+
+.expired-icon-wrap {
+  margin: 6px 0 14px;
+}
+
+.expired-icon {
+  width: 82px;
+  height: 82px;
+  border-radius: 999px;
+  border: 2px solid rgba(218, 198, 20, 0.68);
+  color: var(--auth-yellow);
+  background: rgba(218, 198, 20, 0.08);
+  box-shadow: 0 0 0 8px rgba(218, 198, 20, 0.035);
+}
+
+.expired-card h3 {
+  margin: 0 0 10px;
+  color: var(--auth-text);
+}
+
+.expired-desc {
+  margin-bottom: 18px;
+  color: var(--auth-text-soft);
+}
+
+.expired-summary {
+  margin-bottom: 14px;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(218, 198, 20, 0.18);
+  background: rgba(16, 16, 16, 0.62);
+}
+
+.expired-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.expired-summary-card {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--auth-border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012)),
+    var(--auth-input);
+}
+
+.expired-summary-card--full {
+  grid-column: 1 / -1;
+}
+
+.expired-summary-card--accent {
+  border-color: rgba(218, 198, 20, 0.24);
+  background: rgba(218, 198, 20, 0.055);
+}
+
+.expired-summary-card--accent strong {
+  color: var(--auth-yellow);
+}
+
+.expired-summary-card span {
+  color: var(--auth-muted);
+  font-size: 0.7rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.expired-summary-card strong {
+  min-width: 0;
+  color: var(--auth-text);
+  font-size: 1.02rem;
+  font-weight: 950;
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+.expired-summary-hint {
+  margin: 12px 2px 0;
+  color: var(--auth-text-soft);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.expired-form {
+  gap: 12px;
+}
+
+.expired-form .field {
+  gap: 8px;
+  padding: 12px;
+  border-radius: 18px;
+  border: 1px solid var(--auth-border);
+  background: rgba(16, 16, 16, 0.58);
+}
+
+.expired-form label {
+  color: var(--auth-text-soft);
+  font-size: 0.86rem;
+  font-weight: 850;
+}
+
+.expired-form input[type="text"],
+.expired-form input[type="number"],
+.expired-form input[type="month"],
+.expired-form select {
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 16px;
+  border: 1px solid var(--auth-border);
+  color: var(--auth-text);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.026), rgba(255, 255, 255, 0.012)),
+    var(--auth-input);
+}
+
+.expired-form input[type="text"]::placeholder,
+.expired-form input[type="number"]::placeholder {
+  color: rgba(228, 228, 228, 0.38);
+}
+
+.expired-form input[type="text"]:focus,
+.expired-form input[type="number"]:focus,
+.expired-form input[type="month"]:focus,
+.expired-form select:focus {
+  border-color: var(--auth-border-strong);
+  box-shadow: 0 0 0 4px rgba(218, 198, 20, 0.08);
+}
+
+.expired-month-trigger {
+  min-height: 52px;
+}
+
+.expired-form .drop {
+  min-height: 74px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px dashed rgba(218, 198, 20, 0.24);
+  color: var(--auth-text-soft);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.expired-form .drop.drag {
+  border-color: rgba(218, 198, 20, 0.54);
+  background: rgba(218, 198, 20, 0.08);
+}
+
+.expired-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.expired-actions .btn {
+  min-height: 48px;
+  border-radius: 16px;
+  font-weight: 900;
+}
+
+.expired-actions .btn-success {
+  border: 0;
+  color: #151515;
+  background: linear-gradient(180deg, var(--auth-yellow-2), var(--auth-yellow));
+  box-shadow: 0 16px 30px rgba(218, 198, 20, 0.18);
+}
+
+.expired-actions .btn-secondary {
+  border: 1px solid var(--auth-border);
+  color: var(--auth-text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.expired-file-name,
+.expired-form .text-muted {
+  color: var(--auth-muted);
+}
+
+.expired-form .preview {
+  margin-top: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--auth-border);
+}
+
+.expired-form .preview img {
+  display: block;
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+}
+
+.expired-form .pay-status {
+  border-radius: 14px;
+  border: 1px solid rgba(218, 198, 20, 0.18);
+  color: var(--auth-yellow);
+  background: rgba(218, 198, 20, 0.08);
+}
+
+.rb-auth-date-trigger {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 14px;
+  border: 1px solid var(--auth-border);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--auth-text);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.026), rgba(255, 255, 255, 0.012)),
+    var(--auth-input);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rb-auth-date-trigger:hover,
+.rb-auth-date-trigger:focus-visible {
+  border-color: var(--auth-border-strong);
+  box-shadow: 0 0 0 4px rgba(218, 198, 20, 0.08);
+  outline: 0;
+}
+
+.rb-auth-date-trigger i {
+  color: var(--auth-muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.rb-auth-date-trigger span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--auth-text);
+  font-size: 0.95rem;
+  font-weight: 850;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rb-auth-date-trigger strong {
+  color: var(--auth-yellow);
+  font-size: 0.73rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rb-auth-date-trigger:not(.has-value) span {
+  color: #8f8f8f;
+  font-weight: 750;
+}
+
+.rb-auth-date-open {
+  overflow: hidden;
+}
+
+.rb-auth-date-modal[hidden] {
+  display: none !important;
+}
+
+.rb-auth-date-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.rb-auth-date-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.rb-auth-date-sheet {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 420px);
+  max-height: min(680px, calc(100dvh - 32px));
+  border: 1px solid var(--auth-border);
+  border-radius: 30px;
+  overflow: hidden;
+  color: var(--auth-text);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(218, 198, 20, 0.08), transparent 30%),
+    linear-gradient(180deg, #262626 0%, #1e1e1e 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.62);
+}
+
+.rb-auth-date-sheet__handle {
+  width: 48px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 999px;
+  background: rgba(228, 228, 228, 0.22);
+}
+
+.rb-auth-date-sheet__header {
+  padding: 16px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--auth-border);
+}
+
+.rb-auth-date-sheet__header span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--auth-yellow);
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.rb-auth-date-sheet__header h3 {
+  margin: 0;
+  color: var(--auth-text);
+  font-size: 1.26rem;
+  font-weight: 950;
+}
+
+.rb-auth-date-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--auth-border);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--auth-text-soft);
+  background: rgba(255, 255, 255, 0.045);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rb-auth-date-wheel-frame {
+  position: relative;
+  padding: 18px 14px;
+  overflow: hidden;
+}
+
+.rb-auth-date-wheels {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+}
+
+.rb-auth-date-wheel-col {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rb-auth-date-wheel-col > span {
+  color: var(--auth-muted);
+  font-size: 0.64rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.rb-auth-date-wheel {
+  height: 206px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.rb-auth-date-wheel::-webkit-scrollbar {
+  display: none;
+}
+
+.rb-auth-date-wheel__spacer {
+  height: 72px;
+}
+
+.rb-auth-date-wheel__item {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: rgba(228, 228, 228, 0.44);
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 850;
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+
+.rb-auth-date-wheel__item:hover {
+  color: var(--auth-text);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.rb-auth-date-wheel__item.is-selected {
+  color: #151515;
+  background: linear-gradient(180deg, var(--auth-yellow-2), var(--auth-yellow));
+  box-shadow: 0 12px 26px rgba(218, 198, 20, 0.18);
+}
+
+.rb-auth-date-wheel-selected {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  right: 14px;
+  top: 96px;
+  height: 52px;
+  border-top: 1px solid rgba(218, 198, 20, 0.24);
+  border-bottom: 1px solid rgba(218, 198, 20, 0.24);
+  pointer-events: none;
+}
+
+.rb-auth-date-wheel-fade {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  height: 64px;
+  pointer-events: none;
+}
+
+.rb-auth-date-wheel-fade--top {
+  top: 0;
+  background: linear-gradient(180deg, #242424 0%, rgba(36, 36, 36, 0) 100%);
+}
+
+.rb-auth-date-wheel-fade--bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, #1e1e1e 0%, rgba(30, 30, 30, 0) 100%);
+}
+
+.rb-auth-date-actions {
+  padding: 14px 18px 18px;
+  border-top: 1px solid var(--auth-border);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.rb-auth-date-action {
+  min-height: 52px;
+  border-radius: 16px;
+  border: 0;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 950;
+  cursor: pointer;
+}
+
+.rb-auth-date-action--primary {
+  color: #151515;
+  background: linear-gradient(180deg, var(--auth-yellow-2), var(--auth-yellow));
+}
+
+.rb-auth-date-action--ghost {
+  color: var(--auth-text);
+  border: 1px solid var(--auth-border);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 480px) {
+  .expired-modal {
+    padding: 10px;
+  }
+
+  .expired-card {
+    width: min(100vw - 20px, 520px);
+    max-height: calc(100dvh - 20px);
+    padding: 18px 14px 16px;
+    border-radius: 22px;
+  }
+
+  .expired-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .expired-summary-grid,
+  .rb-auth-date-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 380px) {
+  .rb-auth-shell {
+    padding-inline: 10px;
+  }
+
+  .rb-auth-card {
+    padding: 24px 18px 22px;
+  }
+
+  .rb-auth-card__header h2,
+  .rb-auth-brand__copy h1,
+  .rb-auth-hero__simple h1 {
+    font-size: 1.78rem;
+  }
+
+  .rb-auth-brand__logo-img {
+    width: 66px;
+    height: 66px;
+  }
+}
+
+@media (min-width: 768px) {
+  .rb-auth-shell {
+    align-items: center;
+    padding: 28px 20px;
+  }
+
+  .rb-auth-layout {
+    max-width: 430px;
+  }
+}
+/* ==========================================================================
+   REGISTRO: SEDE Y FECHA DE NACIMIENTO MOBILE-FRIENDLY
+   ========================================================================== */
+
+.rb-auth-sede-summary {
+  display: grid;
+  gap: 5px;
+  padding: 14px 15px;
+  border: 1px solid rgba(218, 198, 20, 0.24);
+  border-radius: 16px;
+  color: var(--auth-text);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(218, 198, 20, 0.12), transparent 32%),
+    rgba(218, 198, 20, 0.055);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.rb-auth-sede-summary strong {
+  color: var(--auth-text);
+  font-size: 0.92rem;
+  font-weight: 950;
+  line-height: 1.25;
+}
+
+.rb-auth-sede-summary span {
+  color: var(--auth-text-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.rb-auth-birth-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.25fr 0.95fr;
+  gap: 8px;
+}
+
+.rb-auth-birth-select {
+  min-width: 0;
+  min-height: 58px;
+  padding: 7px 10px 8px;
+  border: 1px solid var(--auth-border);
+  border-radius: 16px;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01)),
+    var(--auth-input);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.rb-auth-birth-select:focus-within {
+  border-color: var(--auth-border-strong);
+  box-shadow: 0 0 0 4px rgba(218, 198, 20, 0.09);
+}
+
+.rb-auth-birth-select span {
+  color: var(--auth-muted);
+  font-size: 0.62rem;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.rb-auth-birth-select select {
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  border: 0;
+  outline: 0;
+  color: var(--auth-text);
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 850;
+  color-scheme: dark;
+  appearance: auto;
+}
+
+@media (max-width: 360px) {
+  .rb-auth-birth-grid {
+    grid-template-columns: 1fr;
+  }
+}

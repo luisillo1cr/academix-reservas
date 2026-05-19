@@ -1,0 +1,154 @@
+/* ========================================================================== 
+   PAGES / ADMIN METRICS
+   Dark premium Academix.
+   ========================================================================== */
+
+body.metrics-page,
+body[data-admin-tab="more"]{
+  background:#000;
+}
+
+body.metrics-page{
+  min-height:100svh;
+  margin:0;
+  color:#e4e4e4;
+  overflow-x:hidden;
+}
+
+.metrics-wrap{
+  width:100%;
+  max-width:430px;
+  min-height:100svh;
+  margin:0 auto;
+  padding:16px 18px calc(104px + env(safe-area-inset-bottom, 0px));
+  box-sizing:border-box;
+  background:
+    radial-gradient(circle at 16% 0%, rgba(218,198,20,.10), transparent 24%),
+    linear-gradient(180deg, #111 0%, #1e1e1e 42%, #171717 100%);
+}
+
+.metrics-header{
+  text-align:center;
+  margin-bottom:14px;
+}
+
+.metrics-header__eyebrow{
+  margin:0 0 4px;
+  color:#dac614;
+  font-size:.68rem;
+  font-weight:950;
+  letter-spacing:.10em;
+  text-transform:uppercase;
+}
+
+.metrics-header h1{
+  margin:0;
+  color:#e4e4e4;
+  font-size:1.18rem;
+  font-weight:950;
+  letter-spacing:-.04em;
+}
+
+.metrics-muted,
+.muted{
+  color:#7f7f7f;
+  font-size:.78rem;
+  line-height:1.45;
+  font-weight:800;
+  text-align:center;
+}
+
+.m-cards{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:14px 0;
+}
+
+.m-card{
+  min-height:112px;
+  padding:14px 12px;
+  border:1px solid rgba(228,228,228,.10);
+  border-radius:20px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(218,198,20,.07), transparent 34%),
+    linear-gradient(180deg, #252525 0%, #202020 100%);
+  box-shadow:0 18px 42px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+.m-card h4{
+  margin:0 0 8px;
+  color:#8f8f8f;
+  font-size:.66rem;
+  font-weight:950;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+
+.m-card .big{
+  color:#e4e4e4;
+  font-size:1.65rem;
+  line-height:1;
+  font-weight:950;
+}
+
+.charts{
+  display:grid;
+  gap:12px;
+}
+
+.chart-card{
+  padding:14px;
+  border:1px solid rgba(228,228,228,.10) !important;
+  border-radius:22px !important;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(218,198,20,.07), transparent 34%),
+    linear-gradient(180deg, #252525 0%, #202020 100%) !important;
+  box-shadow:0 18px 42px rgba(0,0,0,.34);
+  overflow:hidden;
+}
+
+.chart-card h3{
+  margin:0 0 10px;
+  color:#e4e4e4;
+  font-size:.98rem;
+  font-weight:950;
+  letter-spacing:-.02em;
+}
+
+.chart-card canvas{
+  width:100% !important;
+  max-width:100%;
+  display:block;
+}
+
+.pill{
+  min-height:24px;
+  padding:0 8px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#dac614;
+  color:#1e1e1e;
+  font-size:.68rem;
+  font-weight:950;
+}
+
+@media (min-width:900px){
+  .metrics-wrap{
+    max-width:980px;
+  }
+  .m-cards{
+    grid-template-columns:repeat(4, 1fr);
+  }
+  .charts{
+    grid-template-columns:1fr 1fr;
+  }
+  .chart-full{
+    grid-column:1 / -1;
+  }
+}

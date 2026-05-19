@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reportes | Academix Reservas</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  />
+  <link rel="stylesheet" href="../../css/style.css?v=2026.05.18.academix.clean.1" />
+
+  <link rel="icon" href="../../assets/favicon-32x32.png" type="image/png" />
+  <link rel="manifest" href="../../manifest.webmanifest?v=2026.05.18.academix.clean.1" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="apple-touch-icon" href="../../assets/android-chrome-512x512.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+
+<body class="reportes-admin-page" data-admin-tab="more">
+  <main class="reportes-shell">
+    <!-- Encabezado -->
+    <section class="reportes-header">
+      <div class="reportes-header__copy">
+        <p class="reportes-eyebrow">Administración</p>
+        <h1>Reportes</h1>
+        <p class="reportes-subtitle">
+          Consulta actividad mensual, asistencia y exportación.
+        </p>
+      </div>
+
+      <button id="btnCurrentPeriod" class="reportes-current-btn" type="button">
+        <i class="bi bi-calendar-check"></i>
+        Mes actual
+      </button>
+    </section>
+
+    <!-- Selector de período -->
+    <section class="reportes-block reportes-block--period">
+      <div class="reportes-block__head">
+        <div>
+          <p class="reportes-label">Período</p>
+          <h2>Consulta mensual</h2>
+        </div>
+
+        <div id="periodResumeChip" class="reportes-period-chip">
+          Marzo 2026
+        </div>
+      </div>
+
+      <div class="reportes-period-layout">
+        <div class="reportes-field">
+          <label for="yearSelect">Año</label>
+          <div class="reportes-select-wrap">
+            <select id="yearSelect" aria-label="Seleccionar año"></select>
+            <i class="bi bi-chevron-down"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="reportes-field reportes-field--months">
+        <span class="reportes-field-title">Mes</span>
+
+        <div id="monthChips" class="reportes-month-chips" aria-label="Meses disponibles">
+          <!-- Se llena por JS -->
+        </div>
+
+        <!-- Select oculto para mantener compatibilidad con flujos anteriores -->
+        <select id="monthSelect" class="reportes-hidden-select" aria-hidden="true" tabindex="-1"></select>
+      </div>
+
+      <div class="reportes-period-footer">
+        <div class="reportes-period-copy">
+          <strong id="selectedPeriodTitle">Período seleccionado</strong>
+          <span id="selectedPeriodText">Marzo de 2026</span>
+        </div>
+
+        <button id="btnVerReporte" class="reportes-primary-btn" type="button">
+          <i class="bi bi-search"></i>
+          Consultar
+        </button>
+      </div>
+    </section>
+
+    <!-- Estado rápido -->
+    <section class="reportes-status-banner">
+      <div class="reportes-status-banner__icon">
+        <i class="bi bi-activity"></i>
+      </div>
+
+      <div class="reportes-status-banner__content">
+        <span>Estado del período</span>
+        <strong id="reportInsight">Selecciona un período para consultar datos.</strong>
+      </div>
+    </section>
+
+    <!-- KPI -->
+    <section class="reportes-kpis">
+      <article class="reportes-kpi-card">
+        <span>Días con registros</span>
+        <strong id="statDays">0</strong>
+      </article>
+
+      <article class="reportes-kpi-card">
+        <span>Asistencias</span>
+        <strong id="statTotal">0</strong>
+      </article>
+
+      <article class="reportes-kpi-card reportes-kpi-card--success">
+        <span>Presentes</span>
+        <strong id="statPresent">0</strong>
+      </article>
+
+      <article class="reportes-kpi-card reportes-kpi-card--danger">
+        <span>Ausentes</span>
+        <strong id="statAbsent">0</strong>
+      </article>
+    </section>
+
+    <!-- Exportación -->
+    <section class="reportes-block">
+      <div class="reportes-block__head">
+        <div>
+          <p class="reportes-label">Exportación</p>
+          <h2>Excel</h2>
+        </div>
+      </div>
+
+      <div class="reportes-export-grid">
+        <label class="reportes-option-card">
+          <input type="radio" name="reportScope" value="month" checked />
+          <span>
+            <strong>Mes seleccionado</strong>
+            <small>Solo el período consultado.</small>
+          </span>
+        </label>
+
+        <label class="reportes-option-card">
+          <input type="radio" name="reportScope" value="all" />
+          <span>
+            <strong>Histórico completo</strong>
+            <small>Todos los registros disponibles.</small>
+          </span>
+        </label>
+
+        <label class="reportes-option-card">
+          <input type="radio" name="reportMode" value="detail" checked />
+          <span>
+            <strong>Detallado</strong>
+            <small>Una fila por registro.</small>
+          </span>
+        </label>
+
+        <label class="reportes-option-card">
+          <input type="radio" name="reportMode" value="summary" />
+          <span>
+            <strong>Resumen</strong>
+            <small>Consolidado por usuario.</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="reportes-columns">
+        <label><input type="checkbox" class="report-col-checkbox" value="fecha" checked /> <span>Fecha</span></label>
+        <label><input type="checkbox" class="report-col-checkbox" value="nombre" checked /> <span>Nombre</span></label>
+        <label><input type="checkbox" class="report-col-checkbox" value="hora" checked /> <span>Hora</span></label>
+        <label><input type="checkbox" class="report-col-checkbox" value="presente" checked /> <span>Estado</span></label>
+        <label><input type="checkbox" class="report-col-checkbox" value="classType" /> <span>Clase</span></label>
+        <label><input type="checkbox" class="report-col-checkbox" value="professorName" /> <span>Profesor</span></label>
+      </div>
+
+      <button id="btnDescargar" class="reportes-secondary-btn" type="button">
+        <i class="bi bi-download"></i>
+        Descargar Excel
+      </button>
+    </section>
+
+    <!-- Resultados -->
+    <section class="reportes-block">
+      <div class="reportes-block__head">
+        <div>
+          <p class="reportes-label">Actividad</p>
+          <h2>Detalle por día</h2>
+        </div>
+      </div>
+
+      <div id="reporte-container" class="reportes-results">
+        <!-- Contenido dinámico -->
+      </div>
+    </section>
+
+    <!-- Vista previa Excel -->
+    <section id="excel-preview-card" class="reportes-block hidden">
+      <div class="reportes-block__head">
+        <div>
+          <p class="reportes-label">Vista previa</p>
+          <h2>Excel</h2>
+        </div>
+      </div>
+
+      <div id="excel-preview" class="reportes-excel-preview"></div>
+    </section>
+  </main>
+
+  <div id="toast-container"></div>
+  <div id="adminShellMount"></div>
+
+  <script type="module" src="../../js/admin-reportes.js"></script>
+  <script type="module" src="../../js/descargar-reportes.js"></script>
+  <script type="module" src="../../js/admin-shell.js"></script>
+  <script type="module" src="../../js/config/branding-boot.js"></script>
+  <script type="module" src="../../js/sw-register.js"></script>
+</body>
+</html>

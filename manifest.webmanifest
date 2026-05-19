@@ -1,0 +1,75 @@
+{
+  "id": "./",
+  "name": "Academix Reservas",
+  "short_name": "Academix",
+  "description": "Sistema configurable de reservas, pagos y asistencia para academias.",
+  "version": "2026.05.18.academix.clean.1",
+  "app_version": "2026.05.18.academix.clean.1",
+  "start_url": "index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F6F8",
+  "theme_color": "#2563EB",
+  "categories": [
+    "sports",
+    "productivity",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "assets/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Calendario",
+      "short_name": "Calendario",
+      "description": "Ver fechas y clases disponibles.",
+      "url": "pages/client/client-dashboard.html?source=shortcut-calendar",
+      "icons": [
+        {
+          "src": "assets/android-chrome-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Pagos",
+      "short_name": "Pagos",
+      "description": "Enviar comprobantes de pago.",
+      "url": "pages/client/client-pagos.html?source=shortcut-payments",
+      "icons": [
+        {
+          "src": "assets/android-chrome-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Perfil",
+      "short_name": "Perfil",
+      "description": "Ver información de la cuenta.",
+      "url": "pages/client/client-profile.html?source=shortcut-profile",
+      "icons": [
+        {
+          "src": "assets/android-chrome-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

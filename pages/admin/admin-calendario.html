@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calendario - Academix Reservas</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  />
+  <link rel="stylesheet" href="../../css/style.css?v=2026.05.18.academix.clean.1" />
+  <link rel="icon" href="../../assets/favicon-32x32.png" type="image/x-icon" />
+
+<link rel="manifest" href="../../manifest.webmanifest?v=2026.05.18.academix.clean.1" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <link rel="apple-touch-icon" href="../../assets/android-chrome-512x512.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+
+<body data-admin-tab="more" class="has-bottom-nav admin-calendar-config-page">
+  <main class="main-content calendar-admin-page">
+    <section class="calendar-admin-shell">
+      <header class="calendar-page-head">
+        <div class="calendar-page-head__copy">
+          <h1>Calendario</h1>
+          <p>Configura clases, horarios y bloqueos.</p>
+        </div>
+      </header>
+
+      <section class="calendar-stats-row" aria-label="Resumen del calendario">
+        <article class="calendar-stat-tile">
+          <i class="bi bi-calendar2-week" aria-hidden="true"></i>
+          <span>Días activos</span>
+          <strong id="summaryActiveDays">0</strong>
+        </article>
+
+        <article class="calendar-stat-tile">
+          <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+          <span>Total clases</span>
+          <strong id="summaryClasses">0</strong>
+        </article>
+
+        <article class="calendar-stat-tile">
+          <i class="bi bi-people" aria-hidden="true"></i>
+          <span>Cupos totales</span>
+          <strong id="summaryCapacity">0</strong>
+        </article>
+      </section>
+
+      <nav id="weeklyDaysRail" class="calendar-day-rail" aria-label="Días de la semana"></nav>
+
+      <section class="calendar-day-section" aria-labelledby="selectedDayTitle">
+        <div class="calendar-selected-head">
+          <h2 id="selectedDayTitle">Viernes</h2>
+          <span id="selectedDayCount">0 clases</span>
+        </div>
+
+        <div class="calendar-actions-grid calendar-actions-grid--two" aria-label="Acciones del día seleccionado">
+          <button
+            id="btnQuickPermanent"
+            class="calendar-action-button calendar-action-button--primary"
+            type="button"
+          >
+            <span>
+              <i class="bi bi-plus-lg"></i>
+            </span>
+            <strong>Clase permanente</strong>
+          </button>
+
+          <button
+            id="btnQuickException"
+            class="calendar-action-button"
+            type="button"
+          >
+            <span>
+              <i class="bi bi-stars"></i>
+            </span>
+            <strong>Excepción del día</strong>
+          </button>
+        </div>
+
+        <div class="calendar-class-list-wrap">
+          <div id="selectedDayClassList" class="calendar-class-list" aria-live="polite"></div>
+
+          <div id="selectedDayEmpty" class="calendar-empty-state" hidden>
+            <div class="calendar-empty-state__icon">
+              <i class="bi bi-calendar2-plus" aria-hidden="true"></i>
+            </div>
+            <strong>Sin clases configuradas</strong>
+            <span>Agrega una clase para este día.</span>
+            <button id="btnAddClassFromEmpty" type="button">Agregar clase</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="calendar-save-area">
+        <button id="btnSaveWeeklyChanges" class="calendar-save-button" type="button">
+          <i class="bi bi-floppy"></i>
+          Guardar cambios semanales
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal crear clase -->
+  <div
+    id="modalCreateClass"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modalCreateClassTitle"
+    tabindex="-1"
+  >
+    <div class="modal-box calendar-class-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+
+      <header class="calendar-modal-head">
+        <div>
+          <p id="createModalDayLabel" class="calendar-modal-eyebrow">LUNES</p>
+          <h2 id="modalCreateClassTitle">Nueva clase</h2>
+          <p class="calendar-modal-subtitle">Completa la información principal.</p>
+        </div>
+
+        <button class="calendar-modal-close" type="button" data-calendar-modal-close aria-label="Cerrar">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <div class="calendar-modal-body">
+        <input id="createDayOfWeek" type="hidden" />
+
+        <div class="modal-field">
+          <label for="createType">Tipo de clase</label>
+          <input id="createType" type="text" placeholder="Ej. MMA Adultos" />
+        </div>
+
+        <div class="modal-field">
+          <label for="createSede">Sede</label>
+          <select id="createSede"></select>
+        </div>
+
+        <div class="modal-field">
+          <label for="createProfessor">Profesor</label>
+          <select id="createProfessor">
+            <option value="">Seleccione</option>
+          </select>
+        </div>
+
+        <div class="modal-form-grid">
+          <div class="modal-field">
+            <label for="createStartTime">Hora inicio</label>
+            <input id="createStartTime" type="time" />
+          </div>
+
+          <div class="modal-field">
+            <label for="createEndTime">Hora fin</label>
+            <input id="createEndTime" type="time" />
+          </div>
+        </div>
+
+        <div class="modal-form-grid">
+          <div class="modal-field">
+            <label for="createMinCap">Capacidad mínima</label>
+            <input id="createMinCap" type="number" min="0" value="1" />
+          </div>
+
+          <div class="modal-field">
+            <label for="createMaxCap">Capacidad máxima</label>
+            <input id="createMaxCap" type="number" min="1" value="20" />
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <label for="createColorKey">Tipo visual</label>
+          <select id="createColorKey">
+            <option value="MMA - GENERAL">MMA - GENERAL</option>
+            <option value="SPARRING">SPARRING</option>
+            <option value="PRIVADA">PRIVADA</option>
+            <option value="_custom">Otro personalizado</option>
+          </select>
+        </div>
+
+        <div class="modal-field">
+          <input
+            id="createColorKeyCustom"
+            type="text"
+            class="hidden"
+            placeholder="Ej. MMA Niños"
+          />
+        </div>
+
+        <label class="calendar-switch" for="createPermanent">
+          <div class="calendar-switch__content">
+            <strong>Horario permanente</strong>
+            <span>Se repite todas las semanas.</span>
+          </div>
+
+          <div class="calendar-switch__control">
+            <input id="createPermanent" type="checkbox" checked />
+            <span class="calendar-switch__track"></span>
+          </div>
+        </label>
+      </div>
+
+      <div class="modal-buttons">
+        <button id="btnCreateSave" type="button">Guardar</button>
+        <button id="btnCreateCancel" class="button-secondary" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal editar clase -->
+  <div
+    id="modalEditClass"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modalEditClassTitle"
+    tabindex="-1"
+  >
+    <div class="modal-box calendar-class-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+
+      <header class="calendar-modal-head">
+        <div>
+          <p id="editModalDayLabel" class="calendar-modal-eyebrow">LUNES</p>
+          <h2 id="modalEditClassTitle">Editar clase</h2>
+          <p class="calendar-modal-subtitle">Actualiza o elimina esta clase.</p>
+        </div>
+
+        <button class="calendar-modal-close" type="button" data-calendar-modal-close aria-label="Cerrar">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <div class="calendar-modal-body">
+        <input id="editId" type="hidden" />
+
+        <div class="modal-field">
+          <label for="editType">Tipo de clase</label>
+          <input id="editType" type="text" />
+        </div>
+
+        <div class="modal-field">
+          <label for="editSede">Sede</label>
+          <select id="editSede"></select>
+        </div>
+
+        <div class="modal-field">
+          <label for="editProfessor">Profesor</label>
+          <select id="editProfessor"></select>
+        </div>
+
+        <div class="modal-form-grid">
+          <div class="modal-field">
+            <label for="editStartTime">Hora inicio</label>
+            <input id="editStartTime" type="time" />
+          </div>
+
+          <div class="modal-field">
+            <label for="editEndTime">Hora fin</label>
+            <input id="editEndTime" type="time" />
+          </div>
+        </div>
+
+        <div class="modal-form-grid">
+          <div class="modal-field">
+            <label for="editMinCap">Capacidad mínima</label>
+            <input id="editMinCap" type="number" min="0" />
+          </div>
+
+          <div class="modal-field">
+            <label for="editMaxCap">Capacidad máxima</label>
+            <input id="editMaxCap" type="number" min="1" />
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <label for="editColorKey">Tipo visual</label>
+          <select id="editColorKey">
+            <option value="MMA - GENERAL">MMA - GENERAL</option>
+            <option value="SPARRING">SPARRING</option>
+            <option value="PRIVADA">PRIVADA</option>
+            <option value="_custom">Otro personalizado</option>
+          </select>
+        </div>
+
+        <div class="modal-field">
+          <input
+            id="editColorKeyCustom"
+            type="text"
+            class="hidden"
+            placeholder="Ej. MMA Niños"
+          />
+        </div>
+
+        <label class="calendar-switch" for="editPermanent">
+          <div class="calendar-switch__content">
+            <strong>Horario permanente</strong>
+            <span>Se repite todas las semanas.</span>
+          </div>
+
+          <div class="calendar-switch__control">
+            <input id="editPermanent" type="checkbox" />
+            <span class="calendar-switch__track"></span>
+          </div>
+        </label>
+      </div>
+
+      <div class="modal-buttons modal-buttons--edit">
+        <button id="btnEditSave" type="button">Guardar</button>
+        <button id="btnEditDelete" class="button-danger" type="button">Eliminar</button>
+        <button id="btnEditCancel" class="button-secondary" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal excepción del día -->
+  <div
+    id="modalSpecialDate"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modalSpecialDateTitle"
+    tabindex="-1"
+  >
+    <div class="modal-box calendar-class-sheet calendar-special-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+
+      <header class="calendar-modal-head">
+        <div>
+          <p id="specialModalEyebrow" class="calendar-modal-eyebrow">EXCEPCIÓN</p>
+          <h2 id="modalSpecialDateTitle">Excepción del día</h2>
+          <p class="calendar-modal-subtitle">
+            Bloquea el día o agrega una clase especial para una fecha concreta.
+          </p>
+        </div>
+
+        <button class="calendar-modal-close" type="button" data-calendar-modal-close aria-label="Cerrar">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+
+      <div class="calendar-modal-body">
+        <div class="special-type-row" aria-label="Tipo de excepción">
+          <label class="special-type-pill">
+            <input type="radio" name="specialType" id="specialTypeNone" value="none" checked />
+            <span>
+              <i class="bi bi-calendar-check"></i>
+              Sin excepción
+            </span>
+          </label>
+
+          <label class="special-type-pill">
+            <input type="radio" name="specialType" id="specialTypeBlock" value="block" />
+            <span>
+              <i class="bi bi-slash-circle"></i>
+              Bloquear día
+            </span>
+          </label>
+
+          <label class="special-type-pill">
+            <input type="radio" name="specialType" id="specialTypeOverride" value="override" />
+            <span>
+              <i class="bi bi-stars"></i>
+              Clase especial
+            </span>
+          </label>
+        </div>
+
+        <div class="modal-field">
+          <label for="specialDate">Fecha</label>
+          <input id="specialDate" type="date" />
+        </div>
+
+        <div class="modal-field">
+          <label for="specialReason">Motivo opcional</label>
+          <input id="specialReason" type="text" placeholder="Ej. feriado, seminario, visita" />
+        </div>
+
+        <div class="special-divider">
+          <span>Datos de la clase especial</span>
+        </div>
+
+        <div class="modal-field">
+          <label for="specialSede">Sede</label>
+          <select id="specialSede"></select>
+        </div>
+
+        <div class="modal-field">
+          <label for="specialTitle">Tipo de clase / evento</label>
+          <input id="specialTitle" type="text" placeholder="Ej. Seminario MMA avanzado" />
+        </div>
+
+        <div class="modal-form-grid">
+          <div class="modal-field">
+            <label for="specialStart">Hora inicio</label>
+            <input id="specialStart" type="time" />
+          </div>
+
+          <div class="modal-field">
+            <label for="specialEnd">Hora fin</label>
+            <input id="specialEnd" type="time" />
+          </div>
+        </div>
+
+        <div class="modal-form-grid">
+          <div class="modal-field">
+            <label for="specialMinCap">Cupo mínimo</label>
+            <input id="specialMinCap" type="number" min="0" placeholder="Cupo mínimo" />
+          </div>
+
+          <div class="modal-field">
+            <label for="specialMaxCap">Cupo máximo</label>
+            <input id="specialMaxCap" type="number" min="1" placeholder="Cupo máximo" />
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <label for="specialProfessor">Profesor / academia</label>
+          <input id="specialProfessor" type="text" placeholder="Nombre del profesor o academia" />
+        </div>
+      </div>
+
+      <div class="modal-buttons modal-buttons--special">
+        <button id="btnSpecialLoadDay" class="button-secondary" type="button">Cargar</button>
+        <button id="btnSpecialSave" type="button">Guardar</button>
+        <button id="btnSpecialClear" class="button-danger" type="button">Quitar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div id="adminShellMount"></div>
+
+  <script type="module" src="../../js/admin-calendario.js"></script>
+  <script type="module" src="../../js/admin-shell.js"></script>
+  <script type="module" src="../../js/config/branding-boot.js"></script>
+  <script type="module" src="../../js/sw-register.js"></script>
+</body>
+</html>

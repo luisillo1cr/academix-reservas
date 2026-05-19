@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Academix Reservas</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../../css/style.css?v=2026.05.18.academix.clean.1" />
+  <link rel="icon" href="../../assets/favicon-32x32.png" type="image/x-icon" />
+  <link rel="manifest" href="../../manifest.webmanifest?v=2026.05.18.academix.clean.1" />
+  <meta name="theme-color" content="#1e1e1e" />
+  <link rel="apple-touch-icon" href="../../assets/android-chrome-512x512.png" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+
+<body class="client-page client-agenda-page has-bottom-nav" data-client-tab="dashboard">
+  <main class="client-agenda-shell" aria-live="polite">
+    <div id="clientPullRefresh" class="client-pull-refresh" aria-hidden="true">
+      <span class="client-pull-refresh__spinner"></span>
+      <span class="client-pull-refresh__text">Desliza para actualizar</span>
+    </div>
+
+    <header class="client-app-header">
+      <div class="client-app-header__top">
+      </div>
+
+      <div class="client-app-header__titlebar">
+        <button
+          id="clientPrevMonthBtn"
+          class="client-app-header__title-button"
+          type="button"
+          aria-label="Ver mes anterior"
+        >
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="client-app-header__copy">
+          <p class="client-app-header__eyebrow">Agenda de clases</p>
+          <h1 id="clientGreeting">Hola</h1>
+        </div>
+
+        <button
+          id="clientTodayBtn"
+          class="client-app-header__title-button"
+          type="button"
+          aria-label="Volver al mes actual"
+        >
+          <i class="bi bi-calendar3"></i>
+        </button>
+      </div>
+    </header>
+
+    <section id="membershipBanner" class="membership-banner" hidden>
+      <div class="membership-banner__icon">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+      </div>
+      <div class="membership-banner__content">
+        <strong>Mensualidad pendiente</strong>
+        <span>Para reservar clases primero debes regularizar tu mensualidad.</span>
+      </div>
+      <a href="./client-pagos.html" class="membership-banner__action">Pagar</a>
+    </section>
+
+    <section class="client-date-section" aria-labelledby="dateRailTitle">
+      <div class="client-section-heading">
+        <div>
+          <p class="client-section-kicker" id="currentMonthLabel">Calendario</p>
+          <h2 id="dateRailTitle">Fechas disponibles</h2>
+        </div>
+      </div>
+
+      <div id="clientDateRail" class="client-date-rail" role="list" aria-label="Fechas disponibles"></div>
+    </section>
+
+    <section class="client-filter-section" aria-label="Filtro por sede">
+      <select id="clientClassFilter" class="client-filter-select" aria-label="Filtrar por sede">
+        <option value="all">Todas las sedes</option>
+      </select>
+    </section>
+
+    <section class="client-classes-section" aria-labelledby="selectedDateTitle">
+      <div class="client-section-heading client-section-heading--compact">
+        <div>
+          <p class="client-section-kicker">Clases</p>
+          <h2 id="selectedDateTitle">Selecciona una fecha</h2>
+        </div>
+      </div>
+
+      <div id="clientClassList" class="client-class-list"></div>
+    </section>
+  </main>
+
+  <div id="clientSheetMount"></div>
+  <div id="clientShellMount"></div>
+  <div id="toast-container"></div>
+
+  <script type="module" src="../../js/toast.js"></script>
+  <script type="module" src="../../js/client-dashboard-boot.js"></script>
+  <script type="module" src="../../js/client-shell.js"></script>
+  <script type="module" src="../../js/pwa-install.js"></script>
+  <script type="module" src="../../js/config/branding-boot.js"></script>
+  <script type="module" src="../../js/sw-register.js"></script>
+</body>
+</html>

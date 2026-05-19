@@ -1,0 +1,42 @@
+/* ==========================================================================
+   STYLE ENTRYPOINT
+   CSS principal del producto Academix Reservas.
+   ========================================================================== */
+
+@import url('./base/theme.css');
+@import url('./base/variables.css');
+@import url('./base/reset.css');
+@import url('./base/typography.css');
+@import url('./base/utilities.css');
+
+@import url('./layout/shell.css');
+@import url('./layout/navigation.css');
+
+@import url('./components/cards.css');
+@import url('./components/tables.css');
+@import url('./components/forms.css');
+@import url('./components/buttons.css');
+@import url('./components/badges.css');
+@import url('./components/modals.css');
+
+@import url('./pages/client-dashboard.css');
+@import url('./pages/client-profile.css');
+@import url('./pages/client-pagos.css');
+
+@import url('./pages/admin-dashboard.css');
+@import url('./pages/admin-mensualidades.css');
+@import url('./pages/admin-reportes.css');
+@import url('./pages/admin-metrics.css');
+@import url('./pages/admin-calendario.css');
+@import url('./pages/admin-roles.css');
+@import url('./pages/admin-usuarios.css');
+@import url('./pages/admin-memberships.css');
+@import url('./pages/admin-branding.css');
+@import url('./pages/auth.css');
+@import url('./pages/auth-register-polish.css');
+
+/* Legacy temporal: conserva reglas antiguas no migradas todavía. */
+@import url('./legacy.css');
+
+/* Tema final y overrides de producto. Debe ser el último import. */
+@import url('./base/academix-theme.css');

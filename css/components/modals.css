@@ -1,0 +1,493 @@
+/* ==========================================================================
+   COMPONENTS / MODALS
+   Modales globales dark premium Academix.
+   Aplica para confirmaciones, información, advertencias y futuros flujos.
+   ========================================================================== */
+
+body.app-modal-open {
+  overflow: hidden !important;
+}
+
+/* ==========================================================================
+   Modal base
+   ========================================================================== */
+
+.app-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.app-modal.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.app-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.app-modal__dialog {
+  position: relative;
+  width: min(100%, 430px);
+  max-height: min(84svh, 720px);
+  overflow: hidden;
+  border: 1px solid rgba(228, 228, 228, 0.12);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(218, 198, 20, 0.10), transparent 30%),
+    linear-gradient(180deg, #252525 0%, #1e1e1e 100%);
+  color: #e4e4e4;
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transform: translateY(10px) scale(0.985);
+  transition: transform 0.18s ease;
+}
+
+.app-modal.is-open .app-modal__dialog {
+  transform: translateY(0) scale(1);
+}
+
+.app-modal__handle {
+  width: 48px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: #565656;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.app-modal__header {
+  display: grid;
+  grid-template-columns: 46px 1fr 38px;
+  gap: 12px;
+  align-items: start;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid rgba(228, 228, 228, 0.08);
+}
+
+.app-modal__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #dac614;
+  background: rgba(218, 198, 20, 0.12);
+  border: 1px solid rgba(218, 198, 20, 0.24);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.30);
+  font-size: 1.25rem;
+}
+
+.app-modal__title-area {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.app-modal__eyebrow {
+  margin: 0;
+  color: #7f7f7f;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.app-modal__title {
+  margin: 0;
+  color: #e4e4e4;
+  font-size: 1.04rem;
+  line-height: 1.15;
+  font-weight: 950;
+  letter-spacing: -0.035em;
+}
+
+.app-modal__close {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(228, 228, 228, 0.12);
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e4e4e4;
+  background: #252525;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.app-modal__close:hover {
+  transform: translateY(-1px);
+  color: #dac614;
+  background: #303030;
+  border-color: rgba(218, 198, 20, 0.28);
+}
+
+/* ==========================================================================
+   Body
+   ========================================================================== */
+
+.app-modal__body {
+  max-height: min(58svh, 470px);
+  overflow: auto;
+  padding: 16px;
+  scrollbar-width: none;
+}
+
+.app-modal__body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.app-modal__message {
+  color: #b8b8b8;
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.app-modal__message p {
+  margin: 0 0 12px;
+  color: #b8b8b8;
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.app-modal__message p:last-child {
+  margin-bottom: 0;
+}
+
+.app-modal__message strong {
+  color: #e4e4e4;
+  font-weight: 900;
+}
+
+.app-modal__message a {
+  color: #dac614;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.app-modal__message a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Utilidades internas para contenido de modales
+   ========================================================================== */
+
+.app-modal-meta {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.app-modal-meta__row {
+  display: grid;
+  grid-template-columns: 126px 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(228, 228, 228, 0.09);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.app-modal-meta__label {
+  color: #7f7f7f;
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-modal-meta__value {
+  min-width: 0;
+  color: #e4e4e4;
+  font-size: 0.82rem;
+  font-weight: 850;
+  word-break: break-word;
+}
+
+.app-modal-section {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(228, 228, 228, 0.09);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.app-modal-section h3 {
+  margin: 0 0 8px;
+  color: #e4e4e4;
+  font-size: 0.9rem;
+  font-weight: 950;
+  letter-spacing: -0.02em;
+}
+
+.app-modal-section ul,
+.app-modal-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #b8b8b8;
+}
+
+.app-modal-section li,
+.app-modal-list li {
+  margin: 0 0 8px;
+  color: #b8b8b8;
+  font-size: 0.86rem;
+  line-height: 1.48;
+}
+
+.app-modal-section li:last-child,
+.app-modal-list li:last-child {
+  margin-bottom: 0;
+}
+
+.app-modal-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.app-modal-badge {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1e1e1e;
+  background: #dac614;
+  border: 1px solid rgba(218, 198, 20, 0.42);
+  font-size: 0.72rem;
+  font-weight: 950;
+}
+
+.app-modal-badge--soft {
+  color: #e4e4e4;
+  background: rgba(228, 228, 228, 0.08);
+  border-color: rgba(228, 228, 228, 0.12);
+}
+
+/* ==========================================================================
+   Footer / botones
+   ========================================================================== */
+
+.app-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid rgba(228, 228, 228, 0.08);
+}
+
+.app-modal__button {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 950;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.app-modal__button:hover {
+  transform: translateY(-1px);
+}
+
+.app-modal__button:active {
+  transform: translateY(0);
+}
+
+.app-modal__button--primary {
+  color: #1e1e1e;
+  background: linear-gradient(180deg, #dac614 0%, #c7b70f 100%);
+  border-color: rgba(218, 198, 20, 0.44);
+  box-shadow: 0 12px 24px rgba(218, 198, 20, 0.18);
+}
+
+.app-modal__button--success {
+  color: #ffffff;
+  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  border-color: rgba(34, 197, 94, 0.34);
+  box-shadow: 0 12px 24px rgba(34, 197, 94, 0.16);
+}
+
+.app-modal__button--danger {
+  color: #ffffff;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+  border-color: rgba(239, 68, 68, 0.34);
+  box-shadow: 0 12px 24px rgba(239, 68, 68, 0.16);
+}
+
+.app-modal__button--neutral {
+  color: #e4e4e4;
+  background: #303030;
+  border-color: rgba(228, 228, 228, 0.12);
+}
+
+.app-modal__button.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Variantes
+   ========================================================================== */
+
+.app-modal[data-variant="success"] .app-modal__icon {
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.28);
+}
+
+.app-modal[data-variant="danger"] .app-modal__icon {
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.28);
+}
+
+.app-modal[data-variant="warning"] .app-modal__icon {
+  color: #dac614;
+  background: rgba(218, 198, 20, 0.14);
+  border-color: rgba(218, 198, 20, 0.30);
+}
+
+.app-modal[data-variant="info"] .app-modal__icon {
+  color: #dac614;
+  background: rgba(218, 198, 20, 0.12);
+  border-color: rgba(218, 198, 20, 0.26);
+}
+
+/* ==========================================================================
+   Compatibilidad visual con modales Bootstrap existentes
+   ========================================================================== */
+
+.modal-content {
+  border: 1px solid rgba(228, 228, 228, 0.12) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(218, 198, 20, 0.10), transparent 30%),
+    linear-gradient(180deg, #252525 0%, #1e1e1e 100%) !important;
+  color: #e4e4e4 !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62) !important;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: rgba(228, 228, 228, 0.08) !important;
+}
+
+.modal-title {
+  color: #e4e4e4 !important;
+  font-weight: 950 !important;
+}
+
+.modal-body {
+  color: #b8b8b8 !important;
+}
+
+.btn-close {
+  filter: invert(1) grayscale(1);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .app-modal {
+    padding: 14px;
+    align-items: end;
+  }
+
+  .app-modal__dialog {
+    width: 100%;
+    border-radius: 26px 26px 22px 22px;
+  }
+
+  .app-modal__header {
+    grid-template-columns: 42px 1fr 38px;
+    gap: 10px;
+    padding: 14px 14px 12px;
+  }
+
+  .app-modal__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 15px;
+  }
+
+  .app-modal__body {
+    max-height: min(60svh, 480px);
+    padding: 14px;
+  }
+
+  .app-modal__footer {
+    padding: 12px 14px 14px;
+  }
+
+  .app-modal__button {
+    flex: 1;
+  }
+
+  .app-modal-meta__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+/* ==========================================================================
+   MODALES GLOBALES - BLOQUEO REAL DEL FONDO V2
+   Complementa modal-utils.js con inert + fallback visual.
+   ========================================================================== */
+
+body.app-modal-open {
+  overflow: hidden !important;
+  touch-action: none !important;
+}
+
+.app-modal-background-locked {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.app-modal {
+  z-index: 95000 !important;
+}
+
+.app-modal.is-open {
+  pointer-events: auto !important;
+}

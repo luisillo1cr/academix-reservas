@@ -1,0 +1,40 @@
+/* ==========================================================================
+   COMPONENTS / BADGES
+   ========================================================================== */
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:28px;
+  padding:0 10px;
+  border-radius:999px;
+  border:1px solid var(--border-soft);
+  background:var(--bg-muted);
+  color:var(--text-soft);
+  font-size:.78rem;
+  font-weight:800;
+}
+
+.badge.green,
+.badge-success{
+  background:rgba(34,197,94,.14);
+  border-color:rgba(34,197,94,.20);
+  color:#bbf7d0;
+}
+
+.badge-danger{
+  background:rgba(239,68,68,.14);
+  border-color:rgba(239,68,68,.20);
+  color:#fecaca;
+}
+
+.badge-info{
+  background:rgba(96,165,250,.14);
+  border-color:rgba(96,165,250,.20);
+  color:#bfdbfe;
+}
+
+.badge.muted{
+  color:var(--text-muted);
+}

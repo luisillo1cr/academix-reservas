@@ -1,0 +1,16 @@
+# Rutas antiguas raíz hacia rutas reales
+/admin-dashboard.html /pages/admin/admin-dashboard.html 301
+/admin-calendario.html /pages/admin/admin-calendario.html 301
+/admin-mensualidades.html /pages/admin/admin-mensualidades.html 301
+/admin-memberships.html /pages/admin/admin-memberships.html 301
+/admin-metrics.html /pages/admin/admin-metrics.html 301
+/admin-reportes.html /pages/admin/admin-reportes.html 301
+/admin-roles.html /pages/admin/admin-roles.html 301
+/admin-usuarios.html /pages/admin/admin-usuarios.html 301
+
+/client-dashboard.html /pages/client/client-dashboard.html 301
+/client-pagos.html /pages/client/client-pagos.html 301
+/client-profile.html /pages/client/client-profile.html 301
+
+/register.html /pages/auth/register.html 301
+/change-password.html /pages/auth/change-password.html 301

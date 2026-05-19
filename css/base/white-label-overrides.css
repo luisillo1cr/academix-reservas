@@ -1,0 +1,399 @@
+/* ==========================================================================
+   WHITE-LABEL OVERRIDES
+   Este archivo debe cargarse de último para que el color picker y el modo base
+   puedan dominar tokens heredados de Bocaraca/Academix.
+   ========================================================================== */
+
+:root {
+  --admin-yellow: var(--tenant-primary);
+  --admin-yellow-strong: var(--tenant-accent);
+  --admin-yellow-soft: var(--color-accent-soft);
+  --client-yellow: var(--tenant-primary);
+  --client-yellow-strong: var(--tenant-accent);
+  --client-yellow-soft: var(--color-accent-soft);
+  --monthly-accent: var(--tenant-primary);
+  --monthly-accent-strong: var(--tenant-accent);
+  --monthly-accent-soft: var(--color-accent-soft);
+  --admin-users-accent: var(--tenant-primary);
+  --admin-users-accent-soft: var(--color-accent-soft);
+  --brand-yellow: var(--tenant-primary);
+  --brand-green: var(--tenant-button);
+  --auth-yellow: var(--tenant-primary);
+  --auth-yellow-2: var(--tenant-accent);
+  --auth-success: var(--tenant-button);
+}
+
+.admin-calendar-config-page {
+  --cal-yellow: var(--tenant-primary);
+  --cal-yellow-strong: var(--tenant-accent);
+  --cal-success: var(--tenant-button);
+}
+
+body.reportes-admin-page {
+  --rp-yellow: var(--tenant-primary);
+  --rp-green: var(--tenant-button);
+}
+
+.roles-page {
+  --access-yellow: var(--tenant-primary);
+  --access-yellow-strong: var(--tenant-accent);
+  --access-green: var(--tenant-button);
+}
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] .admin-branding-page {
+  background: var(--bg-app-noise), var(--bg-app) !important;
+  color: var(--app-text);
+}
+
+:root[data-theme="light"] body.reportes-admin-page,
+:root[data-theme="light"] .roles-page,
+:root[data-theme="light"] .admin-calendar-config-page {
+  background: var(--bg-app-noise), var(--bg-app) !important;
+  color: var(--app-text) !important;
+}
+
+:root[data-theme="light"] .admin-branding-card,
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .modal-content {
+  background: var(--app-surface) !important;
+  color: var(--app-text);
+  border-color: var(--border-soft);
+}
+
+:root[data-theme="light"] input,
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea {
+  background: var(--bg-input) !important;
+  color: var(--app-text) !important;
+  border-color: var(--border-soft) !important;
+}
+
+:root[data-theme="light"] .bottom-nav,
+:root[data-theme="light"] .admin-bottom-nav,
+:root[data-theme="light"] .mobile-bottom-nav {
+  background: var(--shell-bg) !important;
+  border-color: var(--shell-border) !important;
+  color: var(--shell-text) !important;
+}
+
+.btn-primary,
+button.btn-primary,
+.admin-branding-primary-btn,
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  background: var(--tenant-button) !important;
+  border-color: var(--tenant-button) !important;
+}
+
+/* ==========================================================================
+   WHITE-LABEL OVERRIDES v3
+   Modo claro/oscuro consistente y tokens de acento conectados al color picker.
+   ========================================================================== */
+
+:root {
+  --admin-yellow: var(--tenant-primary) !important;
+  --admin-yellow-strong: var(--tenant-accent) !important;
+  --admin-yellow-soft: var(--color-accent-soft) !important;
+  --client-yellow: var(--tenant-primary) !important;
+  --client-yellow-strong: var(--tenant-accent) !important;
+  --client-yellow-soft: var(--color-accent-soft) !important;
+  --monthly-accent: var(--tenant-primary) !important;
+  --monthly-accent-strong: var(--tenant-accent) !important;
+  --monthly-accent-soft: var(--color-accent-soft) !important;
+  --admin-users-accent: var(--tenant-primary) !important;
+  --admin-users-accent-soft: var(--color-accent-soft) !important;
+  --cal-yellow: var(--tenant-primary) !important;
+  --cal-yellow-strong: var(--tenant-accent) !important;
+  --rp-yellow: var(--tenant-primary) !important;
+  --access-yellow: var(--tenant-primary) !important;
+  --access-yellow-strong: var(--tenant-accent) !important;
+  --access-green: var(--tenant-button) !important;
+}
+
+:root[data-theme="light"] {
+  --color-accent-soft: color-mix(in srgb, var(--tenant-primary) 18%, transparent);
+  --color-accent-border: color-mix(in srgb, var(--tenant-primary) 42%, transparent);
+  --color-success-soft: color-mix(in srgb, var(--tenant-button) 18%, transparent);
+}
+
+:root[data-theme="light"] body.admin-agenda-page,
+:root[data-theme="light"] body[data-admin-tab="dashboard"],
+:root[data-theme="light"] body[data-admin-tab="usuarios"],
+:root[data-theme="light"] body[data-admin-tab="mensualidades"],
+:root[data-theme="light"] body.metrics-page,
+:root[data-theme="light"] body.reportes-admin-page,
+:root[data-theme="light"] body.roles-page,
+:root[data-theme="light"] body.admin-calendar-config-page,
+:root[data-theme="light"] body.admin-memberships-page,
+:root[data-theme="light"] body.client-agenda-page,
+:root[data-theme="light"] body.profile-page,
+:root[data-theme="light"] body.pagos-page,
+:root[data-theme="light"] body.rb-auth-page {
+  background: var(--bg-app-noise), var(--bg-app) !important;
+  color: var(--app-text) !important;
+}
+
+:root[data-theme="light"] body.admin-agenda-page,
+:root[data-theme="light"] body[data-admin-tab="dashboard"] {
+  --admin-black: #f6f7fb;
+  --admin-deep: #ffffff;
+  --admin-surface: #ffffff;
+  --admin-surface-2: #f1f5f9;
+  --admin-border: rgba(15,23,42,.10);
+  --admin-text: #0f172a;
+  --admin-text-soft: #475569;
+  --admin-muted: #64748b;
+  --admin-shadow-sm: var(--shadow-sm);
+  --admin-shadow-md: var(--shadow-md);
+  --admin-shadow-lg: var(--shadow-lg);
+}
+
+:root[data-theme="light"] body.client-agenda-page {
+  --client-black: #f6f7fb;
+  --client-deep: #ffffff;
+  --client-surface: #ffffff;
+  --client-surface-2: #f1f5f9;
+  --client-surface-3: #e5e7eb;
+  --client-border: rgba(15,23,42,.10);
+  --client-text: #0f172a;
+  --client-text-soft: #475569;
+  --client-muted: #64748b;
+  --client-shadow-xs: var(--shadow-xs);
+  --client-shadow-sm: var(--shadow-sm);
+  --client-shadow-md: var(--shadow-md);
+  --client-shadow-lg: var(--shadow-lg);
+}
+
+:root[data-theme="light"] body[data-admin-tab="usuarios"] {
+  --admin-users-bg: #f6f7fb;
+  --admin-users-shell: #ffffff;
+  --admin-users-surface: #ffffff;
+  --admin-users-surface-soft: #f1f5f9;
+  --admin-users-surface-deep: #e5e7eb;
+  --admin-users-border: rgba(15,23,42,.10);
+  --admin-users-border-soft: rgba(15,23,42,.075);
+  --admin-users-text: #0f172a;
+  --admin-users-text-soft: #475569;
+  --admin-users-muted: #64748b;
+}
+
+:root[data-theme="light"] body[data-admin-tab="mensualidades"] {
+  --monthly-bg: #f6f7fb;
+  --monthly-shell: #ffffff;
+  --monthly-surface: #ffffff;
+  --monthly-surface-soft: #f1f5f9;
+  --monthly-surface-deep: #e5e7eb;
+  --monthly-border: rgba(15,23,42,.10);
+  --monthly-border-soft: rgba(15,23,42,.075);
+  --monthly-text: #0f172a;
+  --monthly-text-soft: #475569;
+  --monthly-muted: #64748b;
+}
+
+:root[data-theme="light"] body.admin-calendar-config-page {
+  --cal-bg: #f6f7fb;
+  --cal-surface: #ffffff;
+  --cal-surface-2: #f1f5f9;
+  --cal-surface-3: #e5e7eb;
+  --cal-border: rgba(15,23,42,.10);
+  --cal-border-soft: rgba(15,23,42,.075);
+  --cal-text: #0f172a;
+  --cal-text-soft: #475569;
+  --cal-text-muted: #64748b;
+}
+
+:root[data-theme="light"] body.roles-page {
+  --access-bg: #f6f7fb;
+  --access-surface: #ffffff;
+  --access-surface-2: #f1f5f9;
+  --access-surface-3: #e5e7eb;
+  --access-border: rgba(15,23,42,.10);
+  --access-border-soft: rgba(15,23,42,.075);
+  --access-text: #0f172a;
+  --access-soft: #475569;
+  --access-muted: #64748b;
+  --access-shadow: var(--shadow-md);
+}
+
+:root[data-theme="light"] .metrics-wrap,
+:root[data-theme="light"] body.pagos-page .container,
+:root[data-theme="light"] body.pagos-page main.container,
+:root[data-theme="light"] body.pagos-page .client-main-safe-height,
+:root[data-theme="light"] body.pagos-page .client-main-with-bottom-nav,
+:root[data-theme="light"] body.profile-page .profile-shell,
+:root[data-theme="light"] .admin-main-shell,
+:root[data-theme="light"] .client-shell,
+:root[data-theme="light"] .access-shell,
+:root[data-theme="light"] .admin-calendar-shell,
+:root[data-theme="light"] .admin-memberships-shell {
+  background: var(--bg-app-noise), var(--bg-app) !important;
+  color: var(--app-text) !important;
+}
+
+:root[data-theme="light"] .admin-agenda-card,
+:root[data-theme="light"] .admin-agenda-class-card,
+:root[data-theme="light"] .client-class-card,
+:root[data-theme="light"] .monthly-card,
+:root[data-theme="light"] .monthly-panel,
+:root[data-theme="light"] .admin-users-panel,
+:root[data-theme="light"] .admin-users-card,
+:root[data-theme="light"] .metrics-card,
+:root[data-theme="light"] .access-panel,
+:root[data-theme="light"] .access-card,
+:root[data-theme="light"] .calendar-config-panel,
+:root[data-theme="light"] .admin-memberships-panel,
+:root[data-theme="light"] .admin-membership-card,
+:root[data-theme="light"] .profile-card,
+:root[data-theme="light"] .payment-card,
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .modal-content {
+  background: var(--app-surface) !important;
+  color: var(--app-text) !important;
+  border-color: var(--border-soft) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+:root[data-theme="light"] .admin-agenda-card *,
+:root[data-theme="light"] .client-class-card *,
+:root[data-theme="light"] .monthly-card *,
+:root[data-theme="light"] .admin-users-card *,
+:root[data-theme="light"] .metrics-card *,
+:root[data-theme="light"] .access-card *,
+:root[data-theme="light"] .admin-membership-card *,
+:root[data-theme="light"] .profile-card *,
+:root[data-theme="light"] .payment-card * {
+  border-color: var(--border-soft);
+}
+
+:root[data-theme="light"] input,
+:root[data-theme="light"] select,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] .search-input,
+:root[data-theme="light"] .filter-select {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15,23,42,.14) !important;
+}
+
+:root[data-theme="light"] input::placeholder,
+:root[data-theme="light"] textarea::placeholder {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .bottom-nav,
+:root[data-theme="light"] .admin-bottom-nav,
+:root[data-theme="light"] .mobile-bottom-nav {
+  background: rgba(255,255,255,.94) !important;
+  border-color: rgba(15,23,42,.12) !important;
+  box-shadow: 0 -14px 34px rgba(15,23,42,.10) !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme="light"] .bottom-nav a,
+:root[data-theme="light"] .admin-bottom-nav a,
+:root[data-theme="light"] .mobile-bottom-nav a,
+:root[data-theme="light"] .bottom-nav button,
+:root[data-theme="light"] .admin-bottom-nav button,
+:root[data-theme="light"] .mobile-bottom-nav button {
+  color: #64748b !important;
+}
+
+:root[data-theme="light"] .bottom-nav .active,
+:root[data-theme="light"] .admin-bottom-nav .active,
+:root[data-theme="light"] .mobile-bottom-nav .active,
+:root[data-theme="light"] [aria-current="page"] {
+  color: var(--tenant-primary) !important;
+}
+
+button,
+.btn-primary,
+button.btn-primary,
+.admin-branding-primary-btn,
+.btn-success,
+button[type="submit"],
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  border-color: var(--tenant-button) !important;
+}
+
+.admin-branding-primary-btn,
+.btn-primary,
+button.btn-primary {
+  background: var(--tenant-button) !important;
+  color: #101010 !important;
+}
+
+/* ==========================================================================
+   WHITE-LABEL OVERRIDES v4
+   El branding ya no controla botones semánticos ni estados críticos.
+   ========================================================================== */
+
+:root {
+  --semantic-success: #22C55E;
+  --semantic-danger: #EF4444;
+  --semantic-warning: #F59E0B;
+  --brand-green: var(--semantic-success) !important;
+  --brand-red: var(--semantic-danger) !important;
+  --color-success: var(--semantic-success) !important;
+  --color-success-soft: rgba(34, 197, 94, .16) !important;
+  --app-success: var(--semantic-success) !important;
+  --accent-green: var(--semantic-success) !important;
+  --admin-success: var(--semantic-success) !important;
+  --client-success: var(--semantic-success) !important;
+  --monthly-success: var(--semantic-success) !important;
+  --admin-users-success: var(--semantic-success) !important;
+  --cal-success: var(--semantic-success) !important;
+  --rp-green: var(--semantic-success) !important;
+  --access-green: var(--semantic-success) !important;
+  --tenant-button: var(--semantic-success) !important;
+}
+
+.btn-success,
+button.btn-success,
+button[type="submit"],
+.admin-branding-primary-btn {
+  background: var(--semantic-success) !important;
+  border-color: var(--semantic-success) !important;
+  color: #07140b !important;
+}
+
+.btn-danger,
+button.btn-danger,
+.btn.error,
+button.error,
+.delete-btn,
+.remove-btn,
+.admin-branding-danger-btn {
+  background: var(--semantic-danger) !important;
+  border-color: var(--semantic-danger) !important;
+  color: #ffffff !important;
+}
+
+.btn-secondary,
+button.btn-secondary,
+.admin-branding-secondary-btn {
+  background: var(--app-surface-alt) !important;
+  border-color: var(--border-soft) !important;
+  color: var(--app-text) !important;
+}
+
+/* El color de marca se limita a navegación, foco, bordes, chips y acentos. */
+.bottom-nav .active,
+.admin-bottom-nav .active,
+.mobile-bottom-nav .active,
+[aria-current="page"],
+.admin-branding-kicker,
+.admin-branding-accordion__summary small,
+.admin-theme-preview span {
+  color: var(--tenant-primary) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.search-input:focus,
+.filter-select:focus {
+  border-color: var(--tenant-primary-border) !important;
+  box-shadow: 0 0 0 4px var(--tenant-primary-soft) !important;
+}

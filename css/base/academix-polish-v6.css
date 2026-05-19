@@ -1,0 +1,768 @@
+/* ============================================================================
+   ACADEMIX VISUAL POLISH V6
+   Corrección visual global para tema claro/oscuro, sin residuos amarillos.
+
+   Principios:
+   - La marca colorea navegación, foco, chips y detalles.
+   - Acciones semánticas conservan colores fijos: verde, rojo y gris.
+   - El modo claro no debe mezclar cards negras con fondos claros.
+   - Se eliminan halos/radiales decorativos que generan manchas extrañas.
+   ============================================================================ */
+
+:root {
+  --ux-brand: var(--tenant-primary-readable, #2563eb);
+  --ux-brand-raw: var(--tenant-primary, #2563eb);
+  --ux-brand-soft: var(--tenant-primary-soft, rgba(37, 99, 235, 0.12));
+  --ux-brand-border: var(--tenant-primary-border, rgba(37, 99, 235, 0.30));
+  --ux-on-brand: var(--tenant-on-primary, #ffffff);
+
+  --ux-ok: #22c55e;
+  --ux-ok-2: #16a34a;
+  --ux-bad: #ef4444;
+  --ux-bad-2: #dc2626;
+  --ux-warn: #f59e0b;
+
+  --ux-page-gradient: linear-gradient(180deg, #0f1115 0%, #12151b 52%, #0d0f13 100%) !important;
+  --auth-border-strong: var(--ux-brand-border) !important;
+  --auth-yellow: var(--ux-brand) !important;
+  --auth-yellow-2: var(--ux-brand) !important;
+}
+
+:root[data-theme="light"] {
+  --ux-page-gradient: linear-gradient(180deg, #f8fafc 0%, #f3f6fb 52%, #eef2f7 100%) !important;
+}
+
+/* Elimina manchas/halos superiores del sistema anterior. */
+html,
+body,
+.rb-auth-page,
+.rb-auth-shell,
+.admin-agenda-shell,
+.client-agenda-shell,
+.monthly-app-shell,
+.admin-users-shell,
+.metrics-wrap,
+.reportes-shell,
+.access-shell,
+.admin-calendar-shell,
+.admin-memberships-shell,
+.admin-branding-shell,
+.profile-shell,
+.pagos-page main,
+.client-main-safe-height,
+.client-main-with-bottom-nav {
+  background: var(--ux-page-gradient) !important;
+  background-image: var(--ux-page-gradient) !important;
+}
+
+.rb-auth-card,
+.admin-users-panel,
+.monthly-toolbar,
+.monthly-card,
+.admin-memberships-toolbar,
+.admin-membership-card,
+.access-command-panel,
+.access-directory,
+.access-card,
+.reportes-block,
+.reportes-status-banner,
+.reportes-kpi-card,
+.reportes-option-card,
+.reportes-empty,
+.reportes-table-wrap,
+.m-card,
+.chart-card,
+.calendar-config-panel,
+.calendar-class-card,
+.admin-branding-card,
+.admin-branding-accordion,
+.admin-branding-repeater,
+.admin-branding-manager,
+.client-class-card,
+.admin-class-card,
+.payment-card,
+.pay-card,
+.profile-card,
+.card,
+.modal-content {
+  background-image: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Tema claro: superficies limpias y textos legibles.
+   -------------------------------------------------------------------------- */
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] body :not(i):not(svg):not(path) {
+  text-shadow: none !important;
+}
+
+:root[data-theme="light"] .rb-auth-card,
+:root[data-theme="light"] .admin-users-panel,
+:root[data-theme="light"] .monthly-toolbar,
+:root[data-theme="light"] .monthly-card,
+:root[data-theme="light"] .admin-memberships-summary,
+:root[data-theme="light"] .admin-memberships-toolbar,
+:root[data-theme="light"] .admin-membership-card,
+:root[data-theme="light"] .membership-sheet,
+:root[data-theme="light"] .access-summary,
+:root[data-theme="light"] .access-command-panel,
+:root[data-theme="light"] .access-directory,
+:root[data-theme="light"] .access-card,
+:root[data-theme="light"] .reportes-block,
+:root[data-theme="light"] .reportes-status-banner,
+:root[data-theme="light"] .reportes-kpi-card,
+:root[data-theme="light"] .reportes-option-card,
+:root[data-theme="light"] .reportes-table-wrap,
+:root[data-theme="light"] .reportes-empty,
+:root[data-theme="light"] .m-card,
+:root[data-theme="light"] .chart-card,
+:root[data-theme="light"] .calendar-config-panel,
+:root[data-theme="light"] .calendar-class-card,
+:root[data-theme="light"] .admin-branding-card,
+:root[data-theme="light"] .admin-branding-accordion,
+:root[data-theme="light"] .admin-branding-repeater,
+:root[data-theme="light"] .admin-branding-manager,
+:root[data-theme="light"] .client-class-card,
+:root[data-theme="light"] .admin-class-card,
+:root[data-theme="light"] .payment-card,
+:root[data-theme="light"] .pay-card,
+:root[data-theme="light"] .profile-card,
+:root[data-theme="light"] .modal-content {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09) !important;
+}
+
+:root[data-theme="light"] .admin-users-shell,
+:root[data-theme="light"] .monthly-app-shell,
+:root[data-theme="light"] .admin-memberships-shell,
+:root[data-theme="light"] .access-shell,
+:root[data-theme="light"] .reportes-shell,
+:root[data-theme="light"] .metrics-wrap,
+:root[data-theme="light"] .admin-calendar-shell,
+:root[data-theme="light"] .admin-agenda-shell,
+:root[data-theme="light"] .client-agenda-shell,
+:root[data-theme="light"] .admin-branding-shell {
+  color: #111827 !important;
+}
+
+:root[data-theme="light"] :is(h1, h2, h3, h4, strong, .big, .admin-users-hero h1, .monthly-page-header h1, .admin-memberships-hero h1, .access-hero h1, .reportes-header h1, .metrics-header h1, .calendar-selected-head h2, .admin-app-header__title, .client-app-header__title, .membership-user-card h2, .monthly-member-name, .admin-user-name, .access-name) {
+  color: #111827 !important;
+}
+
+:root[data-theme="light"] :is(p, span, small, label, .muted, .text-muted, .metrics-muted, .admin-users-hero p, .monthly-page-header p, .admin-memberships-hero p, .access-hero p, .reportes-subtitle, .client-class-card__meta, .admin-class-card__meta) {
+  color: #64748b;
+}
+
+/* Mantener los encabezados de sección de marca, no amarillos. */
+:is(.rb-auth-eyebrow, .rb-auth-kicker, .admin-app-header__eyebrow, .client-app-header__eyebrow, .admin-users-hero__eyebrow, .admin-users-panel__kicker, .monthly-page-header__eyebrow, .monthly-sheet__eyebrow, .admin-memberships-hero__eyebrow, .admin-memberships-panel__kicker, .access-kicker, .access-section-head p, .metrics-header__eyebrow, .reportes-eyebrow, .reportes-label, .admin-branding-hero__eyebrow, .admin-branding-preview__eyebrow) {
+  color: var(--ux-brand) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Autenticación: limpio, sin halo superior ni caja blanca interna.
+   -------------------------------------------------------------------------- */
+
+.rb-auth-shell {
+  align-items: flex-start !important;
+  padding-top: 24px !important;
+}
+
+.rb-auth-hero {
+  padding-top: 0 !important;
+}
+
+.rb-auth-brand__logo-img {
+  width: 66px !important;
+  height: 66px !important;
+  filter: none !important;
+}
+
+.rb-auth-brand {
+  gap: 10px !important;
+}
+
+.rb-auth-card {
+  border-radius: 28px !important;
+  background: var(--ux-surface) !important;
+  box-shadow: 0 22px 52px rgba(15, 23, 42, 0.12) !important;
+}
+
+:root[data-theme="dark"] .rb-auth-card {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.44) !important;
+}
+
+#loginForm,
+#registerForm,
+.rb-auth-form {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+.rb-auth-field label {
+  color: var(--ux-text-2) !important;
+}
+
+.rb-auth-input,
+.rb-auth-email-group,
+.rb-auth-date-trigger,
+.expired-form input,
+.expired-form select,
+.expired-form .drop {
+  background: var(--ux-input) !important;
+  color: var(--ux-text) !important;
+  border-color: var(--ux-border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] .rb-auth-input,
+:root[data-theme="light"] .rb-auth-email-group,
+:root[data-theme="light"] .rb-auth-date-trigger,
+:root[data-theme="light"] .expired-form input,
+:root[data-theme="light"] .expired-form select,
+:root[data-theme="light"] .expired-form .drop {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border-color: rgba(15, 23, 42, 0.13) !important;
+}
+
+.rb-auth-input:focus-within,
+.rb-auth-email-group:focus-within,
+.rb-auth-date-trigger:focus-visible {
+  border-color: var(--ux-brand-border) !important;
+  box-shadow: 0 0 0 4px var(--ux-brand-soft) !important;
+}
+
+.rb-auth-btn--primary,
+.rb-auth-page button[type="submit"],
+.expired-actions .btn-success {
+  background: linear-gradient(180deg, var(--ux-ok), var(--ux-ok-2)) !important;
+  color: #052e16 !important;
+  border-color: rgba(34, 197, 94, 0.34) !important;
+  box-shadow: 0 16px 32px rgba(34, 197, 94, 0.18) !important;
+}
+
+.rb-auth-links a:hover,
+.rb-auth-email-domain span,
+.rb-auth-date-trigger strong {
+  color: var(--ux-brand) !important;
+}
+
+.email-menu,
+.email-menu .item {
+  background: var(--ux-surface) !important;
+  color: var(--ux-text) !important;
+}
+
+.email-menu .item:hover {
+  background: var(--ux-brand-soft) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Botones de navegación flotantes y fecha.
+   -------------------------------------------------------------------------- */
+
+.admin-agenda-back,
+.admin-agenda-calendar,
+.client-agenda-back,
+.client-agenda-calendar,
+.calendar-back-button,
+.calendar-header-button,
+.admin-app-header__action,
+.client-app-header__action {
+  background: var(--ux-surface) !important;
+  color: var(--ux-brand) !important;
+  border: 1px solid var(--ux-brand-border) !important;
+  box-shadow: var(--ux-shadow-sm) !important;
+}
+
+:root[data-theme="light"] .admin-agenda-back,
+:root[data-theme="light"] .admin-agenda-calendar,
+:root[data-theme="light"] .client-agenda-back,
+:root[data-theme="light"] .client-agenda-calendar,
+:root[data-theme="light"] .calendar-back-button,
+:root[data-theme="light"] .calendar-header-button,
+:root[data-theme="light"] .admin-app-header__action,
+:root[data-theme="light"] .client-app-header__action {
+  background: #ffffff !important;
+  color: var(--ux-brand) !important;
+}
+
+.client-date-pill.is-active,
+.admin-date-pill.is-active,
+.calendar-day-pill.is-active,
+.reportes-month-chip.is-active,
+.admin-users-counter:not(.admin-users-counter--neutral),
+.access-total-pill {
+  background: var(--ux-brand) !important;
+  border-color: var(--ux-brand) !important;
+  color: var(--ux-on-brand) !important;
+  box-shadow: 0 12px 26px var(--ux-brand-soft) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Inputs, búsquedas y selects: sin cajas internas duplicadas.
+   -------------------------------------------------------------------------- */
+
+select option,
+.admin-users-select option,
+.monthly-filter-row select option,
+.monthly-sheet-grid select option,
+.admin-memberships-filters select option,
+.access-search option,
+.rb-auth-input select option {
+  background: var(--ux-surface) !important;
+  color: var(--ux-text) !important;
+}
+
+:root[data-theme="light"] select option,
+:root[data-theme="light"] .admin-users-select option,
+:root[data-theme="light"] .monthly-filter-row select option,
+:root[data-theme="light"] .monthly-sheet-grid select option,
+:root[data-theme="light"] .admin-memberships-filters select option,
+:root[data-theme="light"] .rb-auth-input select option {
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+.admin-users-search,
+.monthly-search,
+.admin-memberships-search,
+.access-search {
+  background: var(--ux-input) !important;
+  color: var(--ux-text) !important;
+  border: 1px solid var(--ux-border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] .admin-users-search,
+:root[data-theme="light"] .monthly-search,
+:root[data-theme="light"] .admin-memberships-search,
+:root[data-theme="light"] .access-search {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06) !important;
+}
+
+.admin-users-search input,
+.monthly-search input,
+.admin-memberships-search input,
+.access-search input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--ux-text) !important;
+  outline: 0 !important;
+}
+
+:root[data-theme="light"] .admin-users-search input,
+:root[data-theme="light"] .monthly-search input,
+:root[data-theme="light"] .admin-memberships-search input,
+:root[data-theme="light"] .access-search input {
+  color: #111827 !important;
+}
+
+.admin-users-search:focus-within,
+.monthly-search:focus-within,
+.admin-memberships-search:focus-within,
+.access-search:focus-within {
+  border-color: var(--ux-brand-border) !important;
+  box-shadow: 0 0 0 4px var(--ux-brand-soft) !important;
+}
+
+.admin-users-select,
+.monthly-filter-row select,
+.monthly-sheet-grid select,
+.admin-memberships-filters select,
+#clientClassFilter,
+.client-filter-select,
+.admin-filter-select,
+.reportes-select-wrap select,
+.admin-branding-field select {
+  background-color: var(--ux-input) !important;
+  color: var(--ux-text) !important;
+  border-color: var(--ux-border) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] .admin-users-select,
+:root[data-theme="light"] .monthly-filter-row select,
+:root[data-theme="light"] .monthly-sheet-grid select,
+:root[data-theme="light"] .admin-memberships-filters select,
+:root[data-theme="light"] #clientClassFilter,
+:root[data-theme="light"] .client-filter-select,
+:root[data-theme="light"] .admin-filter-select,
+:root[data-theme="light"] .reportes-select-wrap select,
+:root[data-theme="light"] .admin-branding-field select {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-color: rgba(15, 23, 42, 0.13) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Avatares, chips y badges: marca segura, no amarillo heredado.
+   -------------------------------------------------------------------------- */
+
+.admin-pending-item__avatar,
+.admin-user-item__avatar,
+.monthly-member-avatar,
+.membership-user-card__avatar,
+.access-avatar {
+  background: var(--ux-brand) !important;
+  color: var(--ux-on-brand) !important;
+  box-shadow: 0 10px 22px var(--ux-brand-soft) !important;
+}
+
+.admin-user-item,
+.monthly-member-card,
+.membership-user-card,
+.access-card {
+  border-color: var(--ux-border) !important;
+}
+
+:root[data-theme="light"] .monthly-member-card,
+:root[data-theme="light"] .membership-user-card,
+:root[data-theme="light"] .access-card,
+:root[data-theme="light"] .admin-user-item {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+
+.membership-status.is-authorized,
+.monthly-member-status.is-activo,
+.tag.success,
+.pill.success,
+.access-pill--active {
+  color: #166534 !important;
+  background: rgba(34, 197, 94, 0.12) !important;
+  border-color: rgba(34, 197, 94, 0.24) !important;
+}
+
+.membership-status.is-blocked,
+.monthly-member-status.is-vencida,
+.access-pill--inactive {
+  color: #b91c1c !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-color: rgba(239, 68, 68, 0.24) !important;
+}
+
+.access-pill--protected {
+  color: var(--ux-brand) !important;
+  background: var(--ux-brand-soft) !important;
+  border-color: var(--ux-brand-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Acciones: semántica fija.
+   -------------------------------------------------------------------------- */
+
+button[type="submit"],
+.btn-success,
+.btn-primary,
+.rb-auth-btn--primary,
+.membership-primary-button,
+.calendar-save-button,
+.calendar-action-button--save,
+.reportes-primary-btn,
+.access-save-btn,
+.monthly-pay-button,
+.pay-primary-button,
+.admin-branding-save-btn {
+  background: linear-gradient(180deg, var(--ux-ok), var(--ux-ok-2)) !important;
+  border-color: rgba(34, 197, 94, 0.36) !important;
+  color: #052e16 !important;
+  box-shadow: 0 14px 28px rgba(34, 197, 94, 0.18) !important;
+}
+
+.btn-danger,
+.btn.error,
+.delete-btn,
+.remove-btn,
+.monthly-danger-button,
+.admin-branding-danger-btn,
+.admin-branding-remove-btn,
+.admin-branding-delete-btn,
+button[aria-label*="Eliminar"],
+button[title*="Eliminar"] {
+  background: linear-gradient(180deg, var(--ux-bad), var(--ux-bad-2)) !important;
+  border-color: rgba(239, 68, 68, 0.36) !important;
+  color: #ffffff !important;
+  box-shadow: 0 14px 28px rgba(239, 68, 68, 0.18) !important;
+}
+
+.btn-secondary,
+.monthly-secondary-button,
+.reportes-secondary-btn,
+.admin-branding-secondary-btn,
+.admin-memberships-clear,
+.monthly-icon-button,
+.admin-users-icon-button,
+.memberships-pagination button,
+.access-pager-btn,
+button[type="button"]:not(.rb-auth-btn--primary):not(.btn-success):not(.btn-primary):not(.btn-danger):not(.delete-btn):not(.remove-btn):not(.membership-edit-button):not(.reportes-primary-btn):not(.access-save-btn):not(.calendar-save-button):not(.membership-primary-button) {
+  border-color: var(--ux-border) !important;
+}
+
+.membership-edit-button {
+  background: var(--ux-surface-2) !important;
+  color: var(--ux-text) !important;
+  border: 1px solid var(--ux-border) !important;
+  box-shadow: none !important;
+}
+
+.membership-edit-button:hover {
+  border-color: var(--ux-brand-border) !important;
+  color: var(--ux-brand) !important;
+  background: var(--ux-brand-soft) !important;
+}
+
+/* Rol seleccionado: marca, no amarillo. Guardar cambios sí es verde. */
+.access-role-toggle.is-active,
+.access-role-option.is-selected,
+.access-role-option[aria-pressed="true"] {
+  background: var(--ux-brand-soft) !important;
+  border-color: var(--ux-brand-border) !important;
+  color: var(--ux-text) !important;
+  box-shadow: none !important;
+}
+
+.access-role-toggle.is-active i,
+.access-role-toggle.is-active small,
+.access-role-toggle.is-active .role-check {
+  color: var(--ux-brand) !important;
+}
+
+.access-role-toggle.is-active .role-check {
+  border-color: var(--ux-brand-border) !important;
+  background: var(--ux-brand-soft) !important;
+}
+
+.access-role-toggle.is-dirty {
+  box-shadow: 0 0 0 3px var(--ux-brand-soft) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Reportes, métricas y calendario config.
+   -------------------------------------------------------------------------- */
+
+.reportes-current-btn,
+.reportes-period-chip,
+.report-day-box,
+#yearBadge,
+.pill#yearBadge {
+  background: var(--ux-brand-soft) !important;
+  border-color: var(--ux-brand-border) !important;
+  color: var(--ux-brand) !important;
+  box-shadow: none !important;
+}
+
+.reportes-month-chip {
+  background: var(--ux-surface-2) !important;
+  color: var(--ux-text) !important;
+  border-color: var(--ux-border) !important;
+}
+
+.reportes-month-chip.is-active {
+  background: var(--ux-brand) !important;
+  border-color: var(--ux-brand) !important;
+  color: var(--ux-on-brand) !important;
+  box-shadow: 0 12px 26px var(--ux-brand-soft) !important;
+}
+
+.reportes-option-card input:checked,
+.reportes-export-grid input:checked {
+  accent-color: var(--ux-brand) !important;
+}
+
+.reportes-option-card:has(input:checked) {
+  border-color: var(--ux-brand-border) !important;
+  background: var(--ux-brand-soft) !important;
+}
+
+.m-card .big,
+.m-card strong,
+.chart-card h3,
+.metrics-header h1 {
+  color: var(--ux-text) !important;
+  opacity: 1 !important;
+}
+
+.calendar-day-pill.is-active,
+.calendar-action-button--primary span {
+  background: var(--ux-brand) !important;
+  border-color: var(--ux-brand) !important;
+  color: var(--ux-on-brand) !important;
+  box-shadow: 0 12px 26px var(--ux-brand-soft) !important;
+}
+
+.calendar-action-button--primary strong,
+.calendar-action-button strong {
+  color: var(--ux-text-2) !important;
+}
+
+.calendar-save-button,
+.calendar-action-button--save {
+  background: linear-gradient(180deg, var(--ux-ok), var(--ux-ok-2)) !important;
+  color: #052e16 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Menú Más: respeta tema y mantiene contraste.
+   -------------------------------------------------------------------------- */
+
+.client-more-backdrop,
+.admin-more-backdrop {
+  background: rgba(15, 23, 42, 0.54) !important;
+}
+
+.client-more-sheet,
+.admin-more-sheet {
+  background: var(--ux-surface) !important;
+  color: var(--ux-text) !important;
+  border-color: var(--ux-border) !important;
+  box-shadow: 0 -22px 56px rgba(15, 23, 42, 0.24) !important;
+}
+
+.client-more-sheet__handle,
+.admin-more-sheet__handle {
+  background: var(--ux-border-strong) !important;
+}
+
+.client-more-sheet__header,
+.admin-more-sheet__header {
+  border-color: var(--ux-border) !important;
+}
+
+.client-more-sheet__eyebrow,
+.admin-more-sheet__eyebrow {
+  color: var(--ux-muted) !important;
+}
+
+.client-more-sheet__header h2,
+.admin-more-sheet__header h2,
+.client-more-card__content strong,
+.admin-more-card__content strong {
+  color: var(--ux-text) !important;
+}
+
+.client-more-sheet__close,
+.admin-more-sheet__close,
+.client-more-card,
+.admin-more-card,
+.client-more-card__icon,
+.admin-more-card__icon {
+  background: var(--ux-surface-2) !important;
+  color: var(--ux-text-2) !important;
+  border-color: var(--ux-border) !important;
+}
+
+.client-more-card:hover,
+.admin-more-card:hover {
+  background: var(--ux-brand-soft) !important;
+  border-color: var(--ux-brand-border) !important;
+}
+
+.client-more-card:hover .client-more-card__icon,
+.admin-more-card:hover .admin-more-card__icon {
+  color: var(--ux-brand) !important;
+  background: var(--ux-surface) !important;
+}
+
+.client-more-card__content small,
+.admin-more-card__content small,
+.client-more-card__arrow,
+.admin-more-card__arrow {
+  color: var(--ux-muted) !important;
+}
+
+.client-more-card--danger,
+.admin-more-card--danger,
+.client-more-card--danger strong,
+.admin-more-card--danger strong,
+.client-more-card--danger .client-more-card__icon,
+.admin-more-card--danger .admin-more-card__icon {
+  color: var(--ux-bad) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Branding settings: botones de eliminar y barra sticky.
+   -------------------------------------------------------------------------- */
+
+.admin-branding-remove-btn,
+.admin-branding-delete-btn,
+.admin-branding-repeater button[data-action="remove"],
+.admin-branding-repeater .danger,
+.admin-branding-repeater .btn-danger {
+  background: rgba(239, 68, 68, 0.08) !important;
+  border: 1px solid rgba(239, 68, 68, 0.36) !important;
+  color: var(--ux-bad) !important;
+  box-shadow: none !important;
+}
+
+.admin-branding-remove-btn:hover,
+.admin-branding-delete-btn:hover,
+.admin-branding-repeater button[data-action="remove"]:hover {
+  background: rgba(239, 68, 68, 0.14) !important;
+}
+
+.admin-branding-sticky-actions,
+.admin-branding-savebar {
+  background: color-mix(in srgb, var(--ux-bg-elevated) 94%, transparent) !important;
+  color: var(--ux-text) !important;
+  border-color: var(--ux-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Espaciado y bordes móviles.
+   -------------------------------------------------------------------------- */
+
+.admin-users-shell,
+.monthly-app-shell,
+.admin-memberships-shell,
+.access-shell,
+.reportes-shell,
+.metrics-wrap,
+.admin-calendar-shell,
+.admin-agenda-shell,
+.client-agenda-shell,
+.admin-branding-shell {
+  max-width: 430px !important;
+  margin-inline: auto !important;
+  border-inline: 0 !important;
+}
+
+@media (max-width: 480px) {
+  .admin-users-shell,
+  .monthly-app-shell,
+  .admin-memberships-shell,
+  .access-shell,
+  .reportes-shell,
+  .metrics-wrap,
+  .admin-calendar-shell,
+  .admin-agenda-shell,
+  .client-agenda-shell,
+  .admin-branding-shell {
+    padding-inline: 18px !important;
+  }
+
+  .rb-auth-shell {
+    padding-inline: 16px !important;
+  }
+
+  .rb-auth-card {
+    padding-inline: 20px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Fallback para navegadores sin :has().
+   -------------------------------------------------------------------------- */
+
+@supports not selector(:has(*)) {
+  .reportes-option-card {
+    border-color: var(--ux-border) !important;
+  }
+}

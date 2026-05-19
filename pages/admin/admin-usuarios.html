@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Usuarios - Academix Reservas</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="../../css/style.css?v=2026.05.18.academix.clean.1">
+  <link rel="icon" href="../../assets/favicon-32x32.png" type="image/x-icon">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="manifest" href="../../manifest.webmanifest?v=2026.05.18.academix.clean.1" />
+  <meta name="theme-color" content="#1e1e1e">
+  <link rel="apple-touch-icon" href="../../assets/android-chrome-512x512.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body data-admin-tab="usuarios" class="has-bottom-nav">
+  <main class="admin-users-shell">
+    <header class="admin-users-hero">
+      <p class="admin-users-hero__eyebrow">Panel administrativo</p>
+      <h1>Usuarios</h1>
+      <p>Gestiona solicitudes, filtra usuarios y administra códigos de asistencia.</p>
+    </header>
+
+    <section class="admin-users-panel admin-users-panel--pending" aria-labelledby="pendingTitle">
+      <div class="admin-users-panel__head">
+        <div>
+          <p class="admin-users-panel__kicker">Solicitudes</p>
+          <h2 id="pendingTitle">Registros pendientes</h2>
+        </div>
+
+        <span id="pendingTotal" class="admin-users-counter">0 pendientes</span>
+      </div>
+
+      <div id="pendingList" class="admin-pending-list" aria-live="polite"></div>
+
+      <div id="pendingEmpty" class="admin-empty-state" hidden>
+        No hay solicitudes nuevas por revisar.
+      </div>
+    </section>
+
+    <section class="admin-users-panel admin-users-panel--directory" aria-labelledby="directoryTitle">
+      <div class="admin-users-panel__head">
+        <div>
+          <p class="admin-users-panel__kicker">Directorio</p>
+          <h2 id="directoryTitle">Usuarios registrados</h2>
+        </div>
+
+        <span id="usersTotal" class="admin-users-counter admin-users-counter--neutral">0 usuarios</span>
+      </div>
+
+      <div class="admin-users-filters" aria-label="Filtros de usuarios">
+        <label class="admin-users-field">
+          <span>Estado</span>
+          <select id="filterState" class="admin-users-select">
+            <option value="all">Todos</option>
+            <option value="auth">Autorizados</option>
+            <option value="noauth">No autorizados</option>
+            <option value="ocultos">Ocultos</option>
+          </select>
+        </label>
+
+        <label class="admin-users-field">
+          <span>Sede</span>
+          <select id="filterSede" class="admin-users-select">
+            <option value="all">Todas</option>
+          </select>
+        </label>
+
+        <label class="admin-users-field">
+          <span>Orden</span>
+          <select id="sortBy" class="admin-users-select">
+            <option value="az">Nombre A → Z</option>
+            <option value="za">Nombre Z → A</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="admin-users-search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input
+          id="searchText"
+          type="search"
+          placeholder="Buscar por nombre, correo o código"
+          autocomplete="off"
+        >
+        <button id="clearSearch" class="admin-search-clear" type="button" title="Limpiar" aria-label="Limpiar búsqueda" hidden>
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div id="usersList" class="admin-users-list" aria-live="polite"></div>
+
+      <div id="empty" class="admin-empty-state" hidden>
+        Sin resultados con los filtros aplicados.
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container"></div>
+  <div id="adminShellMount"></div>
+
+  <script type="module" src="../../js/admin-usuarios.js"></script>
+  <script type="module" src="../../js/admin-shell.js"></script>
+  <script type="module" src="../../js/config/branding-boot.js"></script>
+  <script type="module" src="../../js/sw-register.js"></script>
+</body>
+</html>
